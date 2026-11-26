@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Exclude internal Blender source/build utilities from search indexing
+Disallow: /assets/3d/blender/
+Disallow: /assets/3d/*.py
+Disallow: /js/build_hero_bundle.py
+
+Sitemap: /sitemap.xml

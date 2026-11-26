@@ -1,0 +1,20 @@
+{
+  "name": "amien-luxury-water-web",
+  "version": "1.0.0",
+  "description": "AMIEN — Luxury Bottled Water Interactive 3D Experience & Brand Website",
+  "private": true,
+  "scripts": {
+    "build": "python js/build_hero_bundle.py",
+    "start": "python -m http.server 8080 --bind 127.0.0.1",
+    "verify": "node -e \"console.log('Run QA checks via build_hero_bundle.py and node --check')\""
+  },
+  "keywords": [
+    "AMIEN",
+    "luxury bottled water",
+    "WebGL2",
+    "GLTF",
+    "GSAP",
+    "ScrollTrigger"
+  ],
+  "license": "UNLICENSED"
+}

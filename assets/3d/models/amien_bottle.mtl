@@ -1,0 +1,30 @@
+# AMIEN Luxury Bottle Materials
+newmtl MAT_AMIEN_ExtraFlint_Glass
+Kd 0.97 0.99 1.00
+Ks 1.00 1.00 1.00
+Ns 900.0
+d 0.15
+Ni 1.52
+illum 7
+
+newmtl MAT_AMIEN_Crystal_Water
+Kd 0.96 0.99 1.00
+Ks 0.95 0.98 1.00
+Ns 950.0
+d 0.10
+Ni 1.333
+illum 7
+
+newmtl MAT_AMIEN_Brushed_Platinum_Cap
+Kd 0.83 0.85 0.87
+Ks 0.92 0.94 0.96
+Ns 350.0
+d 1.0
+illum 2
+
+newmtl MAT_AMIEN_Platinum_Ceramic_Print
+Kd 0.95 0.96 0.98
+Ks 0.90 0.90 0.92
+Ns 500.0
+d 1.0
+map_Kd ../textures/amien_label_basecolor.png

@@ -1,0 +1,647 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "AMIEN Luxury 3D Pipeline v1.0",
+    "copyright": "AMIEN Luxury Bottled Water \u2014 Pure Elegance. Beyond Expectation."
+  },
+  "extensionsUsed": [
+    "KHR_materials_transmission",
+    "KHR_materials_ior",
+    "KHR_materials_volume",
+    "KHR_materials_clearcoat",
+    "KHR_materials_specular"
+  ],
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "AMIEN_Bottle_Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "AMIEN_Bottle_Root",
+      "children": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "extras": {
+        "brand": "AMIEN",
+        "edition": "750 ML Table Edition \u2014 Still",
+        "totalHeightMeters": 0.31,
+        "baseDiameterMeters": 0.074,
+        "openingNodeName": "Bottle_Opening_Pour_Point"
+      }
+    },
+    {
+      "name": "AMIEN_Glass_Vessel",
+      "mesh": 0
+    },
+    {
+      "name": "AMIEN_Internal_Water",
+      "mesh": 1
+    },
+    {
+      "name": "AMIEN_Silver_Cap",
+      "mesh": 2
+    },
+    {
+      "name": "AMIEN_Brand_Label",
+      "mesh": 3
+    },
+    {
+      "name": "Bottle_Opening_Pour_Point",
+      "translation": [
+        0.0,
+        0.298,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        6,
+        7
+      ],
+      "extras": {
+        "description": "Primary liquid emitter origin at the center of the fire-polished bottle mouth.",
+        "innerBoreRadiusMeters": 0.01,
+        "innerBoreDiameterMeters": 0.02,
+        "outerLipRadiusMeters": 0.01425,
+        "pourAxisLocal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lipSpoutFrontOffsetLocal": [
+          0.0,
+          0.0,
+          0.011
+        ]
+      }
+    },
+    {
+      "name": "Pour_Lip_Spout_Edge",
+      "translation": [
+        0.0,
+        0.0,
+        0.011
+      ],
+      "extras": {
+        "description": "Leading edge of the bottle mouth rim where laminar water stream detaches during a tilt."
+      }
+    },
+    {
+      "name": "Pour_Stream_Direction",
+      "translation": [
+        0.0,
+        0.05,
+        0.0
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "name": "AMIEN_Glass_Vessel_Mesh",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "material": 0,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "AMIEN_Internal_Water_Mesh",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 4,
+            "NORMAL": 5,
+            "TEXCOORD_0": 6
+          },
+          "indices": 7,
+          "material": 1,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "AMIEN_Silver_Cap_Mesh",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 8,
+            "NORMAL": 9,
+            "TEXCOORD_0": 10
+          },
+          "indices": 11,
+          "material": 2,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "AMIEN_Brand_Label_Mesh",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 12,
+            "NORMAL": 13,
+            "TEXCOORD_0": 14
+          },
+          "indices": 15,
+          "material": 3,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "MAT_AMIEN_ExtraFlint_Glass",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.97,
+          0.99,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.025
+      },
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "extensions": {
+        "KHR_materials_transmission": {
+          "transmissionFactor": 0.965
+        },
+        "KHR_materials_ior": {
+          "ior": 1.52
+        },
+        "KHR_materials_volume": {
+          "thicknessFactor": 0.024,
+          "attenuationDistance": 0.45,
+          "attenuationColor": [
+            0.749,
+            0.914,
+            0.961
+          ]
+        },
+        "KHR_materials_clearcoat": {
+          "clearcoatFactor": 0.4,
+          "clearcoatRoughnessFactor": 0.02
+        },
+        "KHR_materials_specular": {
+          "specularFactor": 1.0,
+          "specularColorFactor": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "MAT_AMIEN_Crystal_Water",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.96,
+          0.99,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.008
+      },
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "extensions": {
+        "KHR_materials_transmission": {
+          "transmissionFactor": 0.992
+        },
+        "KHR_materials_ior": {
+          "ior": 1.333
+        },
+        "KHR_materials_volume": {
+          "thicknessFactor": 0.068,
+          "attenuationDistance": 1.25,
+          "attenuationColor": [
+            0.85,
+            0.96,
+            0.99
+          ]
+        }
+      }
+    },
+    {
+      "name": "MAT_AMIEN_Brushed_Platinum_Cap",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.831,
+          0.851,
+          0.871,
+          1.0
+        ],
+        "metallicFactor": 0.96,
+        "roughnessFactor": 0.22,
+        "metallicRoughnessTexture": {
+          "index": 3
+        }
+      },
+      "normalTexture": {
+        "index": 4,
+        "scale": 0.65
+      },
+      "extensions": {
+        "KHR_materials_clearcoat": {
+          "clearcoatFactor": 0.35,
+          "clearcoatRoughnessFactor": 0.12
+        }
+      }
+    },
+    {
+      "name": "MAT_AMIEN_Platinum_Ceramic_Print",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.9,
+        "roughnessFactor": 0.18,
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 1
+        }
+      },
+      "normalTexture": {
+        "index": 2,
+        "scale": 1.0
+      },
+      "alphaMode": "BLEND",
+      "doubleSided": false
+    }
+  ],
+  "textures": [
+    {
+      "name": "AMIEN_Label_BaseColor_Tex",
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "name": "AMIEN_Label_MetallicRoughness_Tex",
+      "source": 1,
+      "sampler": 0
+    },
+    {
+      "name": "AMIEN_Label_Normal_Tex",
+      "source": 2,
+      "sampler": 0
+    },
+    {
+      "name": "AMIEN_Cap_BrushedRoughness_Tex",
+      "source": 3,
+      "sampler": 0
+    },
+    {
+      "name": "AMIEN_Cap_TopNormal_Tex",
+      "source": 4,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "AMIEN_Label_BaseColor",
+      "bufferView": 16,
+      "mimeType": "image/png"
+    },
+    {
+      "name": "AMIEN_Label_MetallicRoughness",
+      "bufferView": 17,
+      "mimeType": "image/png"
+    },
+    {
+      "name": "AMIEN_Label_Normal",
+      "bufferView": 18,
+      "mimeType": "image/png"
+    },
+    {
+      "name": "AMIEN_Cap_BrushedRoughness",
+      "bufferView": 19,
+      "mimeType": "image/png"
+    },
+    {
+      "name": "AMIEN_Cap_TopNormal",
+      "bufferView": 20,
+      "mimeType": "image/png"
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 110376,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 110376,
+      "byteLength": 110376,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 220752,
+      "byteLength": 73584,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 294336,
+      "byteLength": 108000,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 402336,
+      "byteLength": 42924,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 445260,
+      "byteLength": 42924,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 488184,
+      "byteLength": 28616,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 516800,
+      "byteLength": 41472,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 558272,
+      "byteLength": 10512,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 568784,
+      "byteLength": 10512,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 579296,
+      "byteLength": 7008,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 586304,
+      "byteLength": 9504,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 595808,
+      "byteLength": 7548,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 603356,
+      "byteLength": 7548,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 610904,
+      "byteLength": 5032,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 615936,
+      "byteLength": 6912,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 622848,
+      "byteLength": 11608
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 634456,
+      "byteLength": 11657
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 646116,
+      "byteLength": 22781
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 668900,
+      "byteLength": 2744
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 671644,
+      "byteLength": 45135
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 9198,
+      "type": "VEC3",
+      "min": [
+        -0.038,
+        0.0,
+        -0.038
+      ],
+      "max": [
+        0.038,
+        0.298,
+        0.038
+      ]
+    },
+    {
+      "bufferView": 1,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 9198,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 9198,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 3,
+      "byteOffset": 0,
+      "componentType": 5123,
+      "count": 54000,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 4,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 3577,
+      "type": "VEC3",
+      "min": [
+        -0.03405,
+        0.0242,
+        -0.03405
+      ],
+      "max": [
+        0.03405,
+        0.2378,
+        0.03405
+      ]
+    },
+    {
+      "bufferView": 5,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 3577,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 6,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 3577,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 7,
+      "byteOffset": 0,
+      "componentType": 5123,
+      "count": 20736,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 8,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 876,
+      "type": "VEC3",
+      "min": [
+        -0.015,
+        0.272,
+        -0.015
+      ],
+      "max": [
+        0.015,
+        0.31,
+        0.015
+      ]
+    },
+    {
+      "bufferView": 9,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 876,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 10,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 876,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 11,
+      "byteOffset": 0,
+      "componentType": 5123,
+      "count": 4752,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 12,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 629,
+      "type": "VEC3",
+      "min": [
+        -0.02084034374161717,
+        0.068,
+        0.03131408889288614
+      ],
+      "max": [
+        0.02084034374161717,
+        0.184,
+        0.03802816326530612
+      ]
+    },
+    {
+      "bufferView": 13,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 629,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 14,
+      "byteOffset": 0,
+      "componentType": 5126,
+      "count": 629,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 15,
+      "byteOffset": 0,
+      "componentType": 5123,
+      "count": 3456,
+      "type": "SCALAR"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "amien_bottle.bin",
+      "byteLength": 716780
+    }
+  ]
+}

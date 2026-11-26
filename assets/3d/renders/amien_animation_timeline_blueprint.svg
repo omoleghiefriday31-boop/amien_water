@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940">
+  <defs>
+    <radialGradient id="tlBg" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#071C2D"/>
+      <stop offset="70%" stop-color="#080B10"/>
+      <stop offset="100%" stop-color="#05070A"/>
+    </radialGradient>
+    <linearGradient id="iceStream" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#BFE9F5"/>
+      <stop offset="50%" stop-color="#F5F8FA"/>
+      <stop offset="100%" stop-color="#C6B38A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="940" fill="url(#tlBg)"/>
+
+  <!-- Header -->
+  <text x="80" y="48" fill="#C8CDD2" font-family="Montserrat, sans-serif" font-size="11" font-weight="500" letter-spacing="4.5">AMIEN STAGE 04 — "WATER WRITES AMIEN" 3D FLUID SIMULATION &amp; 12.0S SEAMLESS TIMELINE</text>
+  <text x="1520" y="48" fill="#C6B38A" font-family="Montserrat, sans-serif" font-size="11" font-weight="500" letter-spacing="3.5" text-anchor="end">BLENDER MANTAFLOW + THREE.JS / GLSL</text>
+  <line x1="80" y1="68" x2="1520" y2="68" stroke="#C8CDD2" stroke-opacity="0.18"/>
+
+  <!-- ========================================================= -->
+  <!-- TOP DIAGRAM: 3D SPATIAL SPLINE TRAJECTORY (A -> J)        -->
+  <!-- ========================================================= -->
+  <g transform="translate(80, 92)">
+    <rect width="1440" height="390" fill="#080B10" fill-opacity="0.65" stroke="#C8CDD2" stroke-opacity="0.18"/>
+    <text x="32" y="34" fill="#C6B38A" font-family="Montserrat, sans-serif" font-size="10" font-weight="500" letter-spacing="3.5">04A. 3D SPATIAL FLUID TRAJECTORY &amp; CLOSED-LOOP CONSERVATION OF VOLUME</text>
+
+    <!-- Tilted Bottle Silhouette on Left -->
+    <g transform="translate(210, 225) rotate(58)">
+      <rect x="-26" y="-85" width="52" height="140" rx="2" fill="#071C2D" fill-opacity="0.55" stroke="#BFE9F5" stroke-opacity="0.7" stroke-width="1.3"/>
+      <path d="M -26 -85 Q -24 -115 -11 -128 L 11 -128 Q 24 -115 26 -85 Z" fill="#071C2D" fill-opacity="0.55" stroke="#BFE9F5" stroke-opacity="0.7" stroke-width="1.3"/>
+      <rect x="-11" y="-165" width="22" height="37" fill="#071C2D" fill-opacity="0.55" stroke="#BFE9F5" stroke-opacity="0.8" stroke-width="1.3"/>
+      <!-- Bottle_Opening_Pour_Point Marker at (0, -165) -->
+      <circle cx="0" cy="-165" r="6" fill="#C6B38A" stroke="#F5F8FA" stroke-width="1.5"/>
+    </g>
+    <text x="350" y="122" fill="#C6B38A" font-family="Consolas, monospace" font-size="11" font-weight="bold">Bottle_Opening_Pour_Point</text>
+    <text x="350" y="138" fill="#BFE9F5" font-family="Consolas, monospace" font-size="10">World: (-0.120m, +0.246m, 0.000m)</text>
+
+    <!-- Outbound Pouring Stream Path (Phase B-C) -->
+    <path d="M 350 138 C 415 150, 445 245, 495 275" fill="none" stroke="#BFE9F5" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="415" y="242" fill="#BFE9F5" font-family="Montserrat, sans-serif" font-size="9.5" letter-spacing="2">B–C. POUR STREAM</text>
+
+    <!-- 3D Liquid Wordmark A M I E N in Center-Right (Phase D-E) -->
+    <g transform="translate(795, 232) scale(1.18)">
+      <!-- Glowing 3D Liquid Stroke Halo -->
+      <text x="0" y="0" fill="none" stroke="#BFE9F5" stroke-opacity="0.35" stroke-width="8" font-family="Georgia, serif" font-size="78" letter-spacing="24" text-anchor="middle">AMIEN</text>
+      <text x="0" y="0" fill="#F5F8FA" stroke="#BFE9F5" stroke-width="1.5" font-family="Georgia, serif" font-size="78" letter-spacing="24" text-anchor="middle">AMIEN</text>
+    </g>
+    <!-- Satellite Droplets -->
+    <circle cx="535" cy="175" r="3.5" fill="#BFE9F5"/>
+    <circle cx="660" cy="158" r="2.5" fill="#F5F8FA"/>
+    <circle cx="790" cy="268" r="3" fill="#BFE9F5"/>
+    <circle cx="945" cy="162" r="3.5" fill="#BFE9F5"/>
+    <circle cx="1055" cy="248" r="2.8" fill="#F5F8FA"/>
+    <text x="795" y="312" fill="#F5F8FA" font-family="Montserrat, sans-serif" font-size="10" letter-spacing="3.5" text-anchor="middle">D–E. 3D VOLUMETRIC LIQUID TYPOGRAPHY (IOR 1.333 + CAPILLARY WAVE SHADER)</text>
+
+    <!-- Return Stream Overarching Spline (Phase F-H) -->
+    <path d="M 1065 175 C 1110 85, 720 35, 354 134" fill="none" stroke="url(#iceStream)" stroke-width="3.5" stroke-dasharray="8 5"/>
+    <text x="740" y="72" fill="#C6B38A" font-family="Montserrat, sans-serif" font-size="10" letter-spacing="3" text-anchor="middle">F–H. COALESCING RETURN STREAM RE-ENTERING BOTTLE OPENING</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- BOTTOM DIAGRAM: 12.0-SECOND MASTER GSAP / WEBGL TIMELINE  -->
+  <!-- ========================================================= -->
+  <g transform="translate(80, 512)">
+    <rect width="1440" height="368" fill="#080B10" fill-opacity="0.72" stroke="#C8CDD2" stroke-opacity="0.18"/>
+    <text x="32" y="36" fill="#C6B38A" font-family="Montserrat, sans-serif" font-size="10" font-weight="500" letter-spacing="3.5">04B. MASTER 12.0-SECOND CINEMATIC TIMELINE &amp; SEAMLESS LOOP CHOREOGRAPHY</text>
+
+    <!-- Time Axis Ruler (0.0s to 12.0s -> x = 260 to 1380, width = 1120px, 93.33px per second) -->
+    <line x1="260" y1="74" x2="1380" y2="74" stroke="#C8CDD2" stroke-opacity="0.35"/>
+    <text x="260" y="62" fill="#F5F8FA" font-family="Consolas, monospace" font-size="11" text-anchor="middle">0.0s</text>
+    <text x="447" y="62" fill="#BFE9F5" font-family="Consolas, monospace" font-size="11" text-anchor="middle">2.0s</text>
+    <text x="587" y="62" fill="#BFE9F5" font-family="Consolas, monospace" font-size="11" text-anchor="middle">3.5s</text>
+    <text x="773" y="62" fill="#BFE9F5" font-family="Consolas, monospace" font-size="11" text-anchor="middle">5.5s</text>
+    <text x="1053" y="62" fill="#C6B38A" font-family="Consolas, monospace" font-size="11" text-anchor="middle">8.5s</text>
+    <text x="1240" y="62" fill="#BFE9F5" font-family="Consolas, monospace" font-size="11" text-anchor="middle">10.5s</text>
+    <text x="1380" y="62" fill="#F5F8FA" font-family="Consolas, monospace" font-size="11" text-anchor="middle">12.0s (LOOP)</text>
+
+    <!-- Track 1: Bottle Reveal & Cap Levitation (0.0s - 2.0s) -->
+    <text x="32" y="114" fill="#F5F8FA" font-family="Montserrat, sans-serif" font-size="10" letter-spacing="2">1. BOTTLE REVEAL</text>
+    <rect x="260" y="96" width="187" height="26" fill="#071C2D" stroke="#BFE9F5" stroke-width="1"/>
+    <text x="353" y="113" fill="#F5F8FA" font-family="Consolas, monospace" font-size="10" text-anchor="middle">A. Reveal &amp; Cap Lift (2.0s)</text>
+
+    <!-- Track 2: Bottle Tilt (2.0s - 3.5s) -->
+    <text x="32" y="156" fill="#F5F8FA" font-family="Montserrat, sans-serif" font-size="10" letter-spacing="2">2. BOTTLE TILT</text>
+    <rect x="447" y="138" width="140" height="26" fill="#071C2D" stroke="#C6B38A" stroke-width="1"/>
+    <text x="517" y="155" fill="#C6B38A" font-family="Consolas, monospace" font-size="10" text-anchor="middle">B. Tilt 0°→58° (1.5s)</text>
+
+    <!-- Track 3: Water Pouring (3.5s - 5.5s) -->
+    <text x="32" y="198" fill="#F5F8FA" font-family="Montserrat, sans-serif" font-size="10" letter-spacing="2">3. WATER POURING</text>
+    <rect x="587" y="180" width="186" height="26" fill="#BFE9F5" fill-opacity="0.22" stroke="#BFE9F5" stroke-width="1.2"/>
+    <text x="680" y="197" fill="#BFE9F5" font-family="Consolas, monospace" font-size="10" text-anchor="middle">C. Stream Emergence (2.0s)</text>
+
+    <!-- Track 4: AMIEN Liquid Formation & Hold (5.5s - 8.5s) -->
+    <text x="32" y="240" fill="#F5F8FA" font-family="Montserrat, sans-serif" font-size="10" letter-spacing="2">4. LIQUID WORDMARK</text>
+    <rect x="773" y="222" width="280" height="26" fill="#C6B38A" fill-opacity="0.24" stroke="#C6B38A" stroke-width="1.4"/>
+    <text x="913" y="239" fill="#F5F8FA" font-family="Consolas, monospace" font-size="10" font-weight="bold" text-anchor="middle">D–E. Sculpt A-M-I-E-N &amp; Hold (3.0s)</text>
+
+    <!-- Track 5: Water Return to Bottle Opening (8.5s - 10.5s) -->
+    <text x="32" y="282" fill="#F5F8FA" font-family="Montserrat, sans-serif" font-size="10" letter-spacing="2">5. WATER RETURN</text>
+    <rect x="1053" y="264" width="187" height="26" fill="#BFE9F5" fill-opacity="0.22" stroke="#BFE9F5" stroke-width="1.2"/>
+    <text x="1146" y="281" fill="#BFE9F5" font-family="Consolas, monospace" font-size="10" text-anchor="middle">F–H. Return to Mouth (2.0s)</text>
+
+    <!-- Track 6: Bottle Reset & Seamless Loop (10.5s - 12.0s) -->
+    <text x="32" y="324" fill="#F5F8FA" font-family="Montserrat, sans-serif" font-size="10" letter-spacing="2">6. BOTTLE RESET</text>
+    <rect x="1240" y="306" width="140" height="26" fill="#071C2D" stroke="#C8CDD2" stroke-width="1"/>
+    <text x="1310" y="323" fill="#F5F8FA" font-family="Consolas, monospace" font-size="10" text-anchor="middle">I–J. Reset 58°→0° (1.5s)</text>
+  </g>
+</svg>

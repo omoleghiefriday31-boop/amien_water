@@ -1,0 +1,2598 @@
+/* ==========================================================================
+   AMIEN LUXURY BOTTLED WATER — STAGE 5 HERO & MASTER DESIGN SYSTEM STYLESHEET
+   Strictly implements Stage 2 Colour Tokens, Typography Scale, Grid & UI Rules
+   ========================================================================== */
+
+:root {
+  /* 1. Approved Stage 2 Colour Palette */
+  --color-midnight-black: #080B10;
+  --color-deep-ocean:     #071C2D;
+  --color-platinum:       #C8CDD2;
+  --color-crystal-white:  #F5F8FA;
+  --color-soft-champagne: #C6B38A;
+  --color-ice-blue:       #BFE9F5;
+
+  /* 2. Extended Surface & Atmospheric Tokens */
+  --surface-void:         #05070A;
+  --surface-primary:      #080B10;
+  --surface-ocean:        #071C2D;
+  --surface-glass:        rgba(7, 28, 45, 0.42);
+  --surface-glass-heavy:  rgba(8, 11, 16, 0.84);
+  --border-subtle:        rgba(200, 205, 210, 0.12);
+  --border-default:       rgba(200, 205, 210, 0.26);
+  --border-champagne:     rgba(198, 179, 138, 0.50);
+  --border-ice-glow:      rgba(191, 233, 245, 0.65);
+
+  /* 3. Approved Stage 2 Typography Stacks */
+  --font-display: 'Cormorant Garamond', 'Bodoni Moda', 'Didot', Georgia, serif;
+  --font-sans:    'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label:   'Montserrat', 'Plus Jakarta Sans', sans-serif;
+
+  /* 4. Harmonic Spacing Scale (8px Base) */
+  --space-2xs: 4px;
+  --space-xs:  8px;
+  --space-sm:  16px;
+  --space-md:  24px;
+  --space-lg:  32px;
+  --space-xl:  48px;
+  --space-2xl: 72px;
+
+  /* 5. Motion Physics */
+  --ease-luxury:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ambient: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--color-midnight-black);
+  color: var(--color-crystal-white);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  selection-background-color: var(--color-soft-champagne);
+}
+
+/* Accessible Skip Navigation Link */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 24px;
+  z-index: 999;
+  padding: 14px 24px;
+  background: var(--color-midnight-black);
+  border: 1px solid var(--color-ice-blue);
+  color: var(--color-crystal-white);
+  font-family: var(--font-label);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: top 200ms ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+::selection {
+  background: rgba(198, 179, 138, 0.28);
+  color: var(--color-crystal-white);
+}
+
+/* ==========================================================================
+   1. MINIMALIST LUXURY NAVIGATION BAR
+   ========================================================================== */
+.amien-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 88px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 64px;
+  background: linear-gradient(180deg, rgba(8, 11, 16, 0.82) 0%, rgba(8, 11, 16, 0.18) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  transition: height 500ms var(--ease-luxury), background 500ms var(--ease-luxury), border-color 500ms var(--ease-luxury);
+}
+
+.amien-header.is-scrolled {
+  height: 72px;
+  background: var(--surface-glass-heavy);
+  border-bottom-color: rgba(200, 205, 210, 0.20);
+}
+
+/* Brand Wordmark SVG Link */
+.amien-logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--color-crystal-white);
+  transition: opacity 400ms var(--ease-luxury), transform 400ms var(--ease-luxury);
+}
+
+.amien-logo-link:hover {
+  opacity: 0.88;
+}
+
+.amien-logo-link:focus-visible {
+  outline: 1px solid var(--color-ice-blue);
+  outline-offset: 6px;
+}
+
+.amien-logo-svg {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+
+/* Primary Navigation Links */
+.amien-nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.amien-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+
+.amien-nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 6px 0;
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-platinum);
+  transition: color 400ms var(--ease-luxury);
+}
+
+.amien-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-soft-champagne);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 450ms var(--ease-luxury);
+}
+
+.amien-nav-link:hover,
+.amien-nav-link.is-active {
+  color: var(--color-crystal-white);
+}
+
+.amien-nav-link:hover::after,
+.amien-nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.amien-nav-link:focus-visible {
+  outline: 1px solid var(--color-ice-blue);
+  outline-offset: 4px;
+}
+
+/* Subtle Discovery Button in Header */
+.amien-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.btn-nav-discover {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  background: rgba(7, 28, 45, 0.38);
+  border: 1px solid rgba(198, 179, 138, 0.42);
+  color: var(--color-soft-champagne);
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 450ms var(--ease-luxury), border-color 450ms var(--ease-luxury), background 450ms var(--ease-luxury), box-shadow 450ms var(--ease-luxury);
+}
+
+.btn-nav-discover .discover-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-ice-blue);
+  box-shadow: 0 0 8px var(--color-ice-blue);
+  transition: transform 450ms var(--ease-luxury);
+}
+
+.btn-nav-discover:hover {
+  background: rgba(198, 179, 138, 0.14);
+  border-color: var(--color-soft-champagne);
+  color: var(--color-crystal-white);
+  box-shadow: 0 8px 24px rgba(198, 179, 138, 0.14);
+}
+
+.btn-nav-discover:hover .discover-dot {
+  transform: scale(1.4);
+}
+
+/* Mobile Menu Trigger (2-Line Architectural Icon) */
+.amien-menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 7px;
+  padding: 0;
+  z-index: 110;
+}
+
+.amien-menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 1px;
+  background-color: var(--color-crystal-white);
+  transition: transform 450ms var(--ease-luxury), background-color 450ms var(--ease-luxury);
+}
+
+.amien-menu-toggle.is-open span:first-child {
+  transform: translateY(4px) rotate(45deg);
+  background-color: var(--color-soft-champagne);
+}
+
+.amien-menu-toggle.is-open span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+  background-color: var(--color-soft-champagne);
+}
+
+/* Mobile Nocturnal Overlay Menu */
+.amien-mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: radial-gradient(ellipse 80% 60% at 50% 35%, #071C2D 0%, #080B10 80%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 96px 32px 48px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 550ms var(--ease-luxury);
+}
+
+.amien-mobile-drawer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.amien-mobile-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  margin-bottom: 44px;
+}
+
+.amien-mobile-nav-link {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--color-crystal-white);
+  text-decoration: none;
+  transition: color 350ms var(--ease-luxury);
+}
+
+.amien-mobile-nav-link span {
+  font-family: var(--font-label);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: var(--color-soft-champagne);
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+.amien-mobile-nav-link:hover {
+  color: var(--color-ice-blue);
+}
+
+/* ==========================================================================
+   2. FULL-SCREEN IMMERSIVE HERO SECTION LAYOUT
+   ========================================================================== */
+.amien-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  /* Midnight Black (#080B10) & Deep Ocean Blue (#071C2D) Stage */
+  background:
+    radial-gradient(ellipse 68% 64% at 67% 46%, rgba(7, 28, 45, 0.92) 0%, rgba(8, 11, 16, 0.96) 66%, #05070A 100%);
+}
+
+/* Subtle Architectural Guide Hairlines */
+.amien-hero-grid-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  max-width: 1520px;
+  margin: 0 auto;
+  border-left: 1px solid rgba(200, 205, 210, 0.045);
+  border-right: 1px solid rgba(200, 205, 210, 0.045);
+}
+
+.amien-hero-grid-lines::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 44%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent 0%, rgba(200, 205, 210, 0.06) 25%, rgba(200, 205, 210, 0.06) 75%, transparent 100%);
+}
+
+/* 3D WebGL Viewport Stage (Full Viewport Canvas, Bottle Centre-Right) */
+.amien-hero-3d-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: grab;
+}
+
+.amien-hero-3d-stage:active {
+  cursor: grabbing;
+}
+
+#amienHeroCanvas,
+#amienCollectionCanvas,
+#amienStatementCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+
+/* Fallback Visual Container (Hidden when 3D WebGL is active) */
+.amien-hero-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8%;
+  pointer-events: none;
+}
+
+.amien-hero-fallback.is-active {
+  display: flex;
+}
+
+.amien-fallback-figure {
+  position: relative;
+  width: min(56vw, 720px);
+  height: auto;
+}
+
+.amien-fallback-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 28px 64px rgba(5, 7, 10, 0.9));
+}
+
+/* ==========================================================================
+   3. EDITORIAL LEFT COLUMN (TYPOGRAPHY & CTAS)
+   ========================================================================== */
+.amien-hero-container {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 112px 64px 72px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 32px;
+  align-items: center;
+  pointer-events: none; /* Allow pointer drag on the 3D stage outside interactive text/buttons */
+}
+
+.amien-hero-editorial {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+/* Eyebrow: THE AMIEN EXPERIENCE */
+.amien-eyebrow-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  opacity: 0;
+  transform: translateY(22px);
+  animation: amienRevealUp 1000ms var(--ease-luxury) 150ms forwards;
+}
+
+.amien-eyebrow-line {
+  width: 28px;
+  height: 1px;
+  background-color: var(--color-soft-champagne);
+}
+
+.amien-eyebrow {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-ice-blue);
+}
+
+/* Headline: PURE ELEGANCE. PERFECTED BY NATURE. */
+.amien-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 4.3vw + 0.8rem, 4.85rem);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: 0.02em;
+  color: var(--color-crystal-white);
+  margin-bottom: 28px;
+}
+
+.amien-headline-line1 {
+  display: block;
+  opacity: 0;
+  transform: translateY(28px);
+  animation: amienRevealUp 1100ms var(--ease-luxury) 280ms forwards;
+}
+
+.amien-headline-line2 {
+  display: block;
+  font-style: italic;
+  color: var(--color-soft-champagne);
+  margin-top: 4px;
+  opacity: 0;
+  transform: translateY(28px);
+  animation: amienRevealUp 1100ms var(--ease-luxury) 410ms forwards;
+}
+
+/* Architectural Divider Rule */
+.amien-editorial-divider {
+  width: 88px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-platinum) 0%, transparent 100%);
+  margin-bottom: 28px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: amienDrawLine 1100ms var(--ease-luxury) 520ms forwards;
+}
+
+/* Supporting Copy */
+.amien-supporting-copy {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 0.32vw + 0.92rem, 1.15rem);
+  font-weight: 300;
+  line-height: 1.80;
+  letter-spacing: 0.015em;
+  color: var(--color-platinum);
+  max-width: 48ch;
+  margin-bottom: 42px;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: amienRevealUp 1100ms var(--ease-luxury) 620ms forwards;
+}
+
+/* CTA Button Group */
+.amien-cta-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: amienRevealUp 1100ms var(--ease-luxury) 760ms forwards;
+}
+
+/* Primary CTA: EXPLORE AMIEN */
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 19px 38px;
+  background: linear-gradient(135deg, #D5C5A1 0%, #C6B38A 50%, #DFD1B0 100%);
+  border: 1px solid var(--color-soft-champagne);
+  color: var(--color-midnight-black);
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 450ms var(--ease-luxury), box-shadow 450ms var(--ease-luxury), filter 450ms var(--ease-luxury);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(245, 248, 250, 0.55), transparent);
+  transform: skewX(-22deg);
+  transition: left 650ms var(--ease-luxury);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(198, 179, 138, 0.24);
+  filter: brightness(1.06);
+}
+
+.btn-primary:hover::before {
+  left: 140%;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:focus-visible {
+  outline: 1px solid var(--color-ice-blue);
+  outline-offset: 4px;
+}
+
+/* Secondary CTA: DISCOVER OUR STORY */
+.btn-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 19px 36px;
+  background: rgba(7, 28, 45, 0.38);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(200, 205, 210, 0.34);
+  color: var(--color-crystal-white);
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 450ms var(--ease-luxury), color 450ms var(--ease-luxury), background 450ms var(--ease-luxury), transform 450ms var(--ease-luxury), box-shadow 450ms var(--ease-luxury);
+}
+
+.btn-secondary .btn-line {
+  width: 18px;
+  height: 1px;
+  background-color: var(--color-soft-champagne);
+  transition: width 450ms var(--ease-luxury), background-color 450ms var(--ease-luxury);
+}
+
+.btn-secondary:hover {
+  background: rgba(7, 28, 45, 0.68);
+  border-color: var(--color-ice-blue);
+  color: var(--color-ice-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(191, 233, 245, 0.12);
+}
+
+.btn-secondary:hover .btn-line {
+  width: 28px;
+  background-color: var(--color-ice-blue);
+}
+
+.btn-secondary:focus-visible {
+  outline: 1px solid var(--color-ice-blue);
+  outline-offset: 4px;
+}
+
+/* Subtle Vessel & Edition Micro-Spec Strip below CTAs */
+.amien-hero-specs {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: amienRevealUp 1100ms var(--ease-luxury) 920ms forwards;
+}
+
+.amien-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.amien-spec-label {
+  font-family: var(--font-label);
+  font-size: 9px;
+  letter-spacing: 0.26em;
+  color: rgba(200, 205, 210, 0.58);
+  text-transform: uppercase;
+}
+
+.amien-spec-value {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--color-crystal-white);
+}
+
+/* ==========================================================================
+   4. SIGNATURE 3D STAGE HUD & INTERACTIVE PHASE CONTROLLER (BOTTOM RIGHT)
+   ========================================================================== */
+.amien-stage-hud {
+  position: absolute;
+  bottom: 32px;
+  right: 64px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 20px;
+  background: rgba(8, 11, 16, 0.72);
+  border: 1px solid rgba(200, 205, 210, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  opacity: 0;
+  animation: amienRevealUp 1000ms var(--ease-luxury) 1050ms forwards;
+}
+
+.hud-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-ice-blue);
+  box-shadow: 0 0 10px var(--color-ice-blue);
+  animation: amienPulse 2.4s ease-in-out infinite;
+}
+
+.hud-phase-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 225px;
+}
+
+.hud-phase-eyebrow {
+  font-family: var(--font-label);
+  font-size: 8.5px;
+  letter-spacing: 0.26em;
+  color: var(--color-soft-champagne);
+  text-transform: uppercase;
+}
+
+.hud-phase-name {
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--color-crystal-white);
+  text-transform: uppercase;
+}
+
+.hud-progress-track {
+  width: 96px;
+  height: 2px;
+  background: rgba(200, 205, 210, 0.18);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.hud-progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-ice-blue), var(--color-soft-champagne));
+}
+
+.hud-btn {
+  background: transparent;
+  border: 1px solid rgba(200, 205, 210, 0.24);
+  color: var(--color-platinum);
+  font-family: var(--font-label);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  padding: 7px 12px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 300ms ease, color 300ms ease, background 300ms ease;
+}
+
+.hud-btn:hover {
+  border-color: var(--color-ice-blue);
+  color: var(--color-crystal-white);
+  background: rgba(191, 233, 245, 0.08);
+}
+
+/* Interactive 3D Drag Hint */
+.amien-3d-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 64px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  letter-spacing: 0.26em;
+  color: rgba(200, 205, 210, 0.55);
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  animation: amienRevealUp 1000ms var(--ease-luxury) 1150ms forwards;
+}
+
+.amien-3d-hint svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--color-soft-champagne);
+}
+
+/* ==========================================================================
+   5. KEYFRAME ANIMATIONS
+   ========================================================================== */
+@keyframes amienRevealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes amienDrawLine {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes amienPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+/* ==========================================================================
+   6. RESPONSIVE BREAKPOINTS (DESKTOP, TABLET, MOBILE)
+   ========================================================================== */
+@media (max-width: 1279px) {
+  .amien-header {
+    padding: 0 40px;
+  }
+  .amien-hero-container {
+    padding: 104px 40px 64px;
+  }
+  .amien-hero-editorial {
+    grid-column: 1 / span 6;
+  }
+  .amien-stage-hud {
+    right: 40px;
+  }
+  .amien-3d-hint {
+    left: 40px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .amien-nav,
+  .btn-nav-discover {
+    display: none;
+  }
+  .amien-menu-toggle {
+    display: inline-flex;
+  }
+  .amien-header {
+    height: 68px;
+    padding: 0 24px;
+  }
+  .amien-hero {
+    align-items: flex-end;
+  }
+  .amien-hero-container {
+    padding: 46vh 24px 96px;
+    grid-template-columns: 1fr;
+  }
+  .amien-hero-editorial {
+    grid-column: 1 / -1;
+    max-width: 560px;
+    background: linear-gradient(180deg, rgba(8, 11, 16, 0.0) 0%, rgba(8, 11, 16, 0.78) 22%, rgba(8, 11, 16, 0.92) 100%);
+    padding: 28px 0 0;
+  }
+  .amien-stage-hud {
+    left: 24px;
+    right: 24px;
+    bottom: 18px;
+    justify-content: space-between;
+  }
+  .amien-3d-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .amien-header {
+    padding: 0 18px;
+  }
+  .amien-hero-container {
+    padding: 42vh 18px 86px;
+  }
+  .amien-headline {
+    font-size: 2.15rem;
+    margin-bottom: 18px;
+  }
+  .amien-supporting-copy {
+    font-size: 0.92rem;
+    margin-bottom: 24px;
+  }
+  .amien-cta-group {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    padding: 16px 20px;
+  }
+  .amien-hero-specs {
+    margin-top: 22px;
+    padding-top: 16px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .amien-stage-hud {
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .hud-phase-info {
+    min-width: 0;
+    flex: 1;
+  }
+  .hud-phase-eyebrow,
+  .hud-phase-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hud-progress-track {
+    display: none;
+  }
+  .hud-btn {
+    padding: 7px 10px;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* ==========================================================================
+   7. GLOBAL SECTION ARCHITECTURE & SCROLL-REVEAL CHOREOGRAPHY (SECTIONS 1–7)
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+html.js-gsap {
+  scroll-behavior: auto;
+}
+
+/* Fixed 2px Scroll Progress Hairline */
+.amien-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 120;
+  background: linear-gradient(90deg, var(--color-ice-blue) 0%, var(--color-soft-champagne) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Subtle Non-Blocking Entrance Veil */
+.amien-page-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: radial-gradient(ellipse 65% 55% at 50% 48%, #071C2D 0%, #05070A 78%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 650ms var(--ease-luxury);
+}
+
+.amien-page-veil.is-cleared {
+  opacity: 0;
+}
+
+.amien-page-veil-mark {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.42em;
+  color: var(--color-crystal-white);
+  opacity: 0.72;
+}
+
+.amien-section {
+  position: relative;
+  width: 100%;
+  padding: 168px 0;
+  overflow: hidden;
+}
+
+.amien-section-container {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+
+/* Scroll-Reveal Utility Classes (GSAP takes ownership when html.js-gsap is set) */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 1050ms var(--ease-luxury), transform 1050ms var(--ease-luxury);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.js-gsap .reveal-on-scroll {
+  transition: none;
+}
+
+.reveal-delay-1 { transition-delay: 120ms; }
+.reveal-delay-2 { transition-delay: 240ms; }
+.reveal-delay-3 { transition-delay: 360ms; }
+.reveal-delay-4 { transition-delay: 480ms; }
+
+/* Restrained Liquid Ripple Feedback */
+.amien-liquid-ripple {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(191, 233, 245, 0.72);
+  box-shadow: 0 0 12px rgba(191, 233, 245, 0.35);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.4);
+  z-index: 150;
+  animation: amienLiquidRing 760ms var(--ease-luxury) forwards;
+}
+
+@keyframes amienLiquidRing {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(8.5);
+  }
+}
+
+/* Ambient Subtle Caustic Refraction Aura */
+.amien-caustic-aura {
+  position: absolute;
+  inset: -15%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 28% at 50% 48%, rgba(191, 233, 245, 0.08) 0%, transparent 72%),
+    radial-gradient(ellipse 28% 22% at 45% 56%, rgba(198, 179, 138, 0.05) 0%, transparent 70%);
+  animation: amienCausticDrift 16s var(--ease-ambient) infinite alternate;
+}
+
+@keyframes amienCausticDrift {
+  0%   { transform: translate3d(-1.5%, -1%, 0) scale(1); opacity: 0.75; }
+  100% { transform: translate3d(1.5%, 1.2%, 0) scale(1.06); opacity: 1; }
+}
+
+/* Parallax Image Mask in Brand Story */
+.amien-story-media-mask {
+  overflow: hidden;
+  position: relative;
+}
+
+.amien-story-img {
+  will-change: transform;
+  transform: scale(1.06);
+}
+
+/* Section Eyebrow & Headline System */
+.section-eyebrow-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.section-eyebrow-index {
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--color-soft-champagne);
+}
+
+.section-eyebrow-rule {
+  width: 28px;
+  height: 1px;
+  background-color: rgba(198, 179, 138, 0.55);
+}
+
+.section-eyebrow-text {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-ice-blue);
+}
+
+.section-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 3.4vw + 0.8rem, 4.0rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  color: var(--color-crystal-white);
+  margin-bottom: 28px;
+}
+
+.section-headline em {
+  font-style: italic;
+  color: var(--color-soft-champagne);
+  font-weight: 300;
+}
+
+.section-hairline {
+  width: 84px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-platinum), transparent);
+  margin-bottom: 32px;
+}
+
+.section-lead {
+  font-family: var(--font-sans);
+  font-size: clamp(1.02rem, 0.32vw + 0.92rem, 1.1875rem);
+  font-weight: 300;
+  line-height: 1.82;
+  letter-spacing: 0.015em;
+  color: var(--color-platinum);
+  max-width: 58ch;
+}
+
+.section-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.78;
+  letter-spacing: 0.01em;
+  color: rgba(200, 205, 210, 0.82);
+  max-width: 58ch;
+}
+
+/* ==========================================================================
+   SECTION 1: BRAND STORY (#story)
+   Headline: MORE THAN WATER. AN EXPRESSION OF ELEGANCE.
+   ========================================================================== */
+.amien-story-section {
+  background: linear-gradient(180deg, #05070A 0%, #080B10 30%, #071C2D 85%, #080B10 100%);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.amien-story-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.amien-story-narrative {
+  grid-column: 1 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.amien-story-quote {
+  margin: 16px 0;
+  padding: 24px 0 24px 28px;
+  border-left: 1px solid var(--color-soft-champagne);
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1.5vw + 0.9rem, 2.05rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.38;
+  color: var(--color-crystal-white);
+}
+
+.amien-story-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 16px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.story-pillar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.story-pillar-num {
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  letter-spacing: 0.28em;
+  color: var(--color-soft-champagne);
+}
+
+.story-pillar-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--color-crystal-white);
+  letter-spacing: 0.03em;
+}
+
+.story-pillar-desc {
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: rgba(200, 205, 210, 0.72);
+}
+
+/* Right Visual Stage in Brand Story */
+.amien-story-visual-col {
+  grid-column: 8 / span 5;
+  position: relative;
+}
+
+.amien-story-frame {
+  position: relative;
+  border: 1px solid rgba(200, 205, 210, 0.18);
+  background: radial-gradient(ellipse at 50% 40%, #071C2D 0%, #080B10 85%);
+  padding: 20px;
+}
+
+/* 4px Architectural Corner Ticks */
+.amien-story-frame::before,
+.amien-story-frame::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--color-soft-champagne);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.amien-story-frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.amien-story-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+.amien-story-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.amien-story-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  color: rgba(200, 205, 210, 0.68);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   SECTION 2: THE COLLECTION (#collection) — INTERACTIVE 3D VESSEL STAGE
+   Headline: THE AMIEN COLLECTION. (Zero generic e-commerce cards!)
+   ========================================================================== */
+.amien-collection-section {
+  background: radial-gradient(ellipse 75% 60% at 50% 48%, #071C2D 0%, #080B10 74%, #05070A 100%);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.collection-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.collection-header .section-hairline {
+  background: linear-gradient(90deg, transparent, var(--color-soft-champagne), transparent);
+  width: 140px;
+}
+
+/* Bespoke Architectural 3D Vessel Stage */
+.collection-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+/* Left Column: Expression & Vessel Selector Controls */
+.collection-controls-panel {
+  grid-column: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 40px 36px;
+  background: rgba(8, 11, 16, 0.68);
+  border: 1px solid rgba(200, 205, 210, 0.16);
+  backdrop-filter: blur(14px);
+}
+
+.collection-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.collection-group-label {
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--color-soft-champagne);
+  text-transform: uppercase;
+}
+
+.collection-expression-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.expression-tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 20px 22px;
+  background: rgba(7, 28, 45, 0.28);
+  border: 1px solid rgba(200, 205, 210, 0.20);
+  color: var(--color-crystal-white);
+  text-align: left;
+  cursor: pointer;
+  transition: all 450ms var(--ease-luxury);
+}
+
+.expression-tab-btn:hover {
+  border-color: rgba(191, 233, 245, 0.50);
+  background: rgba(7, 28, 45, 0.52);
+}
+
+.expression-tab-btn.is-active {
+  background: rgba(198, 179, 138, 0.10);
+  border-color: var(--color-soft-champagne);
+  box-shadow: 0 12px 32px rgba(5, 7, 10, 0.55);
+}
+
+.expr-btn-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.expr-btn-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--color-crystal-white);
+}
+
+.expr-btn-sub {
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  color: var(--color-platinum);
+  text-transform: uppercase;
+}
+
+.expr-swatch-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 248, 250, 0.5);
+}
+
+.expr-swatch-dot.swatch-platinum {
+  background: linear-gradient(135deg, #F5F8FA, #C8CDD2, #7E8790);
+}
+
+.expr-swatch-dot.swatch-champagne {
+  background: linear-gradient(135deg, #EDE4CE, #C6B38A, #9A8458);
+}
+
+/* Format Size Selector (750 ML vs 330 ML) */
+.collection-size-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.size-pill-btn {
+  padding: 16px 14px;
+  background: rgba(7, 28, 45, 0.24);
+  border: 1px solid rgba(200, 205, 210, 0.20);
+  color: var(--color-platinum);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 400ms var(--ease-luxury);
+}
+
+.size-pill-btn:hover {
+  border-color: var(--color-ice-blue);
+  color: var(--color-crystal-white);
+}
+
+.size-pill-btn.is-active {
+  border-color: var(--color-ice-blue);
+  background: rgba(191, 233, 245, 0.10);
+  color: var(--color-crystal-white);
+}
+
+.size-pill-vol {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+
+.size-pill-edition {
+  font-family: var(--font-label);
+  font-size: 8.5px;
+  letter-spacing: 0.22em;
+  color: var(--color-soft-champagne);
+  text-transform: uppercase;
+}
+
+/* Camera Angle Preset Bar */
+.collection-camera-presets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.cam-preset-btn {
+  padding: 10px 12px;
+  background: transparent;
+  border: 1px solid rgba(200, 205, 210, 0.18);
+  color: var(--color-platinum);
+  font-family: var(--font-label);
+  font-size: 9px;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 350ms ease;
+}
+
+.cam-preset-btn:hover,
+.cam-preset-btn.is-active {
+  border-color: var(--color-soft-champagne);
+  color: var(--color-crystal-white);
+  background: rgba(198, 179, 138, 0.12);
+}
+
+/* Center Column: Interactive 3D WebGL Vessel Stage */
+.collection-3d-pedestal {
+  grid-column: 5 / span 4;
+  position: relative;
+  min-height: 620px;
+  background: radial-gradient(ellipse 70% 65% at 50% 52%, rgba(7, 28, 45, 0.72) 0%, rgba(8, 11, 16, 0.88) 78%);
+  border: 1px solid rgba(200, 205, 210, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.collection-3d-pedestal:active {
+  cursor: grabbing;
+}
+
+#amienCollectionCanvas {
+  width: 100%;
+  height: 100%;
+  min-height: 620px;
+  display: block;
+}
+
+.collection-3d-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 16px;
+  background: rgba(8, 11, 16, 0.78);
+  border: 1px solid rgba(200, 205, 210, 0.18);
+  font-family: var(--font-label);
+  font-size: 8.5px;
+  letter-spacing: 0.26em;
+  color: var(--color-ice-blue);
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Right Column: Live Vessel Dossier & Architectural Specifications */
+.collection-dossier-panel {
+  grid-column: 9 / span 4;
+  padding: 40px 36px;
+  background: rgba(8, 11, 16, 0.68);
+  border: 1px solid rgba(200, 205, 210, 0.16);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.dossier-edition-kicker {
+  font-family: var(--font-label);
+  font-size: 10px;
+  letter-spacing: 0.30em;
+  color: var(--color-ice-blue);
+  text-transform: uppercase;
+}
+
+.dossier-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--color-crystal-white);
+  margin: 8px 0 14px;
+}
+
+.dossier-description {
+  font-size: 15px;
+  line-height: 1.76;
+  color: var(--color-platinum);
+}
+
+.dossier-spec-table {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dossier-spec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  gap: 12px;
+}
+
+.dossier-spec-key {
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  color: rgba(200, 205, 210, 0.65);
+  text-transform: uppercase;
+}
+
+.dossier-spec-val {
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  color: var(--color-crystal-white);
+  text-align: right;
+}
+
+/* ==========================================================================
+   SECTION 3: THE PURITY PROCESS (#purity)
+   Headline: EVERY DETAIL MATTERS.
+   ========================================================================== */
+.amien-purity-section {
+  background: linear-gradient(180deg, #080B10 0%, #061420 50%, #080B10 100%);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.purity-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 32px;
+  align-items: flex-end;
+  margin-bottom: 72px;
+}
+
+.purity-intro-left {
+  grid-column: 1 / span 7;
+}
+
+.purity-intro-right {
+  grid-column: 8 / span 5;
+}
+
+/* 5-Stage Architectural Process Continuum */
+.purity-process-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid rgba(200, 205, 210, 0.20);
+  border-bottom: 1px solid rgba(200, 205, 210, 0.20);
+}
+
+.purity-step-card {
+  position: relative;
+  padding: 44px 28px;
+  border-right: 1px solid rgba(200, 205, 210, 0.12);
+  background: rgba(8, 11, 16, 0.42);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  transition: background 500ms var(--ease-luxury), border-color 500ms var(--ease-luxury);
+  cursor: pointer;
+}
+
+.purity-step-card:last-child {
+  border-right: none;
+}
+
+.purity-step-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-ice-blue), var(--color-soft-champagne));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 550ms var(--ease-luxury);
+}
+
+.purity-step-card:hover,
+.purity-step-card.is-active {
+  background: rgba(7, 28, 45, 0.55);
+}
+
+.purity-step-card:hover::before,
+.purity-step-card.is-active::before {
+  transform: scaleX(1);
+}
+
+.purity-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.purity-step-num {
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--color-soft-champagne);
+}
+
+.purity-step-icon {
+  width: 32px;
+  height: 32px;
+  stroke: var(--color-ice-blue);
+  stroke-width: 1.1;
+  fill: none;
+}
+
+.purity-step-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  color: var(--color-crystal-white);
+  margin-bottom: 12px;
+}
+
+.purity-step-desc {
+  font-size: 14px;
+  line-height: 1.72;
+  color: rgba(200, 205, 210, 0.78);
+}
+
+.purity-step-tag {
+  font-family: var(--font-label);
+  font-size: 8.5px;
+  letter-spacing: 0.24em;
+  color: var(--color-ice-blue);
+  text-transform: uppercase;
+  padding-top: 16px;
+  border-top: 1px solid rgba(200, 205, 210, 0.10);
+}
+
+/* ==========================================================================
+   SECTION 4: LUXURY LIFESTYLE (#lifestyle)
+   Headline: AN ELEVATED WAY TO EXPERIENCE WATER.
+   ========================================================================== */
+.amien-lifestyle-section {
+  background: #080B10;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.lifestyle-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 64px;
+  flex-wrap: wrap;
+}
+
+/* Asymmetric 12-Column Editorial Gallery for the 5 Environments */
+.lifestyle-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 28px;
+}
+
+.lifestyle-card {
+  position: relative;
+  border: 1px solid rgba(200, 205, 210, 0.16);
+  background: #06090E;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 460px;
+}
+
+.lifestyle-card-1 { grid-column: 1 / span 7; min-height: 520px; }
+.lifestyle-card-2 { grid-column: 8 / span 5; min-height: 520px; }
+.lifestyle-card-3 { grid-column: 1 / span 4; min-height: 440px; }
+.lifestyle-card-4 { grid-column: 5 / span 4; min-height: 440px; }
+.lifestyle-card-5 { grid-column: 9 / span 4; min-height: 440px; }
+
+.lifestyle-card-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.08;
+  will-change: transform, scale;
+  transition: scale 1200ms var(--ease-luxury), filter 800ms var(--ease-luxury);
+  filter: brightness(0.88) contrast(1.06);
+}
+
+.lifestyle-card:hover .lifestyle-card-media {
+  scale: 1.13;
+  filter: brightness(0.98) contrast(1.08);
+}
+
+.lifestyle-card-overlay {
+  position: relative;
+  z-index: 2;
+  padding: 36px 32px;
+  background: linear-gradient(180deg, rgba(8, 11, 16, 0.0) 0%, rgba(8, 11, 16, 0.78) 45%, rgba(5, 7, 10, 0.94) 100%);
+  border-top: 1px solid rgba(200, 205, 210, 0.08);
+}
+
+.lifestyle-env-kicker {
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--color-soft-champagne);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.lifestyle-env-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  color: var(--color-crystal-white);
+  margin-bottom: 10px;
+}
+
+.lifestyle-env-desc {
+  font-size: 14px;
+  line-height: 1.68;
+  color: rgba(200, 205, 210, 0.82);
+  max-width: 48ch;
+}
+
+/* ==========================================================================
+   SECTION 5: BRAND STATEMENT (#statement) — FULL-WIDTH 3D MONOLITH STAGE
+   Headline: PURE WATER. TIMELESS PRESENCE.
+   ========================================================================== */
+.amien-statement-section {
+  position: relative;
+  width: 100%;
+  min-height: 86vh;
+  padding: 140px 0;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(ellipse 75% 65% at 50% 50%, #071C2D 0%, #080B10 70%, #040609 100%);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.statement-3d-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+#amienStatementCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.statement-content-wrap {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 0 64px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: center;
+  pointer-events: none;
+}
+
+.statement-text-block {
+  grid-column: 1 / span 6;
+  pointer-events: auto;
+}
+
+.statement-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 4.8vw + 0.8rem, 5.2rem);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: 0.03em;
+  color: var(--color-crystal-white);
+  margin-bottom: 28px;
+}
+
+.statement-headline span {
+  display: block;
+}
+
+.statement-headline em {
+  font-style: italic;
+  color: var(--color-soft-champagne);
+}
+
+.statement-right-quote {
+  grid-column: 9 / span 4;
+  padding: 32px;
+  background: rgba(8, 11, 16, 0.68);
+  border: 1px solid rgba(200, 205, 210, 0.18);
+  backdrop-filter: blur(14px);
+  pointer-events: auto;
+}
+
+.statement-right-quote p {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.48;
+  color: var(--color-crystal-white);
+  margin-bottom: 16px;
+}
+
+.statement-right-quote cite {
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  font-style: normal;
+  letter-spacing: 0.28em;
+  color: var(--color-soft-champagne);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   SECTION 6: CONTACT AND PARTNERSHIPS (#contact)
+   Headline: LET'S EXPERIENCE SOMETHING EXTRAORDINARY.
+   ========================================================================== */
+.amien-contact-section {
+  background: linear-gradient(180deg, #080B10 0%, #071624 65%, #05070A 100%);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 48px;
+  align-items: flex-start;
+}
+
+.contact-channels-col {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.partnership-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.partner-channel-card {
+  padding: 20px 24px;
+  background: rgba(7, 28, 45, 0.25);
+  border: 1px solid rgba(200, 205, 210, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: all 400ms var(--ease-luxury);
+}
+
+.partner-channel-card:hover,
+.partner-channel-card.is-active {
+  background: rgba(198, 179, 138, 0.10);
+  border-color: var(--color-soft-champagne);
+}
+
+.partner-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.partner-card-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--color-crystal-white);
+  letter-spacing: 0.03em;
+}
+
+.partner-card-sub {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: rgba(200, 205, 210, 0.72);
+}
+
+.partner-card-arrow {
+  font-family: var(--font-label);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--color-soft-champagne);
+}
+
+/* Right Column: Refined Architectural Contact Form */
+.contact-form-col {
+  grid-column: 6 / span 7;
+  padding: 52px 48px;
+  background: rgba(8, 11, 16, 0.76);
+  border: 1px solid rgba(200, 205, 210, 0.18);
+  backdrop-filter: blur(18px);
+}
+
+.amien-concierge-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.form-row-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--color-platinum);
+  text-transform: uppercase;
+  transition: color 300ms ease;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(200, 205, 210, 0.28);
+  padding: 12px 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: var(--color-crystal-white);
+  outline: none;
+  border-radius: 0;
+  transition: border-color 400ms var(--ease-luxury);
+}
+
+.form-select {
+  cursor: pointer;
+  background-color: #080B10;
+}
+
+.form-select option {
+  background-color: #080B10;
+  color: var(--color-crystal-white);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 92px;
+  line-height: 1.5;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: rgba(200, 205, 210, 0.36);
+}
+
+.form-field:focus-within .form-label {
+  color: var(--color-ice-blue);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-bottom-color: var(--color-ice-blue);
+}
+
+/* Inquiry Pillar Pills inside Form */
+.form-pillar-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.inquiry-pill {
+  padding: 10px 16px;
+  background: rgba(7, 28, 45, 0.32);
+  border: 1px solid rgba(200, 205, 210, 0.22);
+  color: var(--color-platinum);
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 350ms var(--ease-luxury);
+}
+
+.inquiry-pill:hover,
+.inquiry-pill.is-selected {
+  border-color: var(--color-soft-champagne);
+  background: rgba(198, 179, 138, 0.14);
+  color: var(--color-crystal-white);
+}
+
+.form-submit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+}
+
+.form-privacy-note {
+  font-size: 12px;
+  color: rgba(200, 205, 210, 0.58);
+}
+
+.form-confirmation-box {
+  display: none;
+  padding: 36px;
+  border: 1px solid var(--color-soft-champagne);
+  background: rgba(198, 179, 138, 0.08);
+  text-align: center;
+}
+
+.form-confirmation-box.is-visible {
+  display: block;
+}
+
+.form-confirmation-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--color-crystal-white);
+  margin-bottom: 10px;
+}
+
+.form-confirmation-text {
+  font-size: 14.5px;
+  color: var(--color-platinum);
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   SECTION 7: FOOTER (.amien-footer) & LEGAL MODALS
+   ========================================================================== */
+.amien-footer {
+  background-color: #05070A;
+  border-top: 1px solid rgba(200, 205, 210, 0.16);
+  padding: 96px 0 48px;
+  color: var(--color-platinum);
+}
+
+.footer-top-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 32px;
+  padding-bottom: 64px;
+  border-bottom: 1px solid rgba(200, 205, 210, 0.12);
+}
+
+.footer-brand-col {
+  grid-column: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-tagline {
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  letter-spacing: 0.30em;
+  color: var(--color-soft-champagne);
+  text-transform: uppercase;
+}
+
+.footer-brand-desc {
+  font-size: 14px;
+  line-height: 1.78;
+  color: rgba(200, 205, 210, 0.70);
+  max-width: 38ch;
+}
+
+.footer-nav-col {
+  grid-column: 6 / span 2;
+}
+
+.footer-social-col {
+  grid-column: 8 / span 2;
+}
+
+.footer-contact-col {
+  grid-column: 10 / span 3;
+}
+
+.footer-col-heading {
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--color-crystal-white);
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.footer-link-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.footer-link {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: rgba(200, 205, 210, 0.70);
+  text-decoration: none;
+  transition: color 350ms ease, transform 350ms ease;
+  display: inline-block;
+}
+
+.footer-link:hover {
+  color: var(--color-crystal-white);
+  transform: translateX(4px);
+}
+
+.footer-contact-item {
+  margin-bottom: 16px;
+}
+
+.footer-contact-label {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 8.5px;
+  letter-spacing: 0.24em;
+  color: var(--color-soft-champagne);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.footer-contact-val {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--color-crystal-white);
+  text-decoration: none;
+}
+
+.footer-bottom-bar {
+  padding-top: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-family: var(--font-label);
+  font-size: 10px;
+  letter-spacing: 0.20em;
+  color: rgba(200, 205, 210, 0.50);
+  text-transform: uppercase;
+}
+
+.footer-legal-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.footer-legal-btn {
+  background: none;
+  border: none;
+  color: rgba(200, 205, 210, 0.62);
+  font-family: var(--font-label);
+  font-size: 10px;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 300ms ease;
+}
+
+.footer-legal-btn:hover {
+  color: var(--color-crystal-white);
+}
+
+/* Luxury Legal & Policy Modal */
+.amien-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(5, 7, 10, 0.86);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms var(--ease-luxury);
+}
+
+.amien-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.amien-modal-dialog {
+  max-width: 680px;
+  width: 100%;
+  max-height: 82vh;
+  overflow-y: auto;
+  background: #080B10;
+  border: 1px solid rgba(198, 179, 138, 0.40);
+  padding: 48px;
+  position: relative;
+}
+
+.amien-modal-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: transparent;
+  border: 1px solid rgba(200, 205, 210, 0.25);
+  color: var(--color-crystal-white);
+  font-family: var(--font-label);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.amien-modal-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--color-crystal-white);
+  margin-bottom: 18px;
+}
+
+.amien-modal-body {
+  font-size: 14.5px;
+  line-height: 1.78;
+  color: var(--color-platinum);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   8. RESPONSIVE MEDIA QUERIES FOR SECTIONS 1–7
+   ========================================================================== */
+@media (max-width: 1279px) {
+  .amien-section-container,
+  .statement-content-wrap {
+    padding: 0 40px;
+  }
+  .purity-process-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .collection-controls-panel {
+    grid-column: 1 / span 5;
+  }
+  .collection-3d-pedestal {
+    grid-column: 6 / span 7;
+  }
+  .collection-dossier-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1023px) {
+  .amien-section {
+    padding: 104px 0;
+  }
+  .amien-section-container,
+  .statement-content-wrap {
+    padding: 0 24px;
+  }
+  .amien-story-narrative,
+  .amien-story-visual-col,
+  .collection-controls-panel,
+  .collection-3d-pedestal,
+  .collection-dossier-panel,
+  .purity-intro-left,
+  .purity-intro-right,
+  .statement-text-block,
+  .statement-right-quote,
+  .contact-channels-col,
+  .contact-form-col {
+    grid-column: 1 / -1;
+  }
+  .collection-3d-pedestal,
+  #amienCollectionCanvas {
+    min-height: 500px;
+  }
+  .purity-process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lifestyle-card-1,
+  .lifestyle-card-2,
+  .lifestyle-card-3,
+  .lifestyle-card-4 {
+    grid-column: span 6;
+    min-height: 420px;
+  }
+  .lifestyle-card-5 {
+    grid-column: 1 / -1;
+    min-height: 380px;
+  }
+  .footer-top-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-brand-col,
+  .footer-contact-col {
+    grid-column: 1 / -1;
+  }
+  .footer-nav-col,
+  .footer-social-col {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 639px) {
+  .amien-section {
+    padding: 76px 0;
+  }
+  .amien-section-container,
+  .statement-content-wrap {
+    padding: 0 18px;
+  }
+  .amien-story-pillars,
+  .purity-process-grid,
+  .form-row-2col,
+  .lifestyle-bento-grid,
+  .footer-top-grid {
+    grid-template-columns: 1fr;
+  }
+  .collection-controls-panel,
+  .collection-dossier-panel {
+    padding: 28px 20px;
+  }
+  .collection-3d-pedestal,
+  #amienCollectionCanvas {
+    min-height: 420px;
+  }
+  .lifestyle-card-1,
+  .lifestyle-card-2,
+  .lifestyle-card-3,
+  .lifestyle-card-4,
+  .lifestyle-card-5,
+  .footer-nav-col,
+  .footer-social-col,
+  .footer-contact-col {
+    grid-column: 1 / -1;
+    min-height: 360px;
+  }
+  .footer-nav-col,
+  .footer-social-col,
+  .footer-contact-col {
+    min-height: auto;
+  }
+  .contact-form-col {
+    padding: 28px 18px;
+  }
+  .amien-modal-dialog {
+    padding: 32px 20px;
+  }
+  .amien-statement-section {
+    padding: 96px 0;
+  }
+  .statement-right-quote {
+    padding: 24px 20px;
+  }
+}
+
+/* ==========================================================================
+   9. PREMIUM BUTTON SHEEN, 3D FALLBACKS, FORM VALIDATION & REDUCED MOTION
+   ========================================================================== */
+
+/* Pointer-Tracking Radial Specular Highlight on Interactive Luxury Controls */
+.btn-primary,
+.btn-secondary,
+.btn-nav-discover,
+.expression-tab-btn,
+.partner-channel-card {
+  --btn-mx: 50%;
+  --btn-my: 50%;
+}
+
+.btn-secondary::after,
+.btn-nav-discover::after,
+.expression-tab-btn::after,
+.partner-channel-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    180px circle at var(--btn-mx) var(--btn-my),
+    rgba(191, 233, 245, 0.14) 0%,
+    rgba(198, 179, 138, 0.08) 42%,
+    transparent 75%
+  );
+  transition: opacity 400ms var(--ease-luxury);
+}
+
+.expression-tab-btn,
+.partner-channel-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-secondary:hover::after,
+.btn-nav-discover:hover::after,
+.expression-tab-btn:hover::after,
+.partner-channel-card:hover::after {
+  opacity: 1;
+}
+
+.btn-secondary:active,
+.btn-nav-discover:active,
+.size-pill-btn:active,
+.cam-preset-btn:active,
+.inquiry-pill:active,
+.hud-btn:active {
+  transform: scale(0.982);
+}
+
+/* Fallback Visual Containers for Collection & Statement 3D Stages */
+.collection-3d-fallback,
+.statement-3d-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.collection-3d-fallback.is-active,
+.statement-3d-fallback.is-active {
+  display: flex;
+}
+
+.collection-3d-fallback img {
+  max-height: 88%;
+  width: auto;
+  object-fit: contain;
+}
+
+.statement-3d-fallback img {
+  max-height: 92%;
+  width: auto;
+  opacity: 0.55;
+  object-fit: contain;
+}
+
+/* Refined Form Validation & Confirmation Reset */
+.form-field.has-error .form-label {
+  color: #E8B4B8;
+}
+
+.form-field.has-error .form-input,
+.form-field.has-error .form-textarea {
+  border-bottom-color: rgba(232, 180, 184, 0.8);
+}
+
+.form-error-msg {
+  display: none;
+  font-family: var(--font-label);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: #E8B4B8;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.form-field.has-error .form-error-msg {
+  display: block;
+}
+
+.btn-reset-inquiry {
+  margin-top: 24px;
+}
+
+/* Comprehensive Reduced Motion Override (Accessible & Immediate Visibility) */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  html.js-gsap {
+    scroll-behavior: auto !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .amien-page-veil {
+    display: none !important;
+  }
+
+  .amien-scroll-progress {
+    display: none !important;
+  }
+
+  .amien-caustic-aura {
+    animation: none !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .amien-story-img,
+  .lifestyle-card-media {
+    transform: none !important;
+    scale: 1 !important;
+  }
+}

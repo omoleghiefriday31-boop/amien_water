@@ -330,6 +330,7 @@ img {
    HERO SECTION & INNER PAGE HEROES (ARCHITECTURAL NEGATIVE SPACE)
    ========================================================================== */
 .amien-hero {
+  background: #F8F8F5;
   background-color: var(--color-porcelain);
   padding: calc(80px + 72px) 0 112px;
   min-height: min(92vh, 920px);
@@ -350,6 +351,7 @@ img {
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
+  background-color: var(--color-porcelain);
 }
 
 .amien-hero-copy .amien-lead {
@@ -365,15 +367,17 @@ img {
   display: flex;
   justify-content: center;
   align-items: center;
+  background-color: var(--color-porcelain);
 }
 
 .amien-hero-frame {
+  position: relative;
   width: 100%;
   max-width: 540px;
   aspect-ratio: 3 / 4;
   background-color: var(--color-porcelain);
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 .amien-hero-frame img {
@@ -381,17 +385,22 @@ img {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  filter: brightness(1.035) contrast(1.02);
+  -webkit-mask-image: radial-gradient(ellipse 68% 76% at 52% 54%, #000000 54%, transparent 98%);
+  mask-image: radial-gradient(ellipse 68% 76% at 52% 54%, #000000 54%, transparent 98%);
 }
 
 /* Inner Page Architectural Openers */
 .amien-page-hero {
+  background: #F8F8F5;
   background-color: var(--color-porcelain);
   padding: calc(80px + 88px) 0 88px;
   border-bottom: 1px solid var(--color-border-light);
 }
 
 .amien-page-hero--ivory {
-  background-color: var(--color-ivory);
+  background: #F8F8F5;
+  background-color: var(--color-porcelain);
 }
 
 .amien-page-hero-inner {
@@ -422,14 +431,15 @@ img {
   max-height: 620px;
   width: 100%;
   overflow: hidden;
-  border-radius: 2px;
-  background-color: var(--color-ivory);
+  background-color: var(--color-porcelain);
 }
 
 .amien-page-hero--split .amien-page-hero-visual img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 52%, #000000 60%, transparent 98%);
+  mask-image: radial-gradient(ellipse 72% 76% at 50% 52%, #000000 60%, transparent 98%);
 }
 
 /* ==========================================================================

@@ -232,6 +232,13 @@ export function initAMIENExperience() {
       hero3D.setTime(2.2);
     }
     hero3D.init();
+  } else if ((collectionCanvas || statementCanvas) && typeof loadAMIEN3DAssets !== 'undefined') {
+    loadAMIEN3DAssets(
+      './assets/3d/models/amien_bottle_hero_interactive.glb',
+      './assets/3d/models/amien_liquid_typography_3d.glb'
+    )
+      .then(({ bottleData }) => initSection3DStages(bottleData))
+      .catch(() => activateSectionFallbacks());
   }
 
   // Live OS Reduced-Motion Change Listener
@@ -283,7 +290,7 @@ export function initAMIENExperience() {
   const navLinks = Array.from(document.querySelectorAll('.amien-nav-link'));
 
   function setActiveNavSection(sectionId) {
-    const mapped = sectionId === 'lifestyle' || sectionId === 'statement' ? 'purity' : sectionId;
+    const mapped = sectionId === 'lifestyle' ? 'purity' : sectionId;
     navLinks.forEach((link) => {
       link.classList.toggle('is-active', link.dataset.navSection === mapped);
     });
@@ -296,11 +303,11 @@ export function initAMIENExperience() {
     if (hasGSAP && typeof window.ScrollToPlugin !== 'undefined' && !isReducedMotion) {
       window.gsap.to(window, {
         duration: 1.15,
-        scrollTo: { y: targetEl, offsetY: 72 },
+        scrollTo: { y: targetEl, offsetY: 80 },
         ease: 'power3.inOut',
       });
     } else {
-      const top = targetEl.getBoundingClientRect().top + window.scrollY - 72;
+      const top = targetEl.getBoundingClientRect().top + window.scrollY - 80;
       window.scrollTo({
         top: Math.max(0, top),
         behavior: isReducedMotion ? 'auto' : 'smooth',
@@ -500,9 +507,8 @@ export function initAMIENExperience() {
         activateCard();
       }
     });
-    card.addEventListener('click', (e) => {
+    card.addEventListener('click', () => {
       activateCard();
-      spawnLiquidRipple(e.clientX, e.clientY);
     });
   });
 
@@ -697,53 +703,8 @@ export function initAMIENExperience() {
   });
 
   // ------------------------------------------------------------------------
-  // 8. PREMIUM CURSOR-TRACKING BUTTON SHEEN & LIQUID RIPPLES
+  // 8. CLEAN INTERACTIVE TRANSITIONS (CSS-HANDLED IN amien-components.css)
   // ------------------------------------------------------------------------
-  function spawnLiquidRipple(clientX, clientY) {
-    if (isReducedMotion || (!clientX && !clientY)) return;
-    const ring = document.createElement('span');
-    ring.className = 'amien-liquid-ripple';
-    ring.style.left = `${clientX}px`;
-    ring.style.top = `${clientY}px`;
-    document.body.appendChild(ring);
-    setTimeout(() => ring.remove(), 800);
-  }
-
-  const interactiveSheenEls = document.querySelectorAll(
-    '.btn-primary, .btn-secondary, .btn-nav-discover, .expression-tab-btn, .partner-channel-card'
-  );
-
-  interactiveSheenEls.forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const rect = el.getBoundingClientRect();
-      el.style.setProperty('--btn-mx', `${e.clientX - rect.left}px`);
-      el.style.setProperty('--btn-my', `${e.clientY - rect.top}px`);
-
-      // Subtle magnetic pull on primary/secondary buttons (desktop fine-pointer only)
-      if (
-        hasGSAP &&
-        !isReducedMotion &&
-        window.innerWidth >= 1024 &&
-        (el.classList.contains('btn-primary') || el.classList.contains('btn-secondary'))
-      ) {
-        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
-        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 4;
-        window.gsap.to(el, { x: dx, y: dy, duration: 0.35, ease: 'power2.out' });
-      }
-    });
-
-    el.addEventListener('pointerleave', () => {
-      if (hasGSAP && !isReducedMotion) {
-        window.gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: 'power3.out' });
-      }
-    });
-
-    if (el.classList.contains('btn-primary') || el.classList.contains('btn-secondary')) {
-      el.addEventListener('click', (e) => {
-        if (e.clientX || e.clientY) spawnLiquidRipple(e.clientX, e.clientY);
-      });
-    }
-  });
 
   // ------------------------------------------------------------------------
   // 9. GSAP + SCROLLTRIGGER CHOREOGRAPHY (WITH GRACEFUL FALLBACK)
@@ -798,8 +759,8 @@ export function initAMIENExperience() {
         }
       }
 
-      // 9c. Staggered Section Entrances & Hairline Draws
-      document.querySelectorAll('.amien-section').forEach((sec) => {
+      // 9c. Staggered Section Entrances & Hairline Draws across all page bands
+      document.querySelectorAll('.amien-section, .amien-manifesto-band, .amien-panorama-caption-band, .amien-glacier-callout, .amien-page-hero').forEach((sec) => {
         const reveals = Array.from(sec.querySelectorAll('.reveal-on-scroll')).filter(
           (el) => !el.classList.contains('section-hairline')
         );
@@ -910,18 +871,20 @@ export function initAMIENExperience() {
         });
       }
 
-      // 9f. Active Navigation Section ScrollSpy
-      ['home', 'story', 'collection', 'purity', 'lifestyle', 'statement', 'contact'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top 45%',
-          end: 'bottom 45%',
-          onEnter: () => setActiveNavSection(id),
-          onEnterBack: () => setActiveNavSection(id),
+      // 9f. Active Navigation Section ScrollSpy (only when nav links target hash sections)
+      if (navLinks.some((link) => Boolean(link.dataset.navSection))) {
+        ['home', 'story', 'collection', 'purity', 'lifestyle', 'statement', 'contact'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top 45%',
+            end: 'bottom 45%',
+            onEnter: () => setActiveNavSection(id),
+            onEnterBack: () => setActiveNavSection(id),
+          });
         });
-      });
+      }
     });
 
     // Reduced Motion: Ensure immediate crisp visibility without motion obstruction
@@ -945,21 +908,23 @@ export function initAMIENExperience() {
     );
     document.querySelectorAll('.reveal-on-scroll').forEach((el) => io.observe(el));
 
-    // ScrollSpy fallback
-    const spy = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.target.id) {
-            setActiveNavSection(entry.target.id);
-          }
-        });
-      },
-      { threshold: 0.35 }
-    );
-    ['home', 'story', 'collection', 'purity', 'lifestyle', 'statement', 'contact'].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) spy.observe(el);
-    });
+    // ScrollSpy fallback (only when nav links target hash sections)
+    if (navLinks.some((link) => Boolean(link.dataset.navSection))) {
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && entry.target.id) {
+              setActiveNavSection(entry.target.id);
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      ['home', 'story', 'collection', 'purity', 'lifestyle', 'statement', 'contact'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) spy.observe(el);
+      });
+    }
   } else {
     document.querySelectorAll('.reveal-on-scroll').forEach((el) => el.classList.add('is-visible'));
   }

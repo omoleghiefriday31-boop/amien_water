@@ -1,0 +1,471 @@
+/* ==========================================================================
+   AMIEN REUSABLE NAVIGATION & BUTTON COMPONENTS
+   Official AMIEN Specification — Shared across all AMIEN website pages.
+   Load after `amien-fonts.css` (and page layout CSS).
+   ========================================================================== */
+
+:root {
+  /* Navigation Tokens */
+  --nav-height-desktop: 80px;
+  --nav-height-mobile: 68px;
+  --nav-bg: #F8F8F5;
+  --nav-text: #292F31;
+  --nav-text-hover: #829EAA;
+  --nav-active-underline: #AFC8D2;
+  --nav-border: #E5E5DF;
+  --nav-pad-x-desktop: 72px;
+  --nav-pad-x-mobile: 24px;
+
+  /* Button Tokens */
+  --btn-height-desktop: 50px;
+  --btn-height-mobile: 46px;
+  --btn-pad-x: 30px;
+  --btn-radius: 2px;
+  --btn-transition-duration: 350ms;
+  --btn-transition-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --btn-transition: 250ms ease;
+
+  --btn-primary-bg: #292F31;
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-border: #292F31;
+
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: #292F31;
+  --btn-secondary-border: #292F31;
+
+  --btn-hover-bg: #DCEAF0;
+  --btn-hover-text: #292F31;
+  --btn-hover-border: #AFC8D2;
+  --btn-hover-shadow-primary: 0 4px 12px rgba(41, 47, 49, 0.08);
+  --btn-hover-shadow-secondary: 0 4px 12px rgba(41, 47, 49, 0.06);
+}
+
+/* ==========================================================================
+   1. REUSABLE TOP NAVIGATION BAR (.amien-header)
+   ========================================================================== */
+.amien-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height-desktop);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--nav-pad-x-desktop);
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  box-shadow: none;
+  transition: background-color var(--btn-transition), border-color var(--btn-transition);
+}
+
+.amien-header.is-scrolled {
+  height: var(--nav-height-desktop);
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  box-shadow: none;
+}
+
+/* Brand Logo Links & Wordmark */
+.amien-logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--nav-text);
+  transition: opacity var(--btn-transition);
+}
+
+.amien-header .amien-logo-link {
+  color: var(--nav-text);
+}
+
+.amien-logo-link:hover {
+  opacity: 0.78;
+}
+
+.amien-logo-link:focus-visible {
+  outline: 1px solid var(--nav-text-hover);
+  outline-offset: 6px;
+}
+
+.amien-logo-wordmark {
+  display: inline-block;
+  font-family: var(--font-logo, 'Neue Haas Grotesk Display', 'Neue Haas Grotesk', 'Inter', sans-serif);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--nav-text);
+  font-synthesis: none;
+}
+
+.amien-footer .amien-footer-logo-wordmark {
+  font-family: var(--font-logo, 'Neue Haas Grotesk Display', 'Neue Haas Grotesk', sans-serif);
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: 0.24em;
+  color: var(--nav-text);
+}
+
+/* Primary Navigation Links */
+.amien-nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.amien-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+
+.amien-nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 6px 0;
+  font-family: var(--font-nav, 'Manrope', 'Plus Jakarta Sans', sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--nav-text);
+  transition: color var(--btn-transition);
+}
+
+.amien-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--nav-active-underline);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--btn-transition);
+}
+
+.amien-nav-link:hover {
+  color: var(--nav-text-hover);
+}
+
+.amien-nav-link.is-active {
+  color: var(--nav-text);
+}
+
+.amien-nav-link.is-active:hover {
+  color: var(--nav-text-hover);
+}
+
+.amien-nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.amien-nav-link:focus-visible {
+  outline: 1px solid var(--nav-text-hover);
+  outline-offset: 4px;
+}
+
+/* Header Action Container */
+.amien-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Mobile Menu Trigger Button */
+.amien-menu-toggle {
+  display: none;
+  width: 46px;
+  height: 46px;
+  background-color: transparent;
+  border: 1px solid var(--nav-text);
+  border-radius: var(--btn-radius);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  z-index: 110;
+  transform: translateY(0);
+  box-shadow: none;
+  transition:
+    background-color var(--btn-transition-duration) var(--btn-transition-easing),
+    border-color var(--btn-transition-duration) var(--btn-transition-easing),
+    transform var(--btn-transition-duration) var(--btn-transition-easing),
+    box-shadow var(--btn-transition-duration) var(--btn-transition-easing);
+}
+
+.amien-menu-toggle:hover {
+  background-color: var(--btn-hover-bg);
+  border-color: var(--btn-hover-border);
+  transform: translateY(-2px);
+  box-shadow: var(--btn-hover-shadow-secondary);
+}
+
+.amien-menu-toggle:hover:active,
+.amien-menu-toggle:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.amien-menu-toggle:focus-visible {
+  outline: 2px solid var(--nav-text);
+  outline-offset: 3px;
+}
+
+.amien-menu-toggle span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background-color: var(--nav-text);
+  transition: transform var(--btn-transition), background-color var(--btn-transition);
+}
+
+.amien-menu-toggle.is-open span:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.amien-menu-toggle.is-open span:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   2. REUSABLE BUTTON COMPONENTS (.amien-btn)
+   Mastercard-Inspired Fluid Hover Interaction (350ms cubic-bezier(0.22, 1, 0.36, 1))
+   ========================================================================== */
+.amien-btn,
+.btn-primary,
+.btn-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: var(--btn-height-desktop);
+  padding: 0 var(--btn-pad-x);
+  border-radius: var(--btn-radius);
+  font-family: var(--font-button, 'Manrope', 'Plus Jakarta Sans', sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  transform: translateY(0);
+  transition:
+    background-color var(--btn-transition-duration) var(--btn-transition-easing),
+    border-color var(--btn-transition-duration) var(--btn-transition-easing),
+    color var(--btn-transition-duration) var(--btn-transition-easing),
+    transform var(--btn-transition-duration) var(--btn-transition-easing),
+    box-shadow var(--btn-transition-duration) var(--btn-transition-easing);
+}
+
+/* Primary Solid Button */
+.amien-btn--primary,
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: 1px solid var(--btn-primary-border);
+}
+
+.amien-btn--primary:hover,
+.btn-primary:hover {
+  background-color: var(--btn-hover-bg);
+  color: var(--btn-hover-text);
+  border-color: var(--btn-hover-border);
+  transform: translateY(-2px);
+  box-shadow: var(--btn-hover-shadow-primary);
+  filter: none;
+}
+
+/* Primary Button Arrow Motion (fluid slide without shifting button label) */
+.amien-btn .btn-arrow,
+.btn-primary .btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform var(--btn-transition-duration) var(--btn-transition-easing);
+}
+
+.amien-btn--primary:hover .btn-arrow,
+.btn-primary:hover .btn-arrow {
+  transform: translateX(3px);
+}
+
+/* Secondary Outline Button */
+.amien-btn--secondary,
+.btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  border: 1px solid var(--btn-secondary-border);
+}
+
+/* Accessible contrast modifier when placing a secondary outline button on #080B10 dark backdrops */
+.amien-btn--secondary.amien-btn--on-dark,
+.btn-secondary.btn-secondary--on-dark {
+  background-color: transparent;
+  color: #F8F8F5;
+  border-color: rgba(248, 248, 245, 0.56);
+}
+
+.amien-btn--secondary:hover,
+.btn-secondary:hover,
+.amien-btn--secondary.amien-btn--on-dark:hover,
+.btn-secondary.btn-secondary--on-dark:hover {
+  background-color: var(--btn-hover-bg);
+  border-color: var(--btn-hover-border);
+  color: var(--btn-hover-text);
+  transform: translateY(-2px);
+  box-shadow: var(--btn-hover-shadow-secondary);
+}
+
+/* Pressed / Active State: smoothly return to resting vertical baseline */
+.amien-btn:hover:active,
+.amien-btn:active,
+.amien-btn--primary:hover:active,
+.amien-btn--primary:active,
+.btn-primary:hover:active,
+.btn-primary:active,
+.amien-btn--secondary:hover:active,
+.amien-btn--secondary:active,
+.btn-secondary:hover:active,
+.btn-secondary:active,
+.amien-btn--secondary.amien-btn--on-dark:hover:active,
+.btn-secondary.btn-secondary--on-dark:hover:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.amien-btn:active .btn-arrow,
+.btn-primary:active .btn-arrow {
+  transform: translateX(1px);
+}
+
+/* Accessible Focus Rings */
+.amien-btn:focus-visible,
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 2px solid #829EAA;
+  outline-offset: 3px;
+}
+
+.amien-header .amien-btn:focus-visible {
+  outline-color: var(--nav-text);
+}
+
+.amien-btn--on-dark:focus-visible,
+.btn-secondary--on-dark:focus-visible {
+  outline-color: var(--btn-hover-bg);
+}
+
+/* Prevent sticky lifted hover state on coarse/touch devices */
+@media (hover: none) {
+  .amien-btn:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .amien-menu-toggle:hover {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  .amien-btn--primary:hover .btn-arrow,
+  .btn-primary:hover .btn-arrow {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   3. RESPONSIVE BREAKPOINTS (DESKTOP COMPACT & MOBILE SPEC)
+   ========================================================================== */
+@media (max-width: 1279px) {
+  .amien-header {
+    padding: 0 64px;
+  }
+
+  .amien-nav-list {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .amien-nav,
+  .btn-nav-discover {
+    display: none;
+  }
+
+  .amien-menu-toggle {
+    display: inline-flex;
+  }
+
+  .amien-header {
+    height: var(--nav-height-mobile);
+    padding: 0 24px;
+  }
+
+  .amien-header.is-scrolled {
+    height: var(--nav-height-mobile);
+  }
+
+  .amien-header .amien-logo-wordmark {
+    font-size: 18px;
+  }
+
+  .amien-footer .amien-footer-logo-wordmark {
+    font-size: 21px;
+  }
+
+  .amien-btn,
+  .btn-primary,
+  .btn-secondary {
+    height: 48px;
+    padding: 0 28px;
+  }
+}
+
+@media (max-width: 639px) {
+  .amien-header {
+    height: var(--nav-height-mobile);
+    padding: 0 20px;
+  }
+
+  .amien-btn,
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    height: var(--btn-height-mobile);
+    padding: 0 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amien-btn,
+  .btn-primary,
+  .btn-secondary,
+  .amien-menu-toggle,
+  .amien-btn .btn-arrow,
+  .btn-primary .btn-arrow {
+    transition-duration: 0.01ms !important;
+  }
+
+  .amien-btn:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .amien-menu-toggle:hover,
+  .amien-btn--primary:hover .btn-arrow,
+  .btn-primary:hover .btn-arrow {
+    transform: none !important;
+  }
+}
+

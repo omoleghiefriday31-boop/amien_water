@@ -1,0 +1,9 @@
+@font-face {
+    font-family: 'Neue Haas Grotesk ';
+    src: local('Neue Haas Grotesk  Black'), local('Neue-Haas-Grotesk--Black'),
+        url('NeueHaasDisplay-Black.woff2') format('woff2'),
+        url('NeueHaasDisplay-Black.woff') format('woff'),
+        url('NeueHaasDisplay-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+  }

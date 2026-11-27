@@ -4,47 +4,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMIEN — Pure Elegance. Beyond Expectation. | Luxury Bottled Water</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <title>AMIEN — The Elegance of Pure Water</title>
   <meta name="description"
-    content="Discover a refined expression of purity. AMIEN brings an extraordinary perspective to the simple experience of drinking water across fine dining, luxury hotels, and private collections." />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#080B10" />
+    content="AMIEN is a luxury bottled drinking water brand combining optical clarity, architectural extra-flint glass presentation, and refined hospitality service." />
+  <meta name="theme-color" content="#F8F8F5" />
 
   <!-- Open Graph & Social Sharing Metadata -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="AMIEN" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="AMIEN — Pure Elegance. Beyond Expectation." />
+  <meta property="og:title" content="AMIEN — The Elegance of Pure Water" />
   <meta property="og:description"
-    content="Luxury bottled drinking water defined by purity, architectural restraint, and exceptional tabletop presentation." />
-  <meta property="og:image" content="./assets/3d/renders/amien_anim_03_liquid_wordmark.png" />
+    content="Discover a more refined expression of everyday hydration in sculpted extra-flint glass." />
+  <meta property="og:image" content="./assets/images/hero_bottle_porcelain.jpg" />
 
-  <!-- Twitter Card Metadata -->
+  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AMIEN — Pure Elegance. Beyond Expectation." />
+  <meta name="twitter:title" content="AMIEN — The Elegance of Pure Water" />
   <meta name="twitter:description"
-    content="Discover a refined expression of purity. Engineered for the world's finest dining rooms, luxury hotels, and executive sanctums." />
-  <meta name="twitter:image" content="./assets/3d/renders/amien_anim_03_liquid_wordmark.png" />
+    content="Sculptural glass architecture and quiet purity for refined hospitality and private tables." />
+  <meta name="twitter:image" content="./assets/images/hero_bottle_porcelain.jpg" />
 
-  <!-- Bespoke AMIEN Monogram Seal Favicon -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080B10'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23C6B38A' stroke-width='1.5'/%3E%3Ctext x='32' y='41' fill='%23F5F8FA' font-family='Georgia,serif' font-size='28' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
+  <!-- Self-Hosted Typography (@font-face WOFF2) -->
+  <link rel="preload" as="font" type="font/woff2" href="./publicfonts/NeueHaasDisplay-Roman/NeueHaasDisplay-Roman.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="./publicfonts/NeueHaasDisplay-Mediu/NeueHaasDisplay-Mediu.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/manrope-500-normal-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="./css/amien-fonts.css?v=20261127l" />
 
-  <!-- Preload Optimized Binary 3D Assets in Parallel -->
-  <link rel="preload" as="fetch" href="./assets/3d/models/amien_bottle_hero_interactive.glb" crossorigin="anonymous" />
-  <link rel="preload" as="fetch" href="./assets/3d/models/amien_liquid_typography_3d.glb" crossorigin="anonymous" />
+  <!-- Light Porcelain Editorial Design System & Reusable Navigation/Buttons -->
+  <link rel="stylesheet" href="./css/amien-design-system.css?v=20261127l" />
+  <link rel="stylesheet" href="./css/amien-components.css?v=20261127l" />
 
-  <!-- Google Fonts: Cormorant Garamond (Display Serif), Plus Jakarta Sans (Body), Montserrat (Labels & Nav) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
-    rel="stylesheet" />
-
-  <!-- Master Design System & Full Landing Page Stylesheet -->
-  <link rel="stylesheet" href="./css/amien-design-system.css" />
-
-  <!-- Structured Data (Verified Brand & Product Metadata) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -59,52 +49,31 @@
 
 <body>
 
-  <!-- Accessible Skip Navigation Link -->
   <a href="#mainContent" class="skip-link">Skip to main content</a>
 
-  <!-- Scroll Progress Hairline & Entrance Curtain -->
   <div class="amien-scroll-progress" id="amienScrollProgress" aria-hidden="true"></div>
   <div class="amien-page-veil" id="amienPageVeil" aria-hidden="true">
     <span class="amien-page-veil-mark">AMIEN</span>
   </div>
 
-  <!-- ====================================================================
-       MINIMALIST LUXURY NAVIGATION BAR
-       ==================================================================== -->
+  <!-- Minimalist Reusable Top Navigation Bar -->
   <header class="amien-header" id="amienHeader" role="banner">
-    <!-- Bespoke AMIEN Wordmark ('The Crystalline Apex' with Meniscus-A & Suspended-Vertex M) -->
-    <a href="#home" class="amien-logo-link" aria-label="AMIEN Home">
-      <svg class="amien-logo-svg" viewBox="-265 -48 560 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <g fill="currentColor">
-          <path
-            d="M -216 -40 L -214 -40 L -185 40 L -178 40 L -178 42 L -201 42 L -201 40 L -194 40 L -203 14 Q -217 19 -231 14 L -240 40 L -232 40 L -232 42 L -254 42 L -254 40 L -246 40 Z M -217 -26 L -230 11 Q -217 16 -204 11 Z" />
-          <path
-            d="M -118 40 L -111 -40 L -119 -40 L -119 -42 L -101 -42 L -75 18 L -49 -42 L -31 -42 L -31 -40 L -39 -40 L -32 40 L -24 40 L -24 42 L -50 42 L -50 40 L -41 40 L -47 -28 L -75 34 L -77 34 L -104 -28 L -110 40 L -101 40 L -101 42 L -125 42 L -125 40 Z" />
-          <path
-            d="M 24 -42 L 50 -42 L 50 -40 L 41 -40 L 41 40 L 50 40 L 50 42 L 24 42 L 24 40 L 33 40 L 33 -40 L 24 -40 Z" />
-          <path
-            d="M 102 -42 L 160 -42 L 161 -27 L 159 -27 Q 157 -39 144 -39 L 119 -39 L 119 -3 L 140 -3 Q 149 -3 151 -12 L 153 -12 L 153 8 L 151 8 Q 149 -1 140 -1 L 119 -1 L 119 39 L 146 39 Q 159 39 162 25 L 164 25 L 162 42 L 102 42 L 102 40 L 111 40 L 111 -40 L 102 -40 Z" />
-          <path
-            d="M 212 -42 L 230 -42 L 274 25 L 274 -40 L 265 -40 L 265 -42 L 286 -42 L 286 -40 L 278 -40 L 278 43 L 275 43 L 224 -32 L 224 40 L 233 40 L 233 42 L 212 42 L 212 40 L 220 40 L 220 -40 L 212 -40 Z" />
-        </g>
-      </svg>
+    <a href="./index.html" class="amien-logo-link amien-header-logo" aria-label="AMIEN Home">
+      <span class="amien-logo-wordmark">AMIEN</span>
     </a>
 
-    <!-- Primary Navigation Links -->
     <nav class="amien-nav" aria-label="Primary Navigation">
       <ul class="amien-nav-list">
-        <li><a href="#home" class="amien-nav-link is-active" data-nav-section="home">Home</a></li>
-        <li><a href="#story" class="amien-nav-link" data-nav-section="story">Our Story</a></li>
-        <li><a href="#collection" class="amien-nav-link" data-nav-section="collection">Collection</a></li>
-        <li><a href="#purity" class="amien-nav-link" data-nav-section="purity">Our Purity</a></li>
-        <li><a href="#contact" class="amien-nav-link" data-nav-section="contact">Contact</a></li>
+        <li><a href="./our-story.html" class="amien-nav-link">OUR STORY</a></li>
+        <li><a href="./collection.html" class="amien-nav-link">COLLECTION</a></li>
+        <li><a href="./the-water.html" class="amien-nav-link">THE WATER</a></li>
+        <li><a href="./sustainability.html" class="amien-nav-link">SUSTAINABILITY</a></li>
+        <li><a href="./contact.html" class="amien-nav-link">CONTACT</a></li>
       </ul>
     </nav>
 
-    <!-- Subtle Discovery Action & Mobile Menu Button -->
     <div class="amien-header-actions">
-      <a href="#collection" class="btn-nav-discover" id="navDiscoverBtn">
-        <span class="discover-dot" aria-hidden="true"></span>
+      <a href="./collection.html" class="amien-btn amien-btn--secondary btn-nav-discover" id="navDiscoverBtn">
         <span>Discover</span>
       </a>
 
@@ -116,867 +85,286 @@
     </div>
   </header>
 
-  <!-- Mobile Nocturnal Navigation Drawer -->
+  <!-- Mobile Navigation Overlay -->
   <div class="amien-mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <ul class="amien-mobile-nav-list">
-      <li><a href="#home" class="amien-mobile-nav-link"><span>01</span>Home</a></li>
-      <li><a href="#story" class="amien-mobile-nav-link"><span>02</span>Our Story</a></li>
-      <li><a href="#collection" class="amien-mobile-nav-link"><span>03</span>Collection</a></li>
-      <li><a href="#purity" class="amien-mobile-nav-link"><span>04</span>Our Purity</a></li>
-      <li><a href="#contact" class="amien-mobile-nav-link"><span>05</span>Contact</a></li>
+      <li><a href="./index.html" class="amien-mobile-nav-link is-active"><span>00</span>Home</a></li>
+      <li><a href="./our-story.html" class="amien-mobile-nav-link"><span>01</span>Our Story</a></li>
+      <li><a href="./collection.html" class="amien-mobile-nav-link"><span>02</span>Collection</a></li>
+      <li><a href="./the-water.html" class="amien-mobile-nav-link"><span>03</span>The Water</a></li>
+      <li><a href="./sustainability.html" class="amien-mobile-nav-link"><span>04</span>Sustainability</a></li>
+      <li><a href="./contact.html" class="amien-mobile-nav-link"><span>05</span>Contact</a></li>
     </ul>
-    <a href="#collection" class="btn-primary">EXPLORE AMIEN</a>
+    <a href="./collection.html" class="amien-btn amien-btn--primary btn-primary">
+      <span>DISCOVER AMIEN</span>
+      <svg class="btn-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+      </svg>
+    </a>
   </div>
 
   <main id="mainContent">
 
-    <!-- ====================================================================
-         COMPLETED HERO SECTION (PRESERVED FROM STAGE 5)
-         ==================================================================== -->
-    <section class="amien-hero" id="home" aria-label="The AMIEN Experience">
-      <div class="amien-hero-grid-lines" aria-hidden="true"></div>
-
-      <!-- Real-Time 3D WebGL2 Stage (Bottle & "WATER WRITES AMIEN" Fluid Simulation in Centre-Right) -->
-      <div class="amien-hero-3d-stage" id="hero3DStage" title="Drag gently to rotate the 3D AMIEN bottle">
-        <canvas id="amienHeroCanvas"
-          aria-label="Interactive 3D AMIEN bottle pouring water to form the AMIEN liquid wordmark"></canvas>
-      </div>
-
-      <!-- High-Resolution Fallback Visual (Automatically activated if WebGL is unavailable) -->
-      <div class="amien-hero-fallback" id="amienHeroFallback" aria-hidden="true">
-        <figure class="amien-fallback-figure">
-          <img src="./assets/3d/renders/amien_anim_03_liquid_wordmark.png"
-            alt="AMIEN luxury crystal bottle pouring water to form the AMIEN liquid wordmark" loading="eager" />
-        </figure>
-      </div>
-
-      <!-- Left Editorial Column (12-Column Grid) -->
-      <div class="amien-hero-container">
-        <div class="amien-hero-editorial" id="heroEditorial">
-          <div class="amien-eyebrow-wrap">
-            <span class="amien-eyebrow-line" aria-hidden="true"></span>
-            <p class="amien-eyebrow">THE AMIEN EXPERIENCE</p>
-          </div>
-
-          <h1 class="amien-headline">
-            <span class="amien-headline-line1">PURE ELEGANCE.</span>
-            <span class="amien-headline-line2">PERFECTED BY NATURE.</span>
-          </h1>
-
-          <div class="amien-editorial-divider" aria-hidden="true"></div>
-
-          <p class="amien-supporting-copy">
-            &ldquo;Discover a refined expression of purity. AMIEN brings an extraordinary perspective to the simple
-            experience of drinking water.&rdquo;
-          </p>
-
-          <div class="amien-cta-group">
-            <a href="#collection" class="btn-primary" id="ctaExplore">
-              <span>EXPLORE AMIEN</span>
-            </a>
-            <a href="#story" class="btn-secondary" id="ctaStory">
-              <span>DISCOVER OUR STORY</span>
-              <span class="btn-line" aria-hidden="true"></span>
-            </a>
-          </div>
-
-          <div class="amien-hero-specs">
-            <div class="amien-spec-item">
-              <span class="amien-spec-label">PRESENTATION</span>
-              <span class="amien-spec-value">750 ML Optical Flint</span>
-            </div>
-            <div class="amien-spec-item">
-              <span class="amien-spec-label">EXPRESSION</span>
-              <span class="amien-spec-value">Still &amp; Sparkling</span>
-            </div>
-            <div class="amien-spec-item">
-              <span class="amien-spec-label">SERVICE</span>
-              <span class="amien-spec-value">Fine Hospitality</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Subtle Interactive 3D Hint (Bottom Left) -->
-      <div class="amien-3d-hint" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M8 12h8M12 8v8" />
-        </svg>
-        <span>INTERACTIVE 3D VESSEL &middot; DRAG TO ROTATE</span>
-      </div>
-
-      <!-- Signature "WATER WRITES AMIEN" Live Timeline & Phase Indicator (Bottom Right) -->
-      <div class="amien-stage-hud" role="region" aria-label="3D Liquid Animation Controls">
-        <span class="hud-status-dot" aria-hidden="true"></span>
-        <div class="hud-phase-info">
-          <span class="hud-phase-eyebrow">WATER WRITES AMIEN &middot; 3D FLUID LOOP</span>
-          <span class="hud-phase-name" id="hudPhaseName">A. BOTTLE REVEAL &amp; CAP LIFT</span>
-        </div>
-        <div class="hud-progress-track" id="hudProgressTrack" title="Click to scrub the 12.0s fluid animation">
-          <div class="hud-progress-fill" id="hudProgressFill"></div>
-        </div>
-        <button type="button" class="hud-btn" id="hudReplayPourBtn"
-          title="Jump directly to the water pouring &amp; liquid wordmark phase">
-          POUR
-        </button>
-        <button type="button" class="hud-btn" id="hudPlayPauseBtn">
-          PAUSE
-        </button>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 1: BRAND STORY (#story)
-         Headline: MORE THAN WATER. AN EXPRESSION OF ELEGANCE.
-         ==================================================================== -->
-    <section class="amien-section amien-story-section" id="story" aria-labelledby="storyHeadline">
-      <div class="amien-section-container">
-        <div class="amien-story-grid">
-
-          <!-- Left Editorial Storytelling Column -->
-          <div class="amien-story-narrative">
-            <div class="section-eyebrow-row reveal-on-scroll">
-              <span class="section-eyebrow-index">01</span>
-              <span class="section-eyebrow-rule" aria-hidden="true"></span>
-              <span class="section-eyebrow-text">OUR STORY &amp; PHILOSOPHY</span>
-            </div>
-
-            <h2 class="section-headline reveal-on-scroll reveal-delay-1" id="storyHeadline">
-              MORE THAN WATER.<br />
-              <em>AN EXPRESSION OF ELEGANCE.</em>
-            </h2>
-
-            <div class="section-hairline reveal-on-scroll reveal-delay-1" aria-hidden="true"></div>
-
-            <p class="section-lead reveal-on-scroll reveal-delay-2">
-              In a world saturated with noise and ornamentation, true luxury has become the art of subtraction. It is
-              found in the quiet space between moments—the hush of a dining room before the first toast, the cool
-              sanctuary of a private suite at dusk, the clarity of a mind at rest.
+    <!-- 1. HERO: Editorial Typography & Signature Daylight Bottle -->
+    <section class="amien-hero amien-surface-porcelain" id="home" aria-label="The AMIEN Experience">
+      <div class="amien-container">
+        <div class="amien-hero-grid">
+          <div class="amien-hero-copy">
+            <span class="amien-kicker">ARCHITECTURAL HYDRATION</span>
+            <h1 class="amien-display-xl">The elegance of pure water.</h1>
+            <p class="amien-lead">
+              Discover a more refined expression of everyday hydration.
             </p>
-
-            <blockquote class="amien-story-quote reveal-on-scroll reveal-delay-2">
-              &ldquo;Water asks for nothing to be added to it, only that everything unnecessary be removed. In every
-              bottle of AMIEN, purity meets poise.&rdquo;
-            </blockquote>
-
-            <p class="section-body reveal-on-scroll reveal-delay-3">
-              AMIEN was conceived from a singular conviction: that the most elemental ritual of life deserves the
-              highest standard of presentation. Encased in sculptural extra-flint glass engineered to catch the light
-              and anchor the table, AMIEN transforms a simple pour into an act of hospitality, composure, and intention.
-            </p>
-
-            <!-- Three Foundational Pillars -->
-            <div class="amien-story-pillars reveal-on-scroll reveal-delay-4">
-              <div class="story-pillar-card">
-                <span class="story-pillar-num">PILLAR I</span>
-                <h3 class="story-pillar-title">Optical Purity</h3>
-                <p class="story-pillar-desc">Unclouded clarity and a composed, neutral sensory profile free from
-                  distraction.</p>
-              </div>
-              <div class="story-pillar-card">
-                <span class="story-pillar-num">PILLAR II</span>
-                <h3 class="story-pillar-title">Sculptural Form</h3>
-                <p class="story-pillar-desc">Architectural reverse-taper silhouette with a weighted 24mm crystal punt
-                  base.</p>
-              </div>
-              <div class="story-pillar-card">
-                <span class="story-pillar-num">PILLAR III</span>
-                <h3 class="story-pillar-title">Table Presence</h3>
-                <p class="story-pillar-desc">Crafted to sit effortlessly beside hand-blown stemware and bespoke fine
-                  linen.</p>
-              </div>
+            <div class="amien-hero-cta">
+              <a href="./collection.html" class="amien-btn amien-btn--primary btn-primary" id="ctaDiscoverHero">
+                <span>DISCOVER AMIEN</span>
+                <svg class="btn-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+                </svg>
+              </a>
             </div>
           </div>
 
-          <!-- Right Visual Portrait Frame -->
-          <div class="amien-story-visual-col reveal-on-scroll reveal-delay-2">
-            <figure class="amien-story-frame">
-              <div class="amien-story-media-mask">
-                <img src="./assets/3d/renders/amien_render_03_three_quarter.png"
-                  alt="AMIEN 750 ML architectural crystal bottle illuminated by chiaroscuro rim lighting"
-                  class="amien-story-img" loading="lazy" />
-              </div>
-              <figcaption class="amien-story-caption">
-                <span>THE ARCHITECTURAL DECANTER</span>
-                <span>IOR 1.52 EXTRA-FLINT GLASS</span>
-              </figcaption>
+          <div class="amien-hero-media">
+            <figure class="amien-hero-frame">
+              <img src="./assets/images/hero_bottle_porcelain.jpg"
+                alt="AMIEN Still 750 ML extra-flint clear glass water bottle photographed in soft natural daylight on porcelain limestone"
+                loading="eager" />
             </figure>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- ====================================================================
-         SECTION 2: THE COLLECTION (#collection) — INTERACTIVE 3D DISPLAY
-         Headline: THE AMIEN COLLECTION.
-         ==================================================================== -->
-    <section class="amien-section amien-collection-section" id="collection" aria-labelledby="collectionHeadline">
-      <div class="amien-section-container">
-
-        <!-- Section Header -->
-        <div class="collection-header">
-          <div class="section-eyebrow-row reveal-on-scroll">
-            <span class="section-eyebrow-index">02</span>
-            <span class="section-eyebrow-rule" aria-hidden="true"></span>
-            <span class="section-eyebrow-text">BESPOKE VESSELS &amp; EXPRESSIONS</span>
-          </div>
-
-          <h2 class="section-headline reveal-on-scroll reveal-delay-1" id="collectionHeadline">
-            THE AMIEN <em>COLLECTION.</em>
-          </h2>
-
-          <div class="section-hairline reveal-on-scroll reveal-delay-1" aria-hidden="true"></div>
-
-          <p class="section-lead reveal-on-scroll reveal-delay-2">
-            Explore our signature expressions in real-time 3D. Select an expression, vessel proportion, or camera
-            elevation below, or drag directly on the vessel to inspect every facet of the glass architecture.
-          </p>
-        </div>
-
-        <!-- 3-Column Interactive 3D Product Architecture (No generic ecommerce cards) -->
-        <div class="collection-showcase-grid">
-
-          <!-- Left Column: Expression, Volume & Camera Controls -->
-          <div class="collection-controls-panel reveal-on-scroll reveal-delay-1">
-            <div class="collection-control-group">
-              <span class="collection-group-label">01 / SELECT EXPRESSION</span>
-              <div class="collection-expression-tabs" role="tablist" aria-label="Water Expression">
-                <button type="button" class="expression-tab-btn is-active" data-expression="still" role="tab"
-                  aria-selected="true">
-                  <span class="expr-btn-left">
-                    <span class="expr-btn-title">AMIEN Still</span>
-                    <span class="expr-btn-sub">Platinum Silver Edition &middot; #C8CDD2</span>
-                  </span>
-                  <span class="expr-swatch-dot swatch-platinum" aria-hidden="true"></span>
-                </button>
-
-                <button type="button" class="expression-tab-btn" data-expression="sparkling" role="tab"
-                  aria-selected="false">
-                  <span class="expr-btn-left">
-                    <span class="expr-btn-title">AMIEN Sparkling</span>
-                    <span class="expr-btn-sub">Soft Champagne Edition &middot; #C6B38A</span>
-                  </span>
-                  <span class="expr-swatch-dot swatch-champagne" aria-hidden="true"></span>
-                </button>
-              </div>
-            </div>
-
-            <div class="collection-control-group">
-              <span class="collection-group-label">02 / SELECT VESSEL PROPORTION</span>
-              <div class="collection-size-pills" role="group" aria-label="Bottle Volume">
-                <button type="button" class="size-pill-btn is-active" data-size="750" aria-pressed="true">
-                  <span class="size-pill-vol">750 ML</span>
-                  <span class="size-pill-edition">Table Edition</span>
-                </button>
-                <button type="button" class="size-pill-btn" data-size="330" aria-pressed="false">
-                  <span class="size-pill-vol">330 ML</span>
-                  <span class="size-pill-edition">Suite Edition</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="collection-control-group">
-              <span class="collection-group-label">03 / CAMERA INSPECTION ANGLE</span>
-              <div class="collection-camera-presets" role="group" aria-label="3D Camera Angle">
-                <button type="button" class="cam-preset-btn is-active" data-cam="three_quarter" aria-pressed="true">3/4 Studio</button>
-                <button type="button" class="cam-preset-btn" data-cam="front" aria-pressed="false">Front Elevation</button>
-                <button type="button" class="cam-preset-btn" data-cam="crown" aria-pressed="false">Closure &amp; Neck</button>
-                <button type="button" class="cam-preset-btn" data-cam="punt" aria-pressed="false">Crystal Punt</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Center Column: Interactive 3D WebGL Vessel Stage -->
-          <div class="collection-3d-pedestal reveal-on-scroll reveal-delay-2"
-            title="Drag horizontally or vertically to inspect the 3D AMIEN vessel">
-            <div class="amien-caustic-aura" aria-hidden="true"></div>
-            <canvas id="amienCollectionCanvas"
-              aria-label="Interactive 3D model of the AMIEN bottle collection"></canvas>
-            <div class="collection-3d-fallback" id="collection3DFallback" aria-hidden="true">
-              <img src="./assets/3d/renders/amien_render_01_front.png" alt="AMIEN 750 ML Crystal Bottle" loading="lazy" />
-            </div>
-            <div class="collection-3d-badge">INTERACTIVE 360&deg; 3D MODEL &middot; DRAG TO INSPECT</div>
-          </div>
-
-          <!-- Right Column: Live Vessel Specification Dossier -->
-          <div class="collection-dossier-panel reveal-on-scroll reveal-delay-3" aria-live="polite">
-            <div>
-              <span class="dossier-edition-kicker" id="dossierKicker">PLATINUM EDITION &middot; 750 ML TABLE
-                VESSEL</span>
-              <h3 class="dossier-title" id="dossierTitle">AMIEN Still — 750 ML</h3>
-              <p class="dossier-description" id="dossierDesc">
-                Composed, velvety, and weightless on the palate. Encased in our flagship 750 ML architectural decanter
-                with brushed Platinum Silver anodized closure and direct ceramic screen-printing, engineered to anchor
-                fine dining tables.
-              </p>
-            </div>
-
-            <div class="dossier-spec-table">
-              <div class="dossier-spec-row">
-                <span class="dossier-spec-key">VOLUME CAPACITY</span>
-                <span class="dossier-spec-val" id="specVolume">750 ML (25.36 FL OZ)</span>
-              </div>
-              <div class="dossier-spec-row">
-                <span class="dossier-spec-key">ARCHITECTURAL HEIGHT</span>
-                <span class="dossier-spec-val" id="specHeight">310.0 MM</span>
-              </div>
-              <div class="dossier-spec-row">
-                <span class="dossier-spec-key">CYLINDER DIAMETER</span>
-                <span class="dossier-spec-val" id="specDiameter">&Oslash; 74.0 &ndash; 76.0 MM</span>
-              </div>
-              <div class="dossier-spec-row">
-                <span class="dossier-spec-key">OPTICAL BASE PUNT</span>
-                <span class="dossier-spec-val" id="specPunt">24.0 MM Extra-Flint</span>
-              </div>
-              <div class="dossier-spec-row">
-                <span class="dossier-spec-key">CLOSURE &amp; TRIM</span>
-                <span class="dossier-spec-val" id="specClosure">Brushed Platinum (#C8CDD2)</span>
-              </div>
-              <div class="dossier-spec-row">
-                <span class="dossier-spec-key">CURATED SETTING</span>
-                <span class="dossier-spec-val" id="specSetting">Fine Dining &amp; Tasting Tables</span>
-              </div>
-            </div>
-
-            <a href="#contact" class="btn-primary" id="dossierInquireBtn">
-              <span>REQUEST PRIVATE ALLOCATION</span>
+    <!-- 2. ASYMMETRIC EDITORIAL STORY: TEXT LEFT / IMAGE RIGHT -->
+    <section class="amien-section amien-surface-ivory" aria-labelledby="homeStoryHeadline">
+      <div class="amien-container">
+        <div class="amien-split-grid">
+          <div class="amien-split-text reveal-on-scroll">
+            <span class="amien-kicker">OUR STORY</span>
+            <h2 class="amien-headline-lg" id="homeStoryHeadline">Crafted by subtraction. Designed to anchor the table.</h2>
+            <div class="amien-rule" aria-hidden="true"></div>
+            <p class="amien-body">
+              AMIEN begins with a quiet conviction: the most elemental ritual of life deserves architectural poise.
+              Encased in sculptural extra-flint glass free from paper labels, every vessel allows light, clarity, and
+              calm hospitality to speak without noise.
+            </p>
+            <a href="./our-story.html" class="amien-text-link">
+              <span>Explore Our Story</span>
+              <span class="link-arrow" aria-hidden="true">&rarr;</span>
             </a>
           </div>
 
+          <figure class="amien-split-media reveal-on-scroll">
+            <img src="./assets/images/editorial_story_craft.jpg"
+              alt="AMIEN clear glass bottle resting beside a stemmed crystal glass of pure water on pale sunlit stone"
+              loading="lazy" />
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================================
-         SECTION 3: THE PURITY PROCESS (#purity)
-         Headline: EVERY DETAIL MATTERS.
-         ==================================================================== -->
-    <section class="amien-section amien-purity-section" id="purity" aria-labelledby="purityHeadline">
-      <div class="amien-section-container">
-
-        <div class="purity-intro-grid">
-          <div class="purity-intro-left">
-            <div class="section-eyebrow-row reveal-on-scroll">
-              <span class="section-eyebrow-index">03</span>
-              <span class="section-eyebrow-rule" aria-hidden="true"></span>
-              <span class="section-eyebrow-text">THE DISCIPLINE OF PURITY</span>
-            </div>
-
-            <h2 class="section-headline reveal-on-scroll reveal-delay-1" id="purityHeadline">
-              EVERY DETAIL <em>MATTERS.</em>
-            </h2>
-
-            <div class="section-hairline reveal-on-scroll reveal-delay-1" aria-hidden="true"></div>
+    <!-- 3. CURATED COLLECTION SHOWCASE: PORCELAIN GALLERY -->
+    <section class="amien-section amien-surface-porcelain" aria-labelledby="homeCollectionHeadline">
+      <div class="amien-container">
+        <div class="amien-collection-header reveal-on-scroll">
+          <div class="amien-collection-header-copy">
+            <span class="amien-kicker">THE COLLECTION</span>
+            <h2 class="amien-headline-lg" id="homeCollectionHeadline">Architectural forms for dining tables and private suites.</h2>
           </div>
+          <a href="./collection.html" class="amien-btn amien-btn--secondary btn-secondary">
+            <span>VIEW COLLECTION</span>
+          </a>
+        </div>
 
-          <div class="purity-intro-right reveal-on-scroll reveal-delay-2">
-            <p class="section-body">
-              From initial selection through final presentation, AMIEN follows an exacting cinque-stage protocol
-              dedicated to visual brilliance, sensory composure, and packaging permanence.
+        <div class="amien-product-grid">
+          <article class="amien-product-card reveal-on-scroll">
+            <a href="./collection.html#still-750" class="amien-product-figure" aria-label="AMIEN Still 750 ML">
+              <img src="./assets/images/product_still_750.jpg"
+                alt="AMIEN Still 750 ML glass bottle with brushed silver closure" loading="lazy" />
+            </a>
+            <div class="amien-product-meta">
+              <span class="amien-product-edition">750 ML &middot; Table Edition</span>
+              <h3 class="amien-product-title">AMIEN Still</h3>
+              <p class="amien-product-desc">Composed, balanced smoothness poured from clear cylindrical extra-flint glass.</p>
+            </div>
+          </article>
+
+          <article class="amien-product-card reveal-on-scroll">
+            <a href="./collection.html#sparkling-750" class="amien-product-figure" aria-label="AMIEN Sparkling 750 ML">
+              <img src="./assets/images/product_sparkling_750.jpg"
+                alt="AMIEN Sparkling 750 ML glass bottle with soft champagne-platinum closure" loading="lazy" />
+            </a>
+            <div class="amien-product-meta">
+              <span class="amien-product-edition">750 ML &middot; Table Edition</span>
+              <h3 class="amien-product-title">AMIEN Sparkling</h3>
+              <p class="amien-product-desc">Delicate micro-effervescence calibrated to complement fine culinary pairings.</p>
+            </div>
+          </article>
+
+          <article class="amien-product-card reveal-on-scroll">
+            <a href="./collection.html#still-330" class="amien-product-figure" aria-label="AMIEN Suite Edition 330 ML">
+              <img src="./assets/images/product_still_330.jpg"
+                alt="AMIEN 330 ML compact glass suite bottle" loading="lazy" />
+            </a>
+            <div class="amien-product-meta">
+              <span class="amien-product-edition">330 ML &middot; Suite Edition</span>
+              <h3 class="amien-product-title">AMIEN Suite Edition</h3>
+              <p class="amien-product-desc">Intimate crystal proportions conceived for hospitality suites, studios, and executive travel.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FULL-WIDTH LIFESTYLE PANORAMA -->
+    <section class="amien-panorama-section" aria-labelledby="homePanoramaHeadline">
+      <div class="amien-panorama-frame">
+        <img src="./assets/images/lifestyle_table_widescreen.jpg"
+          alt="Sunlit minimalist pavilion dining table with two AMIEN glass bottles and a crystal water glass overlooking calm horizon"
+          loading="lazy" />
+      </div>
+      <div class="amien-panorama-caption-band">
+        <div class="amien-container">
+          <div class="amien-panorama-caption-grid reveal-on-scroll">
+            <h2 class="amien-headline-md" id="homePanoramaHeadline">An elevated presence across quiet interiors.</h2>
+            <p class="amien-body">
+              From Michelin-starred tasting menus to serene architectural residences, AMIEN settles naturally beside
+              fine porcelain, travertine, and hand-blown stemware.
             </p>
           </div>
         </div>
-
-        <!-- 5-Stage Purity Process Continuum -->
-        <div class="purity-process-grid reveal-on-scroll reveal-delay-2" role="list">
-
-          <!-- Stage 01: Water Sourcing -->
-          <article class="purity-step-card is-active" role="listitem" tabindex="0">
-            <div>
-              <div class="purity-step-top">
-                <span class="purity-step-num">STAGE 01</span>
-                <svg class="purity-step-icon" viewBox="0 0 32 32" aria-hidden="true">
-                  <path d="M16 4 C16 4 7 15 7 21 C7 25.97 11.03 30 16 30 C20.97 30 25 25.97 25 21 C25 15 16 4 16 4 Z" />
-                </svg>
-              </div>
-              <h3 class="purity-step-title">Water Sourcing</h3>
-              <p class="purity-step-desc">
-                Dedicated to elemental clarity and stillness. Every batch begins with carefully selected water chosen
-                for its clean, composed character and natural balance.
-              </p>
-            </div>
-            <span class="purity-step-tag">ELEMENTAL CLARITY</span>
-          </article>
-
-          <!-- Stage 02: Purification -->
-          <article class="purity-step-card" role="listitem" tabindex="0">
-            <div>
-              <div class="purity-step-top">
-                <span class="purity-step-num">STAGE 02</span>
-                <svg class="purity-step-icon" viewBox="0 0 32 32" aria-hidden="true">
-                  <circle cx="16" cy="16" r="11" />
-                  <circle cx="16" cy="16" r="6" />
-                  <circle cx="16" cy="16" r="1.5" />
-                </svg>
-              </div>
-              <h3 class="purity-step-title">Purification</h3>
-              <p class="purity-step-desc">
-                Multi-stage precision refinement removes every unwanted distraction while respecting the quiet, velvety
-                equilibrium required for fine gastronomy.
-              </p>
-            </div>
-            <span class="purity-step-tag">PRECISION REFINEMENT</span>
-          </article>
-
-          <!-- Stage 03: Quality Control -->
-          <article class="purity-step-card" role="listitem" tabindex="0">
-            <div>
-              <div class="purity-step-top">
-                <span class="purity-step-num">STAGE 03</span>
-                <svg class="purity-step-icon" viewBox="0 0 32 32" aria-hidden="true">
-                  <polygon points="16,3 29,16 16,29 3,16" />
-                  <line x1="10" y1="16" x2="22" y2="16" />
-                </svg>
-              </div>
-              <h3 class="purity-step-title">Quality Control</h3>
-              <p class="purity-step-desc">
-                Rigorous optical and sensory verification ensures every production run meets our uncompromising
-                benchmark for transparency, stillness, and purity.
-              </p>
-            </div>
-            <span class="purity-step-tag">OPTICAL VERIFICATION</span>
-          </article>
-
-          <!-- Stage 04: Bottling -->
-          <article class="purity-step-card" role="listitem" tabindex="0">
-            <div>
-              <div class="purity-step-top">
-                <span class="purity-step-num">STAGE 04</span>
-                <svg class="purity-step-icon" viewBox="0 0 32 32" aria-hidden="true">
-                  <rect x="11" y="4" width="10" height="5" />
-                  <path d="M12 9 L10 14 L10 28 L22 28 L22 14 L20 9 Z" />
-                </svg>
-              </div>
-              <h3 class="purity-step-title">Bottling</h3>
-              <p class="purity-step-desc">
-                Filled within a controlled, hygienic sanctuary directly into heavy extra-flint optical glass and
-                immediately sealed with precision-milled closures.
-              </p>
-            </div>
-            <span class="purity-step-tag">HERMETIC INTEGRITY</span>
-          </article>
-
-          <!-- Stage 05: Final Product -->
-          <article class="purity-step-card" role="listitem" tabindex="0">
-            <div>
-              <div class="purity-step-top">
-                <span class="purity-step-num">STAGE 05</span>
-                <svg class="purity-step-icon" viewBox="0 0 32 32" aria-hidden="true">
-                  <circle cx="16" cy="16" r="12" />
-                  <path d="M11 22 L16 10 L21 22 M13 18 L19 18" />
-                </svg>
-              </div>
-              <h3 class="purity-step-title">Final Product</h3>
-              <p class="purity-step-desc">
-                Finished with water-resistant platinum ceramic typography and inspected individually to arrive at the
-                table as an immaculate object of design.
-              </p>
-            </div>
-            <span class="purity-step-tag">SOVEREIGN PRESENTATION</span>
-          </article>
-
-        </div>
-
       </div>
     </section>
 
-    <!-- ====================================================================
-         SECTION 4: LUXURY LIFESTYLE (#lifestyle)
-         Headline: AN ELEVATED WAY TO EXPERIENCE WATER.
-         ==================================================================== -->
-    <section class="amien-section amien-lifestyle-section" id="lifestyle" aria-labelledby="lifestyleHeadline">
-      <div class="amien-section-container">
+    <!-- 5. REVERSED SPLIT: IMAGE LEFT / TEXT RIGHT (THE WATER) -->
+    <section class="amien-section amien-surface-ivory" aria-labelledby="homeWaterHeadline">
+      <div class="amien-container">
+        <div class="amien-split-grid amien-split-grid--reversed">
+          <figure class="amien-split-media reveal-on-scroll">
+            <img src="./assets/images/editorial_water_clarity.jpg"
+              alt="Pouring clear AMIEN water into a crystal glass tumbler with subtle daylight caustics"
+              loading="lazy" />
+          </figure>
 
-        <div class="lifestyle-header-row">
+          <div class="amien-split-text reveal-on-scroll">
+            <span class="amien-kicker">THE WATER</span>
+            <h2 class="amien-headline-lg" id="homeWaterHeadline">Transparency held to an exacting measure.</h2>
+            <div class="amien-rule" aria-hidden="true"></div>
+            <p class="amien-body">
+              Guided by a five-stage refinement discipline — from selection and filtration through optical quality checks
+              and hermetic glass sealing — every bottle preserves a clean, quiet sensory composure.
+            </p>
+            <a href="./the-water.html" class="amien-btn amien-btn--secondary btn-secondary">
+              <span>EXPLORE THE WATER</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TEXT-LED CRAFT & SUSTAINABILITY FEATURE -->
+    <section class="amien-section amien-surface-porcelain" aria-labelledby="homeGlassHeadline">
+      <div class="amien-container">
+        <div class="amien-split-grid">
+          <div class="amien-split-text reveal-on-scroll">
+            <span class="amien-kicker">PERMANENCE &amp; MATERIALITY</span>
+            <h2 class="amien-headline-lg" id="homeGlassHeadline">Extra-flint glass. Zero disposable paper labels.</h2>
+            <div class="amien-rule" aria-hidden="true"></div>
+            <p class="amien-body">
+              AMIEN bottles rely exclusively on durable optical glass finished with direct ceramic typography, reducing
+              ancillary waste while respecting long-horizon recyclability in hospitality service.
+            </p>
+            <a href="./sustainability.html" class="amien-text-link">
+              <span>Our Material Responsibility</span>
+              <span class="link-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <figure class="amien-split-media amien-split-media--landscape reveal-on-scroll">
+            <img src="./assets/images/editorial_glass_craft.jpg"
+              alt="AMIEN 750 ML and 330 ML clear architectural bottles resting on honed Soft Ivory stone"
+              loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SPARING GLACIER BLUE HOSPITALITY INVITATION -->
+    <section class="amien-glacier-callout" aria-labelledby="homeConciergeHeadline">
+      <div class="amien-container">
+        <div class="amien-glacier-grid reveal-on-scroll">
           <div>
-            <div class="section-eyebrow-row reveal-on-scroll">
-              <span class="section-eyebrow-index">04</span>
-              <span class="section-eyebrow-rule" aria-hidden="true"></span>
-              <span class="section-eyebrow-text">ENVIRONMENTS OF EXCELLENCE</span>
-            </div>
-
-            <h2 class="section-headline reveal-on-scroll reveal-delay-1" id="lifestyleHeadline">
-              AN ELEVATED WAY TO<br />
-              <em>EXPERIENCE WATER.</em>
-            </h2>
+            <span class="amien-kicker">PRIVATE CONCIERGE &amp; PARTNERSHIPS</span>
+            <h2 class="amien-headline-md" id="homeConciergeHeadline">Bring AMIEN to your table, property, or hospitality program.</h2>
           </div>
-
-          <p class="section-body reveal-on-scroll reveal-delay-2">
-            Designed for spaces where architecture, gastronomy, and gracious service converge. AMIEN integrates
-            seamlessly into the world&rsquo;s most refined interiors.
-          </p>
-        </div>
-
-        <!-- 5 Curated Luxury Lifestyle & Hospitality Environments -->
-        <div class="lifestyle-bento-grid">
-
-          <!-- 1. Fine Dining Environments -->
-          <article class="lifestyle-card lifestyle-card-1 reveal-on-scroll">
-            <img src="./assets/3d/renders/lifestyle_01_fine_dining.png"
-              alt="AMIEN bottle presented beside hand-blown crystal stemware in a candlelit fine dining room"
-              class="lifestyle-card-media" loading="lazy" />
-            <div class="lifestyle-card-overlay">
-              <span class="lifestyle-env-kicker">01 / HAUTE GASTRONOMY</span>
-              <h3 class="lifestyle-env-title">Fine Dining Environments</h3>
-              <p class="lifestyle-env-desc">
-                Before the first vintage is poured, AMIEN establishes the architectural standard of the table—respecting
-                the chef&rsquo;s palate and elevating sommelier service.
-              </p>
-            </div>
-          </article>
-
-          <!-- 2. Luxury Hotels -->
-          <article class="lifestyle-card lifestyle-card-2 reveal-on-scroll reveal-delay-1">
-            <img src="./assets/3d/renders/lifestyle_02_luxury_hotels.png"
-              alt="AMIEN bottle on honed Nero Marquina marble in a five-star luxury hotel suite"
-              class="lifestyle-card-media" loading="lazy" />
-            <div class="lifestyle-card-overlay">
-              <span class="lifestyle-env-kicker">02 / FIVE-STAR SANCTUARIES</span>
-              <h3 class="lifestyle-env-title">Luxury Hotels</h3>
-              <p class="lifestyle-env-desc">
-                From presidential suite arrivals to evening turndown rituals and private spa cabanas, AMIEN signals
-                uncompromising care in every guest touchpoint.
-              </p>
-            </div>
-          </article>
-
-          <!-- 3. Premium Hospitality -->
-          <article class="lifestyle-card lifestyle-card-3 reveal-on-scroll">
-            <img src="./assets/3d/renders/lifestyle_03_premium_hospitality.png"
-              alt="AMIEN bottle and crystal tumbler in a private members lounge" class="lifestyle-card-media"
-              loading="lazy" />
-            <div class="lifestyle-card-overlay">
-              <span class="lifestyle-env-kicker">03 / PRIVATE CLUBS &amp; SALONS</span>
-              <h3 class="lifestyle-env-title">Premium Hospitality</h3>
-              <p class="lifestyle-env-desc">
-                Curated for private members&rsquo; clubs, VIP cultural galas, and bespoke lounge programs where
-                presentation is paramount.
-              </p>
-            </div>
-          </article>
-
-          <!-- 4. Modern Architecture -->
-          <article class="lifestyle-card lifestyle-card-4 reveal-on-scroll reveal-delay-1">
-            <img src="./assets/3d/renders/lifestyle_04_modern_architecture.png"
-              alt="AMIEN bottle casting refracted caustic light across monolithic modern architecture"
-              class="lifestyle-card-media" loading="lazy" />
-            <div class="lifestyle-card-overlay">
-              <span class="lifestyle-env-kicker">04 / SPATIAL HARMONY</span>
-              <h3 class="lifestyle-env-title">Modern Architecture</h3>
-              <p class="lifestyle-env-desc">
-                A vessel conceived with the restraint of contemporary gallery sculpture—transforming sunlight and shadow
-                into dancing optical caustics.
-              </p>
-            </div>
-          </article>
-
-          <!-- 5. Sophisticated Lifestyle Settings -->
-          <article class="lifestyle-card lifestyle-card-5 reveal-on-scroll reveal-delay-2">
-            <img src="./assets/3d/renders/lifestyle_05_sophisticated_lifestyle.png"
-              alt="AMIEN bottle in an executive boardroom and private residence sanctuary" class="lifestyle-card-media"
-              loading="lazy" />
-            <div class="lifestyle-card-overlay">
-              <span class="lifestyle-env-kicker">05 / EXECUTIVE &amp; PRIVATE LIVING</span>
-              <h3 class="lifestyle-env-title">Sophisticated Lifestyle Settings</h3>
-              <p class="lifestyle-env-desc">
-                For C-suite boardrooms, private aviation cabins, haute horology salons, and discerning hosts who curate
-                every domestic detail.
-              </p>
-            </div>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 5: BRAND STATEMENT (#statement) — FULL-WIDTH 3D ENVIRONMENT
-         Headline: PURE WATER. TIMELESS PRESENCE.
-         ==================================================================== -->
-    <section class="amien-statement-section" id="statement" aria-labelledby="statementHeadline">
-
-      <!-- Full-Width Interactive 3D Environment Stage -->
-      <div class="statement-3d-stage" title="Interactive 3D Monolith Environment">
-        <div class="amien-caustic-aura" aria-hidden="true"></div>
-        <canvas id="amienStatementCanvas"
-          aria-label="AMIEN 3D bottle suspended in a dark chiaroscuro water reflection environment"></canvas>
-        <div class="statement-3d-fallback" id="statement3DFallback" aria-hidden="true">
-          <img src="./assets/3d/renders/amien_render_03_three_quarter.png" alt="AMIEN architectural bottle" loading="lazy" />
-        </div>
-      </div>
-
-      <div class="statement-content-wrap">
-        <div class="statement-text-block reveal-on-scroll">
-          <div class="section-eyebrow-row">
-            <span class="section-eyebrow-index">05</span>
-            <span class="section-eyebrow-rule" aria-hidden="true"></span>
-            <span class="section-eyebrow-text">THE SOVEREIGN STANDARD</span>
+          <div class="amien-glacier-action">
+            <a href="./contact.html" class="amien-btn amien-btn--primary btn-primary">
+              <span>CONNECT WITH US</span>
+              <svg class="btn-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+              </svg>
+            </a>
           </div>
-
-          <h2 class="statement-headline" id="statementHeadline">
-            <span>PURE WATER.</span>
-            <span><em>TIMELESS PRESENCE.</em></span>
-          </h2>
-
-          <div class="section-hairline" aria-hidden="true"></div>
-
-          <p class="section-lead">
-            Stillness, bottled. Defined by optical clarity and distinguished by architectural permanence, AMIEN endures
-            beyond fleeting trends.
-          </p>
-        </div>
-
-        <aside class="statement-right-quote reveal-on-scroll reveal-delay-2" aria-label="Brand Tagline Manifesto">
-          <p>&ldquo;For tables and sanctuaries where every detail is intentional.&rdquo;</p>
-          <cite>AMIEN &mdash; PURE ELEGANCE. BEYOND EXPECTATION.</cite>
-        </aside>
-      </div>
-
-    </section>
-
-    <!-- ====================================================================
-         SECTION 6: CONTACT AND PARTNERSHIPS (#contact)
-         Headline: LET'S EXPERIENCE SOMETHING EXTRAORDINARY.
-         ==================================================================== -->
-    <section class="amien-section amien-contact-section" id="contact" aria-labelledby="contactHeadline">
-      <div class="amien-section-container">
-        <div class="contact-grid">
-
-          <!-- Left Column: Partnership Opportunities & Direct Channels -->
-          <div class="contact-channels-col">
-            <div>
-              <div class="section-eyebrow-row reveal-on-scroll">
-                <span class="section-eyebrow-index">06</span>
-                <span class="section-eyebrow-rule" aria-hidden="true"></span>
-                <span class="section-eyebrow-text">CONCIERGE &amp; PARTNERSHIPS</span>
-              </div>
-
-              <h2 class="section-headline reveal-on-scroll reveal-delay-1" id="contactHeadline">
-                LET&rsquo;S EXPERIENCE<br />
-                <em>SOMETHING EXTRAORDINARY.</em>
-              </h2>
-
-              <div class="section-hairline reveal-on-scroll reveal-delay-1" aria-hidden="true"></div>
-
-              <p class="section-body reveal-on-scroll reveal-delay-2">
-                We partner with prestigious establishments, hospitality directors, sommeliers, and distributors
-                worldwide. Select an inquiry pathway below to connect with our dedicated desk.
-              </p>
-            </div>
-
-            <!-- 5 Interactive Partnership Pathways -->
-            <div class="partnership-cards-list reveal-on-scroll reveal-delay-3" role="list">
-              <button type="button" class="partner-channel-card is-active" data-channel="Hospitality">
-                <span class="partner-card-info">
-                  <span class="partner-card-title">Hospitality</span>
-                  <span class="partner-card-sub">Luxury hotels, resorts, Michelin dining &amp; private clubs</span>
-                </span>
-                <span class="partner-card-arrow">SELECT &rarr;</span>
-              </button>
-
-              <button type="button" class="partner-channel-card" data-channel="Distribution">
-                <span class="partner-card-info">
-                  <span class="partner-card-title">Distribution</span>
-                  <span class="partner-card-sub">International &amp; regional luxury beverage importers</span>
-                </span>
-                <span class="partner-card-arrow">SELECT &rarr;</span>
-              </button>
-
-              <button type="button" class="partner-channel-card" data-channel="Corporate Partnerships">
-                <span class="partner-card-info">
-                  <span class="partner-card-title">Corporate Partnerships</span>
-                  <span class="partner-card-sub">Executive boardrooms, private aviation, banking &amp; couture
-                    salons</span>
-                </span>
-                <span class="partner-card-arrow">SELECT &rarr;</span>
-              </button>
-
-              <button type="button" class="partner-channel-card" data-channel="Retail">
-                <span class="partner-card-info">
-                  <span class="partner-card-title">Retail</span>
-                  <span class="partner-card-sub">Flagship epicurean halls &amp; curated design boutiques</span>
-                </span>
-                <span class="partner-card-arrow">SELECT &rarr;</span>
-              </button>
-
-              <button type="button" class="partner-channel-card" data-channel="General Enquiries">
-                <span class="partner-card-info">
-                  <span class="partner-card-title">General Enquiries</span>
-                  <span class="partner-card-sub">Private clients, press relations &amp; bespoke event allocations</span>
-                </span>
-                <span class="partner-card-arrow">SELECT &rarr;</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Right Column: Refined Architectural Contact Form -->
-          <div class="contact-form-col reveal-on-scroll reveal-delay-2">
-            <form class="amien-concierge-form" id="amienConciergeForm" novalidate>
-
-              <div class="form-field">
-                <label class="form-label">INQUIRY CATEGORY *</label>
-                <div class="form-pillar-pills" id="formChannelPills" role="radiogroup" aria-label="Inquiry Category">
-                  <button type="button" class="inquiry-pill is-selected" data-pill="Hospitality">Hospitality</button>
-                  <button type="button" class="inquiry-pill" data-pill="Distribution">Distribution</button>
-                  <button type="button" class="inquiry-pill" data-pill="Corporate Partnerships">Corporate
-                    Partnerships</button>
-                  <button type="button" class="inquiry-pill" data-pill="Retail">Retail</button>
-                  <button type="button" class="inquiry-pill" data-pill="General Enquiries">General Enquiries</button>
-                </div>
-                <input type="hidden" name="category" id="selectedCategoryInput" value="Hospitality" />
-              </div>
-
-              <div class="form-row-2col">
-                <div class="form-field">
-                  <label for="fullName" class="form-label">FULL NAME &amp; TITLE *</label>
-                  <input type="text" id="fullName" name="fullName" class="form-input"
-                    placeholder="e.g. Julian Vance — Food &amp; Beverage Director" required />
-                  <span class="form-error-msg">Please enter your full name and title.</span>
-                </div>
-
-                <div class="form-field">
-                  <label for="emailAddr" class="form-label">OFFICIAL EMAIL ADDRESS *</label>
-                  <input type="email" id="emailAddr" name="emailAddr" class="form-input"
-                    placeholder="name@establishment.com" required />
-                  <span class="form-error-msg">Please provide a valid email address.</span>
-                </div>
-              </div>
-
-              <div class="form-row-2col">
-                <div class="form-field">
-                  <label for="organization" class="form-label">ESTABLISHMENT / COMPANY</label>
-                  <input type="text" id="organization" name="organization" class="form-input"
-                    placeholder="Hotel, Restaurant, or Institution Name" />
-                </div>
-
-                <div class="form-field">
-                  <label for="vesselInterest" class="form-label">COLLECTION INTEREST</label>
-                  <select id="vesselInterest" name="vesselInterest" class="form-select">
-                    <option value="Both Expressions — 750 ML & 330 ML">Both Expressions (750 ML &amp; 330 ML)</option>
-                    <option value="AMIEN Still — 750 ML Table Edition">AMIEN Still — 750 ML Table Edition</option>
-                    <option value="AMIEN Sparkling — 750 ML Table Edition">AMIEN Sparkling — 750 ML Table Edition
-                    </option>
-                    <option value="AMIEN Suite & Executive — 330 ML">AMIEN Suite &amp; Executive — 330 ML</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="form-field">
-                <label for="messageBody" class="form-label">YOUR MESSAGE OR BESPOKE REQUIREMENTS *</label>
-                <textarea id="messageBody" name="messageBody" class="form-textarea"
-                  placeholder="Share details regarding your property, dining program, region, or private allocation inquiry..."
-                  required></textarea>
-                <span class="form-error-msg">Please share a brief overview of your inquiry.</span>
-              </div>
-
-              <div class="form-submit-row">
-                <span class="form-privacy-note">All trade &amp; private inquiries are handled with strict
-                  discretion.</span>
-                <button type="submit" class="btn-primary">
-                  <span>SUBMIT INQUIRY</span>
-                </button>
-              </div>
-            </form>
-
-            <!-- Gracious Confirmation Box (Shown after submission) -->
-            <div class="form-confirmation-box" id="formConfirmationBox" role="status" aria-live="polite">
-              <h3 class="form-confirmation-title">Thank You. Your Inquiry Has Been Received.</h3>
-              <p class="form-confirmation-text" id="formConfirmationDetail">
-                Our Private Concierge &amp; Partnerships Desk has logged your request and will respond with bespoke
-                documentation shortly.
-              </p>
-              <button type="button" class="btn-secondary btn-reset-inquiry" id="resetInquiryBtn">
-                <span>SEND ANOTHER INQUIRY</span>
-                <span class="btn-line" aria-hidden="true"></span>
-              </button>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ====================================================================
-       SECTION 7: FOOTER (.amien-footer)
-       ==================================================================== -->
+  <!-- Unified Soft Ivory Footer -->
   <footer class="amien-footer" role="contentinfo">
-    <div class="amien-section-container">
-
+    <div class="amien-container">
       <div class="footer-top-grid">
-        <!-- Brand Column -->
         <div class="footer-brand-col">
-          <a href="#home" class="amien-logo-link" aria-label="AMIEN Home">
-            <svg class="amien-logo-svg" viewBox="-265 -48 560 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <g fill="currentColor">
-                <path
-                  d="M -216 -40 L -214 -40 L -185 40 L -178 40 L -178 42 L -201 42 L -201 40 L -194 40 L -203 14 Q -217 19 -231 14 L -240 40 L -232 40 L -232 42 L -254 42 L -254 40 L -246 40 Z M -217 -26 L -230 11 Q -217 16 -204 11 Z" />
-                <path
-                  d="M -118 40 L -111 -40 L -119 -40 L -119 -42 L -101 -42 L -75 18 L -49 -42 L -31 -42 L -31 -40 L -39 -40 L -32 40 L -24 40 L -24 42 L -50 42 L -50 40 L -41 40 L -47 -28 L -75 34 L -77 34 L -104 -28 L -110 40 L -101 40 L -101 42 L -125 42 L -125 40 Z" />
-                <path
-                  d="M 24 -42 L 50 -42 L 50 -40 L 41 -40 L 41 40 L 50 40 L 50 42 L 24 42 L 24 40 L 33 40 L 33 -40 L 24 -40 Z" />
-                <path
-                  d="M 102 -42 L 160 -42 L 161 -27 L 159 -27 Q 157 -39 144 -39 L 119 -39 L 119 -3 L 140 -3 Q 149 -3 151 -12 L 153 -12 L 153 8 L 151 8 Q 149 -1 140 -1 L 119 -1 L 119 39 L 146 39 Q 159 39 162 25 L 164 25 L 162 42 L 102 42 L 102 40 L 111 40 L 111 -40 L 102 -40 Z" />
-                <path
-                  d="M 212 -42 L 230 -42 L 274 25 L 274 -40 L 265 -40 L 265 -42 L 286 -42 L 286 -40 L 278 -40 L 278 43 L 275 43 L 224 -32 L 224 40 L 233 40 L 233 42 L 212 42 L 212 40 L 220 40 L 220 -40 L 212 -40 Z" />
-              </g>
-            </svg>
+          <a href="./index.html" class="amien-logo-link" aria-label="AMIEN Home">
+            <span class="amien-logo-wordmark amien-footer-logo-wordmark">AMIEN</span>
           </a>
-          <span class="footer-tagline">PURE ELEGANCE. BEYOND EXPECTATION.</span>
+          <span class="footer-tagline">Pure Elegance. Beyond Expectation.</span>
           <p class="footer-brand-desc">
-            AMIEN elevates the elemental ritual of drinking water into an experience of uncompromising purity,
-            architectural beauty, and refined hospitality.
+            Refined luxury bottled water presented in architectural extra-flint glass for discerning tables and hospitality settings.
           </p>
         </div>
 
-        <!-- Navigation Column -->
         <div class="footer-nav-col">
-          <h3 class="footer-col-heading">NAVIGATION</h3>
+          <h3 class="footer-col-heading">Pages</h3>
           <ul class="footer-link-list">
-            <li><a href="#home" class="footer-link">Home</a></li>
-            <li><a href="#story" class="footer-link">Our Story</a></li>
-            <li><a href="#collection" class="footer-link">The Collection</a></li>
-            <li><a href="#purity" class="footer-link">Our Purity</a></li>
-            <li><a href="#lifestyle" class="footer-link">Luxury Lifestyle</a></li>
-            <li><a href="#contact" class="footer-link">Contact &amp; Partnerships</a></li>
+            <li><a href="./index.html" class="footer-link">Home</a></li>
+            <li><a href="./our-story.html" class="footer-link">Our Story</a></li>
+            <li><a href="./collection.html" class="footer-link">Collection</a></li>
+            <li><a href="./the-water.html" class="footer-link">The Water</a></li>
+            <li><a href="./sustainability.html" class="footer-link">Sustainability</a></li>
+            <li><a href="./contact.html" class="footer-link">Contact</a></li>
           </ul>
         </div>
 
-        <!-- Social & Editorial Column -->
         <div class="footer-social-col">
-          <h3 class="footer-col-heading">CONNECT</h3>
+          <h3 class="footer-col-heading">Collection</h3>
           <ul class="footer-link-list">
-            <li><a href="#contact" class="footer-link">Instagram</a></li>
-            <li><a href="#contact" class="footer-link">LinkedIn</a></li>
-            <li><a href="#contact" class="footer-link">Pinterest</a></li>
-            <li><a href="#story" class="footer-link">Hospitality Dossier</a></li>
-            <li><a href="#collection" class="footer-link">3D Vessel Architecture</a></li>
+            <li><a href="./collection.html#still-750" class="footer-link">AMIEN Still 750 ML</a></li>
+            <li><a href="./collection.html#sparkling-750" class="footer-link">AMIEN Sparkling 750 ML</a></li>
+            <li><a href="./collection.html#still-330" class="footer-link">Suite Edition 330 ML</a></li>
+            <li><a href="./collection.html#studio-3d" class="footer-link">3D Vessel Study</a></li>
           </ul>
         </div>
 
-        <!-- Contact Information Column -->
         <div class="footer-contact-col">
-          <h3 class="footer-col-heading">PRIVATE CONCIERGE</h3>
+          <h3 class="footer-col-heading">Concierge</h3>
           <div class="footer-contact-item">
-            <span class="footer-contact-label">HOSPITALITY &amp; TRADE DESK</span>
+            <span class="footer-contact-label">Hospitality</span>
             <a href="mailto:hospitality@amienwater.com" class="footer-contact-val">hospitality@amienwater.com</a>
           </div>
           <div class="footer-contact-item">
-            <span class="footer-contact-label">DISTRIBUTION &amp; CORPORATE</span>
+            <span class="footer-contact-label">Partnerships</span>
             <a href="mailto:partnerships@amienwater.com" class="footer-contact-val">partnerships@amienwater.com</a>
           </div>
           <div class="footer-contact-item">
-            <span class="footer-contact-label">GENERAL ENQUIRIES</span>
+            <span class="footer-contact-label">General Enquiries</span>
             <a href="mailto:concierge@amienwater.com" class="footer-contact-val">concierge@amienwater.com</a>
           </div>
         </div>
       </div>
 
-      <!-- Footer Bottom Bar -->
       <div class="footer-bottom-bar">
         <span>&copy; 2026 AMIEN LUXURY BOTTLED WATER. ALL RIGHTS RESERVED.</span>
         <div class="footer-legal-links">
@@ -984,11 +372,10 @@
           <button type="button" class="footer-legal-btn" data-modal="terms">Terms and Conditions</button>
         </div>
       </div>
-
     </div>
   </footer>
 
-  <!-- Luxury Legal & Policy Modal Dialog -->
+  <!-- Light Porcelain Legal Modal -->
   <div class="amien-modal-backdrop" id="amienLegalModal" aria-hidden="true" role="dialog" aria-modal="true"
     aria-labelledby="amienModalTitle">
     <div class="amien-modal-dialog">
@@ -998,10 +385,6 @@
     </div>
   </div>
 
-  <!-- ====================================================================
-       GSAP 3 + SCROLLTRIGGER + UNIVERSAL 3D & MOTION APPLICATION SCRIPTS
-       Note: amien-glb-embedded.js is lazy-loaded only on file:// or fetch failure
-       ==================================================================== -->
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollToPlugin.min.js"></script>

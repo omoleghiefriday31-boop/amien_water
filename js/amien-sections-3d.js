@@ -148,72 +148,72 @@ void main() {
   vec3 H_right = normalize(L_right + V);
   vec3 H_top   = normalize(L_top + V);
 
-  vec3 colDeepOcean = vec3(0.027, 0.110, 0.176);
-  vec3 colPlatinum  = vec3(0.784, 0.804, 0.824);
-  vec3 colCrystal   = vec3(0.961, 0.973, 0.980);
-  vec3 colChampagne = vec3(0.776, 0.702, 0.541);
-  vec3 colIceBlue   = vec3(0.749, 0.914, 0.961);
+  vec3 colCharcoal  = vec3(0.161, 0.184, 0.192); // #292F31
+  vec3 colMist      = vec3(0.686, 0.784, 0.824); // #AFC8D2
+  vec3 colGlacier   = vec3(0.863, 0.918, 0.941); // #DCEAF0
+  vec3 colPorcelain = vec3(0.973, 0.973, 0.961); // #F8F8F5
+  vec3 colPlatinum  = vec3(0.784, 0.788, 0.773); // #C8C9C5
+  vec3 colChampagne = vec3(0.776, 0.702, 0.541); // #C6B38A
 
   vec3 accentMetal = mix(colPlatinum, colChampagne, uSparklingMix);
-  vec3 accentGlow  = mix(colIceBlue, colChampagne, uSparklingMix * 0.65);
+  vec3 accentWater = mix(colMist, colGlacier, 0.45);
 
   if (uPartType == 2) {
-    // Detachable Anodized Cap (Platinum Silver in Still -> Soft Champagne in Sparkling)
-    float brush = sin(vLocalPos.y * 1900.0) * 0.04;
-    float specL = pow(max(0.0, dot(N, H_left)), 28.0) * 1.15;
-    float specR = pow(max(0.0, dot(N, H_right)), 24.0) * 1.05;
-    float specT = pow(max(0.0, dot(N, H_top)), 44.0) * 0.80;
-    float diff  = 0.26 + 0.36 * max(0.0, dot(N, L_top));
-    float groove = (vLocalPos.y > 0.2793 && vLocalPos.y < 0.2808) ? 0.20 : 1.0;
+    // Detachable Anodized Cap (Brushed Platinum Mist in Still -> Soft Champagne in Sparkling)
+    float brush = sin(vLocalPos.y * 1900.0) * 0.035;
+    float specL = pow(max(0.0, dot(N, H_left)), 28.0) * 0.65;
+    float specR = pow(max(0.0, dot(N, H_right)), 24.0) * 0.55;
+    float specT = pow(max(0.0, dot(N, H_top)), 44.0) * 0.45;
+    float diff  = 0.52 + 0.32 * max(0.0, dot(N, L_top));
+    float groove = (vLocalPos.y > 0.2793 && vLocalPos.y < 0.2808) ? 0.38 : 1.0;
 
-    vec3 capCol = (accentMetal * (diff + brush) + accentGlow * specL * 0.45 + colCrystal * (specR + specT)) * groove;
-    outColor = vec4(capCol, 1.0);
+    vec3 capCol = (accentMetal * (diff + brush) + colPorcelain * (specL + specR + specT)) * groove;
+    outColor = vec4(clamp(capCol, 0.0, 1.0), 1.0);
     return;
   }
 
   if (uPartType == 3) {
-    // Curved Ceramic Brand Print
+    // Direct Ceramic Typography Etched into Light Extra-Flint Glass
     vec4 tex = texture(uLabelTex, vUv);
     if (tex.a < 0.04) discard;
-    float specF = pow(max(0.0, dot(N, H_left)), 20.0) * 0.55 + pow(max(0.0, dot(N, H_right)), 20.0) * 0.55;
-    vec3 labelTint = mix(tex.rgb, accentMetal * 1.12, uSparklingMix * 0.55);
-    vec3 foilCol = labelTint * (0.88 + 0.36 * specF) + colCrystal * specF * 0.25;
-    outColor = vec4(foilCol, tex.a);
+    vec3 inkCol = mix(colCharcoal, vec3(0.42, 0.37, 0.26), uSparklingMix * 0.45);
+    outColor = vec4(inkCol, tex.a * 0.88);
     return;
   }
 
   if (uPartType == 1) {
-    // Internal Water Volume with Concave Meniscus
+    // Daylight Internal Water Volume with Subtle Glacier Refraction
     float fresnelW = 0.0204 + 0.9796 * pow(1.0 - NdotV, 4.0);
-    float specWL = pow(max(0.0, dot(N, H_left)), 76.0) * 1.1;
-    float specWR = pow(max(0.0, dot(N, H_right)), 76.0) * 0.95;
-    float meniscus = smoothstep(0.228, 0.2375, vLocalPos.y) * 0.70;
-    vec3 waterCol = mix(colDeepOcean, accentGlow, fresnelW * 0.72 + meniscus);
-    waterCol += colCrystal * (specWL + specWR);
-    float alphaW = clamp(0.18 + fresnelW * 0.52 + meniscus * 0.36 + (specWL + specWR) * 0.5, 0.0, 0.86);
-    outColor = vec4(waterCol, alphaW);
+    float specWL = pow(max(0.0, dot(N, H_left)), 76.0) * 0.85;
+    float specWR = pow(max(0.0, dot(N, H_right)), 76.0) * 0.75;
+    float meniscus = smoothstep(0.228, 0.2375, vLocalPos.y) * 0.55;
+    vec3 waterCol = mix(colGlacier, colMist, fresnelW * 0.75 + meniscus * 0.5);
+    waterCol = mix(waterCol, colCharcoal, fresnelW * 0.22);
+    waterCol += vec3(1.0) * (specWL + specWR) * 0.45;
+    float alphaW = clamp(0.14 + fresnelW * 0.38 + meniscus * 0.22 + (specWL + specWR) * 0.25, 0.0, 0.65);
+    outColor = vec4(clamp(waterCol, 0.0, 1.0), alphaW);
     return;
   }
 
-  // Extra-Flint Glass Vessel (IOR = 1.52)
-  float fresnel = 0.0425 + 0.9575 * pow(1.0 - NdotV, 4.2);
-  float rimL = pow(max(0.0, dot(N, H_left)), 52.0) * 1.45;
-  float rimR = pow(max(0.0, dot(N, H_right)), 46.0) * 1.30;
-  float rimT = pow(max(0.0, dot(N, H_top)), 72.0) * 0.85;
-  float sil  = pow(1.0 - NdotV, 3.2) * 0.78;
+  // Extra-Flint Clear Daylight Glass Vessel (IOR = 1.52)
+  float fresnel = 0.0425 + 0.9575 * pow(1.0 - NdotV, 3.8);
+  float rimL = pow(max(0.0, dot(N, H_left)), 52.0) * 1.15;
+  float rimR = pow(max(0.0, dot(N, H_right)), 46.0) * 1.05;
+  float rimT = pow(max(0.0, dot(N, H_top)), 72.0) * 0.75;
+  float sil  = pow(1.0 - NdotV, 2.8) * 0.82;
 
   float puntOptics = 0.0;
   if (vLocalPos.y < 0.028) {
     puntOptics = (1.0 - vLocalPos.y / 0.028) * (0.48 + 0.52 * sin(vLocalPos.x * 160.0 + uTime * 1.6));
   }
 
-  vec3 glassCol = mix(colDeepOcean * 0.65, accentGlow, fresnel * 0.65 + puntOptics * 0.55);
-  glassCol += accentGlow * (rimL * 0.88 + sil * 0.65);
-  glassCol += colCrystal * (rimR + rimT);
-  glassCol += colChampagne * (puntOptics * 0.25);
+  // Subtle dark charcoal edge outline on bright Porcelain background + Glacier specular highlights
+  vec3 glassCol = mix(colGlacier, colCharcoal * 0.85, sil * 0.72 + fresnel * 0.42);
+  glassCol = mix(glassCol, accentWater, puntOptics * 0.42);
+  glassCol += vec3(1.0) * (rimL + rimR + rimT) * 0.55;
 
-  float alphaG = clamp(0.15 + fresnel * 0.68 + sil * 0.45 + (rimL + rimR + rimT) * 0.65 + puntOptics * 0.38, 0.0, 0.94);
-  outColor = vec4(glassCol, alphaG);
+  float alphaG = clamp(0.10 + fresnel * 0.58 + sil * 0.52 + (rimL + rimR + rimT) * 0.35 + puntOptics * 0.26, 0.0, 0.88);
+  outColor = vec4(clamp(glassCol, 0.0, 1.0), alphaG);
 }
 `;
 
@@ -278,10 +278,10 @@ void main() {
   float r2 = dot(c, c);
   if (r2 > 0.25) discard;
   float glow = exp(-r2 * 14.0);
-  vec3 colIce = vec3(0.749, 0.914, 0.961);
-  vec3 colChm = vec3(0.88, 0.82, 0.68);
-  vec3 col = mix(colIce, colChm, vWarmth);
-  outColor = vec4(col, glow * vAlpha);
+  vec3 colMist = vec3(0.510, 0.620, 0.667); // #829EAA subtle water pearl
+  vec3 colChm  = vec3(0.68, 0.60, 0.44);
+  vec3 col = mix(colMist, colChm, vWarmth);
+  outColor = vec4(col, glow * vAlpha * 0.62);
 }
 `;
 

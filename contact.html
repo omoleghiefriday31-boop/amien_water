@@ -9,9 +9,10 @@
     content="Connect with the AMIEN Private Concierge desk for hospitality allocations, global distribution, and corporate partnerships." />
   <meta name="theme-color" content="#F8F8F5" />
 
-  <link rel="preload" as="font" type="font/woff2" href="./publicfonts/NeueHaasDisplay-Roman/NeueHaasDisplay-Roman.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="./publicfonts/NeueHaasDisplay-Roman/NeueHaasDisplay-Roman.woff2"
+    crossorigin />
   <link rel="stylesheet" href="./css/amien-fonts.css?v=20261127m" />
-  <link rel="stylesheet" href="./css/amien-design-system.css?v=20261127m" />
+  <link rel="stylesheet" href="./css/amien-design-system.css?v=20261127ac" />
   <link rel="stylesheet" href="./css/amien-components.css?v=20261127m" />
 </head>
 
@@ -71,7 +72,15 @@
       <div class="amien-container">
         <div class="amien-page-hero-inner">
           <span class="amien-kicker">PRIVATE CONCIERGE &amp; PARTNERSHIPS</span>
-          <h1 class="amien-display-xl" id="contactHeadline">Experience something extraordinary.</h1>
+          <h1 class="amien-display-xl amien-hero-title-bounce" id="contactHeadline" data-text-hover="lift"
+            aria-label="Experience something extraordinary.">
+            <span class="amien-word-hover" style="--word-i: 0;" aria-hidden="true"><span
+                class="amien-word-inner">Experience</span></span>
+            <span class="amien-word-hover" style="--word-i: 1;" aria-hidden="true"><span
+                class="amien-word-inner">something</span></span>
+            <span class="amien-word-hover" style="--word-i: 2;" aria-hidden="true"><span
+                class="amien-word-inner">extraordinary.</span></span>
+          </h1>
           <p class="amien-lead">
             Connect directly with our trade, hospitality, and private allocation desk.
           </p>
@@ -87,7 +96,8 @@
           <div class="contact-channels-col reveal-on-scroll">
             <span class="amien-kicker">INQUIRY PATHWAYS</span>
             <p class="amien-body">
-              Select the partnership channel below matching your establishment or requirement to route your correspondence.
+              Select the partnership channel below matching your establishment or requirement to route your
+              correspondence.
             </p>
 
             <div class="partnership-cards-list" role="list">
@@ -141,7 +151,8 @@
                 <div class="form-pillar-pills" id="formChannelPills" role="radiogroup" aria-label="Inquiry Category">
                   <button type="button" class="inquiry-pill is-selected" data-pill="Hospitality">Hospitality</button>
                   <button type="button" class="inquiry-pill" data-pill="Distribution">Distribution</button>
-                  <button type="button" class="inquiry-pill" data-pill="Corporate Partnerships">Corporate Partnerships</button>
+                  <button type="button" class="inquiry-pill" data-pill="Corporate Partnerships">Corporate
+                    Partnerships</button>
                   <button type="button" class="inquiry-pill" data-pill="Retail">Retail</button>
                   <button type="button" class="inquiry-pill" data-pill="General Enquiries">General Enquiries</button>
                 </div>
@@ -174,9 +185,11 @@
                 <div class="form-field">
                   <label for="vesselInterest" class="form-label">Collection Interest</label>
                   <select id="vesselInterest" name="vesselInterest" class="form-select">
-                    <option value="Both Expressions — 750 ML &amp; 330 ML">Both Expressions (750 ML &amp; 330 ML)</option>
+                    <option value="Both Expressions — 750 ML &amp; 330 ML">Both Expressions (750 ML &amp; 330 ML)
+                    </option>
                     <option value="AMIEN Still — 750 ML Table Edition">AMIEN Still — 750 ML Table Edition</option>
-                    <option value="AMIEN Sparkling — 750 ML Table Edition">AMIEN Sparkling — 750 ML Table Edition</option>
+                    <option value="AMIEN Sparkling — 750 ML Table Edition">AMIEN Sparkling — 750 ML Table Edition
+                    </option>
                     <option value="AMIEN Suite &amp; Executive — 330 ML">AMIEN Suite &amp; Executive — 330 ML</option>
                   </select>
                 </div>
@@ -206,7 +219,8 @@
               <p class="form-confirmation-text" id="formConfirmationDetail">
                 Our Private Concierge &amp; Partnerships Desk has recorded your request and will reply shortly.
               </p>
-              <button type="button" class="amien-btn amien-btn--secondary btn-secondary btn-reset-inquiry" id="resetInquiryBtn">
+              <button type="button" class="amien-btn amien-btn--secondary btn-secondary btn-reset-inquiry"
+                id="resetInquiryBtn">
                 <span>SEND ANOTHER INQUIRY</span>
               </button>
             </div>
@@ -226,7 +240,8 @@
             <span class="amien-logo-wordmark amien-footer-logo-wordmark">AMIEN</span>
           </a>
           <span class="footer-tagline">Pure Elegance. Beyond Expectation.</span>
-          <p class="footer-brand-desc">Refined luxury bottled water presented in architectural extra-flint glass for discerning tables.</p>
+          <p class="footer-brand-desc">Refined luxury bottled water presented in architectural extra-flint glass for
+            discerning tables.</p>
         </div>
 
         <div class="footer-nav-col">
@@ -293,4 +308,3 @@
 </body>
 
 </html>
-

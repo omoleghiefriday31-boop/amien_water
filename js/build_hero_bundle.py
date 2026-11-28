@@ -11,7 +11,7 @@ import os
 import re
 import base64
 
-ROOT = r"d:\Amienwater"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JS_DIR = os.path.join(ROOT, "js")
 
 bottle_glb_path = os.path.join(ROOT, "assets", "3d", "models", "amien_bottle_hero_interactive.glb")

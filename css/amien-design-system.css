@@ -733,6 +733,11 @@ html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-rev
   transform: scale(1.022);
 }
 
+.amien-split-media--court img {
+  object-position: 50% 82%;
+  filter: saturate(0.82) contrast(0.98) brightness(1.02);
+}
+
 /* Image-Left / Text-Right Reversed Asymmetry */
 .amien-split-grid--reversed .amien-split-media {
   grid-column: 1 / span 6;

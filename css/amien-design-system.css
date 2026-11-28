@@ -338,6 +338,222 @@ img {
   align-items: center;
 }
 
+.amien-hero--scroll-sequence {
+  display: block;
+  padding: 0;
+  min-height: auto;
+  height: auto;
+}
+
+html.js-text-motion .amien-hero--scroll-sequence {
+  position: relative;
+  height: 210vh;
+  min-height: 1440px;
+  padding-top: 80px;
+}
+
+.amien-hero-sticky {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-porcelain);
+}
+
+html.js-text-motion .amien-hero--scroll-sequence .amien-hero-sticky {
+  position: sticky;
+  top: 80px;
+  height: calc(100vh - 80px);
+  height: calc(100svh - 80px);
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.amien-hero-stage-intro {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 0 40px;
+  z-index: 2;
+  opacity: var(--hero-intro-opacity, 1);
+  transform: translate3d(0, var(--hero-intro-y, 0px), 0);
+  will-change: opacity, transform;
+}
+
+html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-intro {
+  height: 100%;
+  min-height: 0;
+}
+
+.amien-hero-stage-intro.is-dormant {
+  pointer-events: none;
+}
+
+.amien-hero-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: calc(0.75 * var(--hero-intro-opacity, 1));
+  pointer-events: none;
+}
+
+.amien-hero-scroll-label {
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink-subtle);
+}
+
+.amien-hero-scroll-line {
+  width: 1px;
+  height: 24px;
+  background: linear-gradient(180deg, var(--color-mist) 0%, transparent 100%);
+}
+
+/* Chapter II: Scroll-Expanded Full-Bleed Hero & AMIEN Palette Blend */
+.amien-hero-stage-reveal {
+  position: relative;
+  width: 100%;
+  min-height: clamp(620px, 78vh, 860px);
+  display: flex;
+  align-items: flex-end;
+  padding: 96px 0 64px;
+  overflow: hidden;
+  background-color: var(--color-porcelain);
+}
+
+html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  height: 100%;
+  z-index: 5;
+  visibility: hidden;
+  opacity: var(--hero-reveal-opacity, 0);
+  clip-path: inset(var(--hero-clip-y, 10%) var(--hero-clip-x, 12%) var(--hero-clip-y, 10%) var(--hero-clip-x, 12%) round 2px);
+  pointer-events: none;
+  will-change: opacity, clip-path;
+}
+
+html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-active {
+  visibility: visible;
+}
+
+html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-revealed {
+  pointer-events: auto;
+}
+
+.amien-hero-blend-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--color-glacier);
+}
+
+.amien-hero-blend-media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 14%;
+  transform: scale(var(--hero-blend-scale, 1));
+  filter: saturate(0.58) contrast(0.95) brightness(1.03);
+  transform-origin: 54% 34%;
+  will-change: transform;
+}
+
+.amien-hero-palette-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(155deg, rgba(220, 234, 240, 0.44) 0%, rgba(175, 200, 210, 0.28) 48%, rgba(41, 47, 49, 0.14) 100%);
+  mix-blend-mode: soft-light;
+}
+
+.amien-hero-palette-tint::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(220, 234, 240, 0.14);
+}
+
+.amien-hero-porcelain-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(248, 248, 245, 0.72) 0%, rgba(248, 248, 245, 0.18) 8%, rgba(248, 248, 245, 0) 16%),
+    radial-gradient(ellipse 68% 66% at 14% 92%, rgba(248, 248, 245, 0.96) 0%, rgba(248, 248, 245, 0.86) 32%, rgba(220, 234, 240, 0.44) 56%, rgba(220, 234, 240, 0) 78%),
+    linear-gradient(0deg, rgba(237, 237, 231, 0.94) 0%, rgba(248, 248, 245, 0.62) 12%, rgba(248, 248, 245, 0) 32%);
+}
+
+.amien-hero-blend-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.amien-hero-blend-copy {
+  max-width: 660px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.amien-hero-blend-kicker {
+  margin-bottom: 0;
+  color: var(--color-ink-muted);
+}
+
+.amien-hero-blend-title {
+  color: var(--color-charcoal);
+}
+
+.amien-hero-blend-action {
+  margin-top: 6px;
+}
+
+html.js-text-motion .amien-hero--scroll-sequence .amien-hero-blend-kicker,
+html.js-text-motion .amien-hero--scroll-sequence .amien-hero-blend-action {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 620ms var(--ease-luxury),
+    transform 620ms var(--ease-luxury);
+}
+
+html.js-text-motion .amien-hero--scroll-sequence .amien-hero-blend-action {
+  transition-delay: 140ms;
+}
+
+html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-revealed .amien-hero-blend-kicker,
+html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-revealed .amien-hero-blend-action {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+html.js-text-motion .amien-hero--scroll-sequence .amien-hero-blend-title .amien-word-inner {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-revealed .amien-hero-blend-title .amien-word-inner {
+  animation: amienWordSpringReveal 780ms var(--ease-luxury) calc(90ms + var(--word-i, 0) * 65ms) both;
+}
+
 .amien-hero-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -358,6 +574,40 @@ img {
   max-width: 400px;
 }
 
+/* Sequential Natural-Spring Bounce Reveal ("The elegance of pure water.") */
+.amien-hero-title-bounce {
+  font-kerning: normal;
+}
+
+.amien-hero-title-bounce .amien-word-inner {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  animation: amienWaterWordBounce 880ms cubic-bezier(0.22, 1, 0.36, 1)
+    calc(120ms + var(--word-i, 0) * 95ms) both;
+}
+
+@keyframes amienWaterWordBounce {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+
+  54% {
+    opacity: 1;
+    transform: translate3d(0, -5.5px, 0);
+  }
+
+  78% {
+    opacity: 1;
+    transform: translate3d(0, 1.5px, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .amien-hero-cta {
   margin-top: 8px;
 }
@@ -372,8 +622,8 @@ img {
 
 .amien-hero-frame {
   position: relative;
-  width: 100%;
-  max-width: 540px;
+  width: min(100%, 480px, calc((100vh - 156px) * 0.75));
+  width: min(100%, 480px, calc((100svh - 156px) * 0.75));
   aspect-ratio: 3 / 4;
   background-color: var(--color-porcelain);
   overflow: hidden;
@@ -386,8 +636,8 @@ img {
   object-fit: cover;
   object-position: center;
   filter: brightness(1.035) contrast(1.02);
-  -webkit-mask-image: radial-gradient(ellipse 68% 76% at 52% 54%, #000000 54%, transparent 98%);
-  mask-image: radial-gradient(ellipse 68% 76% at 52% 54%, #000000 54%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 82% at 50% 52%, #000000 66%, transparent 99%);
+  mask-image: radial-gradient(ellipse 78% 82% at 50% 52%, #000000 66%, transparent 99%);
 }
 
 /* Inner Page Architectural Openers */
@@ -680,6 +930,7 @@ img {
   align-items: center;
 }
 
+.amien-glacier-grid > :first-child,
 .amien-glacier-grid h2 {
   grid-column: 1 / span 7;
 }
@@ -688,6 +939,255 @@ img {
   grid-column: 9 / span 4;
   display: flex;
   justify-content: flex-end;
+}
+
+/* Sustainability Glacier Photographic Feature (Blurred & Glacier-Blended) */
+.amien-glacier-callout--photo {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-glacier);
+  min-height: clamp(640px, 54vw, 780px);
+  display: flex;
+  align-items: center;
+  padding: 96px 0;
+}
+
+.amien-sustain-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--color-glacier);
+}
+
+.amien-sustain-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 29%;
+  transform: scale(1.04);
+}
+
+.amien-sustain-img-base {
+  filter: saturate(0.76) contrast(1.06) brightness(1.00);
+  opacity: 1;
+}
+
+.amien-sustain-img-blur {
+  filter: blur(8px) saturate(0.42) contrast(0.88) brightness(1.06);
+  -webkit-mask-image: radial-gradient(ellipse 30% 48% at 73% 47%, transparent 45%, rgba(0, 0, 0, 0.55) 72%, #000000 94%);
+  mask-image: radial-gradient(ellipse 30% 48% at 73% 47%, transparent 45%, rgba(0, 0, 0, 0.55) 72%, #000000 94%);
+  pointer-events: none;
+}
+
+.amien-sustain-glacier-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(220, 234, 240, 0.44) 0%,
+    rgba(175, 200, 210, 0.24) 52%,
+    rgba(220, 234, 240, 0.08) 100%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.amien-sustain-glacier-tint::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 34% 52% at 73% 47%,
+    rgba(220, 234, 240, 0) 40%,
+    rgba(220, 234, 240, 0.28) 88%
+  );
+}
+
+.amien-sustain-glacier-blend {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(220, 234, 240, 0.96) 0%,
+      rgba(220, 234, 240, 0.88) 32%,
+      rgba(220, 234, 240, 0.36) 52%,
+      rgba(220, 234, 240, 0) 64%,
+      rgba(220, 234, 240, 0) 92%,
+      rgba(220, 234, 240, 0.30) 100%
+    ),
+    linear-gradient(
+      180deg,
+      #F8F8F5 0%,
+      rgba(220, 234, 240, 0.32) 7%,
+      rgba(220, 234, 240, 0) 15%,
+      rgba(220, 234, 240, 0) 86%,
+      rgba(237, 237, 231, 0.68) 93%,
+      #EDEDE7 100%
+    );
+}
+
+.amien-sustain-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.amien-sustain-copy {
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.amien-sustain-copy .amien-kicker {
+  margin-bottom: 0;
+}
+
+.amien-sustain-copy .amien-headline-md {
+  margin: 0;
+  color: var(--color-charcoal);
+}
+
+.amien-sustain-copy .amien-glacier-action {
+  margin-top: 6px;
+}
+
+/* Full-Bleed Hospitality Concierge Photographic Banner (Homepage Pre-Footer) */
+.amien-concierge-banner {
+  position: relative;
+  width: 100%;
+  min-height: clamp(720px, 58vw, 960px);
+  display: flex;
+  align-items: flex-end;
+  padding: 120px 0 36px;
+  overflow: hidden;
+  background-color: var(--color-ivory);
+}
+
+.amien-concierge-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--color-glacier);
+}
+
+.amien-concierge-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 52%;
+}
+
+.amien-concierge-img-sharp {
+  transform: scale(1.05);
+  filter: saturate(0.72) contrast(0.98) brightness(1.03);
+}
+
+.amien-concierge-img-blur {
+  transform: scale(1.05);
+  filter: blur(7px) saturate(0.54) contrast(0.92) brightness(1.04);
+  -webkit-mask-image: radial-gradient(ellipse 48% 36% at 49% 49%, transparent 32%, rgba(0, 0, 0, 0.45) 60%, #000000 88%);
+  mask-image: radial-gradient(ellipse 48% 36% at 49% 49%, transparent 32%, rgba(0, 0, 0, 0.45) 60%, #000000 88%);
+  pointer-events: none;
+}
+
+.amien-concierge-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    rgba(220, 234, 240, 0.36) 0%,
+    rgba(175, 200, 210, 0.24) 50%,
+    rgba(41, 47, 49, 0.12) 100%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.amien-concierge-tint::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 52% 40% at 49% 49%,
+    rgba(220, 234, 240, 0) 28%,
+    rgba(220, 234, 240, 0.22) 82%
+  );
+}
+
+.amien-concierge-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      #F8F8F5 0%,
+      rgba(248, 248, 245, 0.68) 9%,
+      rgba(220, 234, 240, 0.08) 24%,
+      rgba(220, 234, 240, 0) 34%,
+      rgba(220, 234, 240, 0) 68%,
+      rgba(237, 237, 231, 0.78) 88%,
+      #EDEDE7 100%
+    );
+}
+
+.amien-concierge-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.amien-concierge-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 36px;
+  align-items: center;
+  padding: 28px 40px;
+  background: rgba(248, 248, 245, 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(175, 200, 210, 0.45);
+  border-radius: 2px;
+  box-shadow: 0 12px 32px rgba(41, 47, 49, 0.06);
+}
+
+.amien-concierge-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 680px;
+}
+
+.amien-concierge-copy .amien-kicker {
+  margin-bottom: 0;
+}
+
+.amien-concierge-copy .amien-headline-md {
+  margin: 0;
+  color: var(--color-charcoal);
+}
+
+.amien-concierge-action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
 }
 
 /* Architectural Pillars Row (Text-Led Hairline Grid — No Heavy Cards) */
@@ -1342,6 +1842,71 @@ img {
 }
 
 /* ==========================================================================
+   ARCHITECTURAL RETURN-TO-HERO BUTTON
+   ========================================================================== */
+.amien-back-to-hero {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  z-index: 85;
+  width: 50px;
+  height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(248, 248, 245, 0.94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--color-charcoal);
+  border: 1px solid var(--color-charcoal);
+  border-radius: 2px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 350ms var(--ease-luxury),
+    transform 350ms var(--ease-luxury),
+    background-color 350ms var(--ease-luxury),
+    border-color 350ms var(--ease-luxury),
+    color 350ms var(--ease-luxury),
+    box-shadow 350ms var(--ease-luxury);
+}
+
+.amien-back-to-hero.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.amien-back-to-hero.is-visible:hover {
+  background-color: var(--color-glacier);
+  border-color: var(--color-mist);
+  color: var(--color-charcoal);
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 4px 12px rgba(41, 47, 49, 0.08);
+}
+
+.amien-back-to-hero.is-visible:active {
+  transform: translate3d(0, 0, 0);
+  box-shadow: 0 2px 6px rgba(41, 47, 49, 0.05);
+}
+
+.amien-back-to-hero:focus-visible {
+  outline: 1px solid var(--color-link-hover);
+  outline-offset: 4px;
+}
+
+.amien-back-to-hero-arrow {
+  display: block;
+  transition: transform 350ms var(--ease-luxury);
+}
+
+.amien-back-to-hero.is-visible:hover .amien-back-to-hero-arrow {
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
    FOOTER & ACCESSIBLE LIGHT MODAL (SOFT IVORY #EDEDE7)
    ========================================================================== */
 .amien-footer {
@@ -1568,6 +2133,237 @@ img {
 }
 
 /* ==========================================================================
+   HOMEPAGE TYPOGRAPHY ANIMATION SYSTEM
+   1. Scroll-Triggered Word Spring Reveals  2. Seamless Marquee  3. Hover/Tap
+   All animations use GPU-only transforms & opacity for 60 FPS with 0 reflow.
+   ========================================================================== */
+
+/* Word wrappers isolate entrance @keyframes from hover transitions */
+.amien-word-hover {
+  display: inline-block;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 360ms var(--ease-luxury) calc(var(--word-i, 0) * 24ms),
+    color 280ms ease;
+}
+
+.amien-word-inner {
+  display: inline-block;
+}
+
+/* Scroll-triggered initial hidden state (applied only once JS initializes observer) */
+html.js-text-motion [data-text-reveal="words"]:not(.amien-hero-title-bounce) .amien-word-inner {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+html.js-text-motion [data-text-reveal="words"]:not(.amien-hero-title-bounce).is-in-view .amien-word-inner {
+  animation: amienWordSpringReveal 780ms var(--ease-luxury) calc(var(--word-i, 0) * 65ms) both;
+}
+
+@keyframes amienWordSpringReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+
+  56% {
+    opacity: 1;
+    transform: translate3d(0, -4.5px, 0);
+  }
+
+  80% {
+    opacity: 1;
+    transform: translate3d(0, 1px, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Soft fade-in upward bounce on kickers, promotional leads & card headings */
+html.js-text-motion [data-text-reveal="soft"] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+html.js-text-motion [data-text-reveal="soft"].is-in-view {
+  animation: amienSoftTextReveal 700ms var(--ease-luxury) 80ms both;
+}
+
+@keyframes amienSoftTextReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 2. Minimalist Continuous Marquee Ticker Band */
+.amien-marquee-band {
+  width: 100%;
+  padding: 26px 0;
+  background-color: var(--color-porcelain);
+  border-top: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-light);
+  overflow: hidden;
+}
+
+.amien-marquee-band--ivory {
+  background-color: var(--color-ivory);
+  border-color: var(--color-border-mist);
+}
+
+.amien-marquee {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 6%, #000000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000000 6%, #000000 94%, transparent 100%);
+}
+
+.amien-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: amienMarqueeLeft 36s linear infinite;
+}
+
+.amien-marquee-track--reverse {
+  animation: amienMarqueeRight 40s linear infinite;
+}
+
+.amien-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding-right: 48px;
+  flex-shrink: 0;
+}
+
+.amien-marquee-item {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.1vw + 0.65rem, 1.55rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--color-charcoal);
+  white-space: nowrap;
+  transform: translate3d(0, 0, 0);
+  transition: transform 350ms var(--ease-luxury), color 250ms ease;
+}
+
+.amien-marquee-sep {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--color-mist);
+  flex-shrink: 0;
+}
+
+@keyframes amienMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes amienMarqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 3. Hover-Triggered Text Interactions (Desktop fine pointers — zero layout shift) */
+[data-text-hover="lift"],
+[data-text-hover="kicker"],
+[data-text-hover="subtle"] {
+  transition: color 280ms ease, transform 360ms var(--ease-luxury);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-text-hover="lift"]:hover {
+    color: var(--color-link-hover);
+  }
+
+  [data-text-hover="lift"]:hover .amien-word-hover {
+    color: var(--color-link-hover);
+    transform: translate3d(0, -3px, 0);
+  }
+
+  [data-text-hover="kicker"]:hover {
+    color: var(--color-charcoal);
+    transform: translate3d(0, -1.5px, 0);
+  }
+
+  [data-text-hover="subtle"]:hover {
+    color: var(--color-link-hover);
+    transform: translate3d(0, -1.5px, 0);
+  }
+
+  .amien-product-card:hover .amien-product-title {
+    color: var(--color-link-hover);
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .amien-text-link:hover {
+    transform: translate3d(0, -1px, 0);
+  }
+
+  .amien-marquee:hover .amien-marquee-track,
+  .amien-marquee:focus-within .amien-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .amien-marquee-item:hover {
+    color: var(--color-link-hover);
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+/* Mobile & Touch Device Tap Interactions */
+[data-text-hover="lift"].is-tapped .amien-word-hover,
+.amien-product-card.is-tapped .amien-product-title,
+.amien-marquee.is-tapped .amien-marquee-item {
+  color: var(--color-link-hover);
+  transform: translate3d(0, -3px, 0);
+}
+
+[data-text-hover="kicker"].is-tapped {
+  color: var(--color-charcoal);
+  transform: translate3d(0, -1px, 0);
+}
+
+[data-text-hover="subtle"].is-tapped {
+  color: var(--color-link-hover);
+  transform: translate3d(0, -1.5px, 0);
+}
+
+.amien-text-link.is-tapped {
+  color: var(--color-link-hover);
+  border-bottom-color: var(--color-mist);
+}
+
+/* ==========================================================================
    RESPONSIVE BREAKPOINTS (DESKTOP COMPACT, TABLET & MOBILE)
    ========================================================================== */
 @media (max-width: 1279px) {
@@ -1602,6 +2398,55 @@ img {
   .amien-hero {
     padding: calc(68px + 48px) 0 72px;
     min-height: auto;
+  }
+
+  .amien-hero--scroll-sequence {
+    padding: 0;
+  }
+
+  html.js-text-motion .amien-hero--scroll-sequence {
+    height: 195vh;
+    min-height: 1280px;
+    padding-top: 68px;
+  }
+
+  html.js-text-motion .amien-hero--scroll-sequence .amien-hero-sticky {
+    top: 68px;
+    height: calc(100vh - 68px);
+    height: calc(100svh - 68px);
+    min-height: 520px;
+  }
+
+  .amien-hero-stage-intro {
+    padding: 16px 0 28px;
+  }
+
+  .amien-hero-stage-intro .amien-hero-grid {
+    gap: 18px;
+  }
+
+  .amien-hero-stage-intro .amien-hero-copy {
+    gap: 12px;
+  }
+
+  .amien-hero-stage-intro .amien-hero-frame {
+    width: min(68vw, 280px, calc((100vh - 360px) * 0.75));
+    width: min(68vw, 280px, calc((100svh - 360px) * 0.75));
+    max-width: none;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .amien-hero-scroll-cue {
+    display: none;
+  }
+
+  .amien-hero-stage-reveal {
+    padding: 64px 0 44px;
+  }
+
+  .amien-hero-blend-media img {
+    object-position: 60% 18%;
   }
 
   .amien-page-hero {
@@ -1653,6 +2498,66 @@ img {
     justify-content: flex-start;
   }
 
+  .amien-concierge-banner {
+    min-height: 760px;
+    padding: 88px 0 32px;
+  }
+
+  .amien-concierge-media img {
+    object-position: 50% 52%;
+  }
+
+  .amien-concierge-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 24px 28px;
+  }
+
+  .amien-concierge-action {
+    justify-content: flex-start;
+  }
+
+  .amien-glacier-callout--photo {
+    min-height: 620px;
+    align-items: flex-end;
+    padding: 80px 0 48px;
+  }
+
+  .amien-sustain-media img {
+    object-position: 62% 28%;
+  }
+
+  .amien-sustain-img-blur {
+    -webkit-mask-image: radial-gradient(ellipse 46% 36% at 72% 38%, transparent 42%, rgba(0, 0, 0, 0.55) 70%, #000000 92%);
+    mask-image: radial-gradient(ellipse 46% 36% at 72% 38%, transparent 42%, rgba(0, 0, 0, 0.55) 70%, #000000 92%);
+  }
+
+  .amien-sustain-glacier-tint::after {
+    background: radial-gradient(
+      ellipse 48% 38% at 72% 38%,
+      rgba(220, 234, 240, 0) 40%,
+      rgba(220, 234, 240, 0.24) 86%
+    );
+  }
+
+  .amien-sustain-glacier-blend {
+    background:
+      linear-gradient(
+        180deg,
+        #F8F8F5 0%,
+        rgba(220, 234, 240, 0.32) 10%,
+        rgba(220, 234, 240, 0.08) 38%,
+        rgba(220, 234, 240, 0.88) 64%,
+        rgba(220, 234, 240, 0.96) 82%,
+        #EDEDE7 100%
+      );
+  }
+
+  .amien-sustain-copy {
+    max-width: 100%;
+    gap: 16px;
+  }
+
   .amien-product-grid,
   .amien-product-grid--2col,
   .amien-pillars-row {
@@ -1686,6 +2591,72 @@ img {
     min-height: 280px;
   }
 
+  .amien-hero-stage-reveal {
+    padding: 48px 0 28px;
+  }
+
+  .amien-hero-blend-media img {
+    object-position: 60% 18%;
+  }
+
+  .amien-hero-porcelain-veil {
+    background:
+      linear-gradient(180deg, rgba(248, 248, 245, 0.72) 0%, rgba(248, 248, 245, 0.16) 7%, rgba(248, 248, 245, 0) 14%),
+      linear-gradient(0deg, rgba(237, 237, 231, 0.96) 0%, rgba(248, 248, 245, 0.90) 24%, rgba(220, 234, 240, 0.36) 44%, rgba(220, 234, 240, 0) 60%);
+  }
+
+  .amien-hero-blend-copy {
+    gap: 14px;
+  }
+
+  .amien-concierge-banner {
+    min-height: 620px;
+    padding: 64px 0 20px;
+  }
+
+  .amien-concierge-media img {
+    object-position: 50% 48%;
+  }
+
+  .amien-concierge-img-blur {
+    -webkit-mask-image: radial-gradient(ellipse 68% 36% at 50% 44%, transparent 30%, rgba(0, 0, 0, 0.45) 58%, #000000 88%);
+    mask-image: radial-gradient(ellipse 68% 36% at 50% 44%, transparent 30%, rgba(0, 0, 0, 0.45) 58%, #000000 88%);
+  }
+
+  .amien-concierge-card {
+    padding: 18px 20px;
+    gap: 14px;
+  }
+
+  .amien-glacier-callout--photo {
+    min-height: 580px;
+    padding: 64px 0 36px;
+  }
+
+  .amien-sustain-media img {
+    object-position: 68% 24%;
+  }
+
+  .amien-sustain-img-blur {
+    -webkit-mask-image: radial-gradient(ellipse 56% 34% at 62% 34%, transparent 42%, rgba(0, 0, 0, 0.55) 70%, #000000 92%);
+    mask-image: radial-gradient(ellipse 56% 34% at 62% 34%, transparent 42%, rgba(0, 0, 0, 0.55) 70%, #000000 92%);
+  }
+
+  .amien-sustain-glacier-tint::after {
+    background: radial-gradient(
+      ellipse 58% 36% at 62% 34%,
+      rgba(220, 234, 240, 0) 40%,
+      rgba(220, 234, 240, 0.24) 86%
+    );
+  }
+
+  .amien-back-to-hero {
+    right: 20px;
+    bottom: 20px;
+    width: 46px;
+    height: 46px;
+  }
+
   .form-row-2col {
     grid-template-columns: 1fr;
   }
@@ -1715,8 +2686,61 @@ img {
   }
 
   .amien-split-media img,
-  .amien-product-figure img {
+  .amien-product-figure img,
+  .amien-back-to-hero,
+  .amien-back-to-hero-arrow {
     transition: none !important;
     transform: none !important;
+  }
+
+  .amien-hero-title-bounce .amien-word-inner,
+  html.js-text-motion [data-text-reveal] .amien-word-inner,
+  html.js-text-motion [data-text-reveal="soft"],
+  html.js-text-motion .amien-hero--scroll-sequence .amien-hero-blend-title .amien-word-inner,
+  html.js-text-motion .amien-hero--scroll-sequence .amien-hero-blend-kicker,
+  html.js-text-motion .amien-hero--scroll-sequence .amien-hero-blend-action,
+  .amien-word-hover,
+  .amien-marquee-track {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  html.js-text-motion .amien-hero--scroll-sequence {
+    height: auto !important;
+    min-height: auto !important;
+  }
+
+  html.js-text-motion .amien-hero--scroll-sequence .amien-hero-sticky {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-intro {
+    height: auto !important;
+    padding: calc(80px + 48px) 0 64px !important;
+  }
+
+  html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal {
+    position: relative !important;
+    inset: auto !important;
+    height: auto !important;
+    min-height: 600px !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    pointer-events: auto !important;
+  }
+
+  .amien-marquee-group[aria-hidden="true"] {
+    display: none !important;
+  }
+
+  .amien-marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    white-space: normal;
+    padding-right: 0;
   }
 }

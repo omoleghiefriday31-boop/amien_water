@@ -232,7 +232,9 @@ export function initAMIENExperience() {
       hero3D.setTime(2.2);
     }
     hero3D.init();
-  } else if ((collectionCanvas || statementCanvas) && typeof loadAMIEN3DAssets !== 'undefined') {
+  } else if (collectionCanvas && typeof AMIENInteractiveBottleStage !== 'undefined') {
+    initSection3DStages({});
+  } else if (statementCanvas && typeof loadAMIEN3DAssets !== 'undefined') {
     loadAMIEN3DAssets(
       './assets/3d/models/amien_bottle_hero_interactive.glb',
       './assets/3d/models/amien_liquid_typography_3d.glb'
@@ -391,8 +393,18 @@ export function initAMIENExperience() {
   const dossierPanel = document.querySelector('.collection-dossier-panel');
   const dossierInquireBtn = document.getElementById('dossierInquireBtn');
   const vesselInterestSelect = document.getElementById('vesselInterest');
+  const collectionFallbackImg = document.getElementById('collectionFallbackImg');
 
   function updateCollectionDossier(animateTransition = true) {
+    if (collectionFallbackImg) {
+      if (activeExpr === 'sparkling') {
+        collectionFallbackImg.src = './assets/images/product_sparkling_750.jpg';
+        collectionFallbackImg.alt = `AMIEN Sparkling ${activeSize} ML Bottle`;
+      } else {
+        collectionFallbackImg.src = './assets/images/collection_still_platinum.jpg';
+        collectionFallbackImg.alt = `AMIEN Still ${activeSize} ML Silver Platinum Bottle`;
+      }
+    }
     const spec = AMIEN_COLLECTION_SPECS[activeExpr][activeSize];
     if (!spec) return;
 
@@ -435,22 +447,57 @@ export function initAMIENExperience() {
     }
   }
 
+  function selectExpression(nextExpr, animateDossier = true) {
+    if (!nextExpr || nextExpr === activeExpr) return;
+    activeExpr = nextExpr;
+
+    exprButtons.forEach((b) => {
+      const match = b.dataset.expression === activeExpr;
+      b.classList.toggle('is-active', match);
+      b.setAttribute('aria-selected', String(match));
+    });
+
+    if (collection3D) collection3D.setExpression(activeExpr);
+    updateCollectionDossier(animateDossier);
+  }
+
   exprButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const nextExpr = btn.dataset.expression;
-      if (!nextExpr || nextExpr === activeExpr) return;
-      activeExpr = nextExpr;
-
-      exprButtons.forEach((b) => {
-        const match = b.dataset.expression === activeExpr;
-        b.classList.toggle('is-active', match);
-        b.setAttribute('aria-selected', String(match));
-      });
-
-      if (collection3D) collection3D.setExpression(activeExpr);
-      updateCollectionDossier(true);
+      selectExpression(btn.dataset.expression, true);
     });
   });
+
+  // Scroll-linked transition inside #studio-3d: scrolling down moves Still (Platinum) -> Soft Champagne Closure
+  const studioSection = document.getElementById('studio-3d');
+  const pedestalEl = studioSection ? studioSection.querySelector('.collection-3d-pedestal') : null;
+  if (studioSection && pedestalEl && exprButtons.length > 0) {
+    let lastScrollExpr = 'still';
+    let scrollCheckQueued = false;
+
+    function syncExpressionOnScroll() {
+      scrollCheckQueued = false;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+      const pRect = pedestalEl.getBoundingClientRect();
+      if (pRect.bottom < 80 || pRect.top > vh) return;
+
+      if (lastScrollExpr === 'still' && pRect.top <= vh * 0.22) {
+        lastScrollExpr = 'sparkling';
+        selectExpression('sparkling', true);
+      } else if (lastScrollExpr === 'sparkling' && pRect.top >= vh * 0.30) {
+        lastScrollExpr = 'still';
+        selectExpression('still', true);
+      }
+    }
+
+    function queueExprScrollSync() {
+      if (scrollCheckQueued) return;
+      scrollCheckQueued = true;
+      requestAnimationFrame(syncExpressionOnScroll);
+    }
+
+    window.addEventListener('scroll', queueExprScrollSync, { passive: true });
+    window.addEventListener('resize', queueExprScrollSync, { passive: true });
+  }
 
   sizeButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -760,7 +807,7 @@ export function initAMIENExperience() {
       }
 
       // 9c. Staggered Section Entrances & Hairline Draws across all page bands
-      document.querySelectorAll('.amien-section, .amien-manifesto-band, .amien-panorama-caption-band, .amien-glacier-callout, .amien-page-hero').forEach((sec) => {
+      document.querySelectorAll('.amien-section, .amien-manifesto-band, .amien-panorama-caption-band, .amien-glacier-callout, .amien-concierge-banner, .amien-page-hero').forEach((sec) => {
         const reveals = Array.from(sec.querySelectorAll('.reveal-on-scroll')).filter(
           (el) => !el.classList.contains('section-hairline')
         );
@@ -844,8 +891,8 @@ export function initAMIENExperience() {
         );
       });
 
-      // 9e. 3D Bottle Rotation During Scrolling in Collection (#collection) & Statement (#statement)
-      const collectionSec = document.getElementById('collection');
+      // 9e. 3D Bottle Rotation During Scrolling in Collection (#studio-3d / #collection) & Statement (#statement)
+      const collectionSec = document.getElementById('studio-3d') || document.getElementById('collection');
       if (collectionSec) {
         ScrollTrigger.create({
           trigger: collectionSec,

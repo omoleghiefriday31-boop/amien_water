@@ -148,72 +148,253 @@ void main() {
   vec3 H_right = normalize(L_right + V);
   vec3 H_top   = normalize(L_top + V);
 
-  vec3 colCharcoal  = vec3(0.161, 0.184, 0.192); // #292F31
-  vec3 colMist      = vec3(0.686, 0.784, 0.824); // #AFC8D2
-  vec3 colGlacier   = vec3(0.863, 0.918, 0.941); // #DCEAF0
-  vec3 colPorcelain = vec3(0.973, 0.973, 0.961); // #F8F8F5
-  vec3 colPlatinum  = vec3(0.784, 0.788, 0.773); // #C8C9C5
-  vec3 colChampagne = vec3(0.776, 0.702, 0.541); // #C6B38A
+vec3 acesFilmic(vec3 x) {
+  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+}
 
-  vec3 accentMetal = mix(colPlatinum, colChampagne, uSparklingMix);
-  vec3 accentWater = mix(colMist, colGlacier, 0.45);
+vec3 sampleStudioEnv(vec3 R, vec3 V, float NdotV, float time) {
+  // Architectural studio environment: pale porcelain ceiling canopy, dark edge flags & ceramic floor bounce
+  float skyBlend  = smoothstep(-0.08, 0.14, R.y);
+  vec3 floorBounce = mix(vec3(0.58, 0.62, 0.66), vec3(0.88, 0.89, 0.87), clamp(1.0 + R.y * 1.4, 0.0, 1.0));
+  vec3 wallColor   = mix(vec3(0.76, 0.80, 0.83), vec3(0.97, 0.97, 0.96), clamp(R.y * 0.65 + 0.35, 0.0, 1.0));
+  vec3 baseEnv     = mix(floorBounce, wallColor, skyBlend);
+
+  // Studio horizon shadow line & photographer dark negative-fill ribs on grazing edges
+  float horizonCrease = exp(-pow((R.y + 0.015) * 24.0, 2.0));
+  float ribLeft   = smoothstep(-0.48, -0.82, R.x) * (1.0 - smoothstep(-0.88, -0.99, R.x));
+  float ribRight  = smoothstep(0.46, 0.80, R.x) * (1.0 - smoothstep(0.86, 0.99, R.x));
+  float negGraz   = pow(clamp(1.0 - NdotV, 0.0, 1.0), 2.1);
+
+  baseEnv = mix(baseEnv, vec3(0.14, 0.17, 0.18), clamp(ribLeft * 0.72 + ribRight * 0.72 + horizonCrease * 0.28 + negGraz * 0.42, 0.0, 0.86));
+
+  // Asymmetric large vertical key & slim fill softbox strips (matching studio metal photography)
+  float softboxMain  = smoothstep(-0.62, -0.34, R.x) * (1.0 - smoothstep(-0.18, 0.05, R.x)) * smoothstep(-0.35, 0.10, R.y);
+  float softboxFill  = smoothstep(0.24, 0.44, R.x) * (1.0 - smoothstep(0.56, 0.74, R.x)) * smoothstep(-0.28, 0.18, R.y);
+  float rimSpecular  = pow(clamp(1.0 - NdotV, 0.0, 1.0), 5.6);
+  float shoulderDome = smoothstep(0.24, 0.86, R.y);
+
+  // Subtle upward cerulean water bounce near lower reflections
+  float waterShimmer = 0.5 + 0.5 * sin(R.x * 16.0 - time * 2.1 + R.z * 11.0);
+  float underBounce  = smoothstep(-0.08, -0.62, R.y);
+  vec3 blueWaterRefl = vec3(0.18, 0.54, 0.76) * (0.72 + 0.45 * waterShimmer);
+
+  vec3 lit = baseEnv;
+  lit += vec3(1.18, 1.18, 1.16) * softboxMain * 0.62;
+  lit += vec3(1.12, 1.14, 1.16) * softboxFill * 0.48;
+  lit += vec3(1.02, 1.03, 1.04) * shoulderDome * 0.24;
+  lit += vec3(0.95, 0.97, 0.99) * rimSpecular * 0.52;
+  lit = mix(lit, mix(lit, blueWaterRefl, 0.36), underBounce * 0.65);
+
+  return lit;
+}
+
+void main() {
+  vec3 N = normalize(vWorldNormal);
+  if (!gl_FrontFacing) N = -N;
+  vec3 V = normalize(uCameraPos - vWorldPos);
+  float NdotV = clamp(abs(dot(N, V)), 0.0, 1.0);
+  vec3 R = reflect(-V, N);
+
+  vec3 L_left  = normalize(vec3(-0.76, 0.42, 0.50));
+  vec3 L_right = normalize(vec3( 0.76, 0.38, 0.52));
+  vec3 L_top   = normalize(vec3( 0.0,  0.94, 0.34));
+
+  vec3 H_left  = normalize(L_left + V);
+  vec3 H_right = normalize(L_right + V);
+  vec3 H_top   = normalize(L_top + V);
+
+  vec3 colCharcoal  = vec3(0.110, 0.130, 0.142);
+  vec3 colMist      = vec3(0.420, 0.690, 0.835);
+  vec3 colGlacier   = vec3(0.840, 0.915, 0.955);
+  vec3 colPorcelain = vec3(0.973, 0.973, 0.961);
+  vec3 colPlatinum  = vec3(0.785, 0.804, 0.822); // Brushed Silver Platinum (#C8CDD2)
+  vec3 colChampagne = vec3(0.776, 0.702, 0.541); // Soft Champagne (#C6B38A)
+
+  vec3 envMetal = sampleStudioEnv(R, V, NdotV, uTime);
 
   if (uPartType == 2) {
-    // Detachable Anodized Cap (Brushed Platinum Mist in Still -> Soft Champagne in Sparkling)
-    float brush = sin(vLocalPos.y * 1900.0) * 0.035;
-    float specL = pow(max(0.0, dot(N, H_left)), 28.0) * 0.65;
-    float specR = pow(max(0.0, dot(N, H_right)), 24.0) * 0.55;
-    float specT = pow(max(0.0, dot(N, H_top)), 44.0) * 0.45;
-    float diff  = 0.52 + 0.32 * max(0.0, dot(N, L_top));
-    float groove = (vLocalPos.y > 0.2793 && vLocalPos.y < 0.2808) ? 0.38 : 1.0;
+    // Wide Flush Brushed Aluminum Closure (Silver Platinum -> Soft Champagne)
+    float latheGrain = sin(vLocalPos.y * 2800.0) * 0.022 + sin(vLocalPos.y * 960.0) * 0.010;
+    float specTopRim = smoothstep(0.3045, 0.3090, vLocalPos.y) * 0.34;
+    float neckSeam   = smoothstep(0.2685, 0.2730, vLocalPos.y);
+    float groove     = (vLocalPos.y > 0.2708 && vLocalPos.y < 0.2722) ? 0.42 : 1.0;
 
-    vec3 capCol = (accentMetal * (diff + brush) + colPorcelain * (specL + specR + specT)) * groove;
-    outColor = vec4(clamp(capCol, 0.0, 1.0), 1.0);
+    vec3 capBaseTint = mix(colPlatinum, colChampagne, uSparklingMix);
+    float diffTop = 0.54 + 0.30 * max(0.0, dot(N, L_top));
+    float specKey = pow(max(0.0, dot(N, H_left)), 28.0) * 0.44 + pow(max(0.0, dot(N, H_right)), 24.0) * 0.32;
+
+    // Fine brushed metal studio wrap combining subtle studio environment reflection + tinted metal albedo
+    vec3 capCol = (capBaseTint * (diffTop + latheGrain) + envMetal * mix(0.38, 0.28, uSparklingMix) + colPorcelain * (specKey + specTopRim)) * mix(0.68, 1.0, neckSeam) * groove;
+    outColor = vec4(acesFilmic(capCol), 1.0);
     return;
   }
 
   if (uPartType == 3) {
-    // Direct Ceramic Typography Etched into Light Extra-Flint Glass
+    // Direct Ceramic Ink Typography Etched on Crystal Extra-Flint Glass
     vec4 tex = texture(uLabelTex, vUv);
     if (tex.a < 0.04) discard;
-    vec3 inkCol = mix(colCharcoal, vec3(0.42, 0.37, 0.26), uSparklingMix * 0.45);
-    outColor = vec4(inkCol, tex.a * 0.88);
+    vec3 inkCol = mix(vec3(0.11, 0.13, 0.145), vec3(0.22, 0.21, 0.19), uSparklingMix * 0.35);
+    outColor = vec4(acesFilmic(inkCol), tex.a * 0.90);
     return;
   }
 
   if (uPartType == 1) {
-    // Daylight Internal Water Volume with Subtle Glacier Refraction
-    float fresnelW = 0.0204 + 0.9796 * pow(1.0 - NdotV, 4.0);
-    float specWL = pow(max(0.0, dot(N, H_left)), 76.0) * 0.85;
-    float specWR = pow(max(0.0, dot(N, H_right)), 76.0) * 0.75;
-    float meniscus = smoothstep(0.228, 0.2375, vLocalPos.y) * 0.55;
-    vec3 waterCol = mix(colGlacier, colMist, fresnelW * 0.75 + meniscus * 0.5);
-    waterCol = mix(waterCol, colCharcoal, fresnelW * 0.22);
+    // Optical Pure Internal Water Column (Smooth Still in Platinum -> Effervescent Depth in Sparkling)
+    float fresnelW = 0.0204 + 0.9796 * pow(1.0 - NdotV, 4.2);
+    float specWL = pow(max(0.0, dot(N, H_left)), 84.0) * 0.78;
+    float specWR = pow(max(0.0, dot(N, H_right)), 84.0) * 0.68;
+    float meniscus = smoothstep(0.236, 0.243, vLocalPos.y) * 0.55;
+    vec3 baseWater = mix(vec3(0.86, 0.93, 0.96), vec3(0.84, 0.92, 0.95), uSparklingMix);
+    vec3 waterCol = mix(baseWater, colMist, fresnelW * 0.58 + meniscus * 0.42);
+    waterCol = mix(waterCol, vec3(0.14, 0.36, 0.50), fresnelW * 0.18);
     waterCol += vec3(1.0) * (specWL + specWR) * 0.45;
-    float alphaW = clamp(0.14 + fresnelW * 0.38 + meniscus * 0.22 + (specWL + specWR) * 0.25, 0.0, 0.65);
-    outColor = vec4(clamp(waterCol, 0.0, 1.0), alphaW);
+    float alphaW = clamp(0.10 + fresnelW * 0.34 + meniscus * 0.22 + (specWL + specWR) * 0.22, 0.0, 0.56);
+    outColor = vec4(acesFilmic(waterCol), alphaW);
     return;
   }
 
-  // Extra-Flint Clear Daylight Glass Vessel (IOR = 1.52)
-  float fresnel = 0.0425 + 0.9575 * pow(1.0 - NdotV, 3.8);
-  float rimL = pow(max(0.0, dot(N, H_left)), 52.0) * 1.15;
-  float rimR = pow(max(0.0, dot(N, H_right)), 46.0) * 1.05;
-  float rimT = pow(max(0.0, dot(N, H_top)), 72.0) * 0.75;
-  float sil  = pow(1.0 - NdotV, 2.8) * 0.82;
+  // Sculptural Crystal Clear Extra-Flint Glass Bottle (Shared VOSS-Inspired Clarity for Still & Sparkling)
+  float fresnel = 0.045 + 0.955 * pow(1.0 - NdotV, 4.0);
+  float rimL = pow(max(0.0, dot(N, H_left)), 64.0) * 1.15;
+  float rimR = pow(max(0.0, dot(N, H_right)), 56.0) * 1.05;
+  float rimT = pow(max(0.0, dot(N, H_top)), 80.0) * 0.75;
+  float sil  = pow(1.0 - NdotV, 2.5) * 0.88;
 
-  float puntOptics = 0.0;
-  if (vLocalPos.y < 0.028) {
-    puntOptics = (1.0 - vLocalPos.y / 0.028) * (0.48 + 0.52 * sin(vLocalPos.x * 160.0 + uTime * 1.6));
-  }
+  float puntBand   = smoothstep(0.028, 0.002, vLocalPos.y);
+  float puntSeam   = exp(-pow((vLocalPos.y - 0.025) * 300.0, 2.0));
+  float puntOptics = puntBand * (0.45 + 0.55 * sin(vLocalPos.x * 165.0 - uTime * 2.1));
 
-  // Subtle dark charcoal edge outline on bright Porcelain background + Glacier specular highlights
-  vec3 glassCol = mix(colGlacier, colCharcoal * 0.85, sil * 0.72 + fresnel * 0.42);
-  glassCol = mix(glassCol, accentWater, puntOptics * 0.42);
-  glassCol += vec3(1.0) * (rimL + rimR + rimT) * 0.55;
+  vec3 glassCol = mix(envMetal * 0.82, colCharcoal * 0.86, sil * 0.62 + fresnel * 0.36);
+  glassCol = mix(glassCol, vec3(0.28, 0.64, 0.84), puntOptics * 0.42);
+  glassCol = mix(glassCol, vec3(0.14, 0.17, 0.19), puntSeam * 0.32);
+  glassCol += vec3(1.0) * (rimL + rimR + rimT) * 0.50;
+  float alphaG = clamp(0.09 + fresnel * 0.56 + sil * 0.50 + (rimL + rimR + rimT) * 0.30 + puntOptics * 0.22 + puntSeam * 0.22, 0.0, 0.88);
 
-  float alphaG = clamp(0.10 + fresnel * 0.58 + sil * 0.52 + (rimL + rimR + rimT) * 0.35 + puntOptics * 0.26, 0.0, 0.88);
-  outColor = vec4(clamp(glassCol, 0.0, 1.0), alphaG);
+  outColor = vec4(acesFilmic(glassCol), alphaG);
+}
+`;
+
+// Realistic Animated Blue Water Surface Under Bottle
+const VS_WATER_SURFACE = `#version 300 es
+precision highp float;
+layout(location = 0) in vec2 aXZ;
+
+uniform mat4 uViewMatrix;
+uniform mat4 uProjMatrix;
+uniform float uTime;
+uniform float uFloorY;
+uniform float uVesselRadius;
+
+out vec2 vXZ;
+out vec3 vWorldPos;
+
+float waterWaveH(vec2 p, float t, float r0) {
+  float r = length(p);
+  float ringZone = smoothstep(r0 * 0.7, r0 * 1.4, r) * exp(-max(0.0, r - r0) * 7.5);
+  float w1 = sin(r * 86.0 - t * 3.1 + sin(p.x * 18.0 + t * 0.9) * 0.45) * 0.0014 * ringZone;
+  float w2 = sin(dot(p, vec2(44.0, -32.0)) - t * 2.2) * 0.00055;
+  float w3 = sin(dot(p, vec2(-36.0, 52.0)) + t * 1.8) * 0.00045;
+  return w1 + w2 + w3;
+}
+
+void main() {
+  vXZ = aXZ;
+  float h = waterWaveH(aXZ, uTime, uVesselRadius);
+  vec3 wp = vec3(aXZ.x, uFloorY + h, aXZ.y);
+  vWorldPos = wp;
+  gl_Position = uProjMatrix * uViewMatrix * vec4(wp, 1.0);
+}
+`;
+
+const FS_WATER_SURFACE = `#version 300 es
+precision highp float;
+
+in vec2 vXZ;
+in vec3 vWorldPos;
+
+uniform vec3 uCameraPos;
+uniform float uTime;
+uniform float uSparklingMix;
+uniform float uVesselRadius;
+
+out vec4 outColor;
+
+float waterWaveF(vec2 p, float t, float r0) {
+  float r = length(p);
+  float ringZone = smoothstep(r0 * 0.65, r0 * 1.35, r) * exp(-max(0.0, r - r0) * 7.2);
+  float w1 = sin(r * 88.0 - t * 3.1 + sin(p.x * 20.0 + t * 0.95) * 0.50) * 0.0022 * ringZone;
+  float w2 = sin(r * 138.0 - t * 4.4 + cos(p.y * 22.0 - t * 1.1) * 0.40) * 0.0010 * ringZone;
+  float w3 = sin(dot(p, vec2(54.0, -40.0)) - t * 2.3) * 0.00085;
+  float w4 = sin(dot(p, vec2(-42.0, 62.0)) + t * 1.9) * 0.00072;
+  float w5 = sin(dot(p, vec2(78.0, 66.0)) - t * 2.8) * 0.00040;
+  return w1 + w2 + w3 + w4 + w5;
+}
+
+float causticField(vec2 p, float t) {
+  float a = sin(p.x * 46.0 + t * 1.7 + sin(p.y * 34.0 - t * 1.2) * 1.2);
+  float b = cos(p.y * 42.0 - t * 1.5 + cos(p.x * 38.0 + t * 1.4) * 1.2);
+  float web = 1.0 - abs(a * b);
+  return pow(clamp(web, 0.0, 1.0), 4.5);
+}
+
+vec3 waterTone(vec3 x) {
+  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+}
+
+void main() {
+  float r = length(vXZ);
+  float edgeMask = 1.0 - smoothstep(0.115, 0.255, r);
+  if (edgeMask < 0.005) discard;
+
+  // Finite-difference surface normal for crisp specular reflections
+  float eps = 0.0016;
+  float hC = waterWaveF(vXZ, uTime, uVesselRadius);
+  float hX = waterWaveF(vXZ + vec2(eps, 0.0), uTime, uVesselRadius);
+  float hZ = waterWaveF(vXZ + vec2(0.0, eps), uTime, uVesselRadius);
+  vec3 N = normalize(vec3((hC - hX) / eps, 1.0, (hC - hZ) / eps));
+
+  vec3 V = normalize(uCameraPos - vWorldPos);
+  float NdotV = clamp(abs(dot(N, V)), 0.0, 1.0);
+  float fresnel = 0.02 + 0.98 * pow(1.0 - NdotV, 4.4);
+  vec3 R = reflect(-V, N);
+
+  // Rich mineral blue depth palette: deeper sapphire core transitioning into luminous azure-aqua shallows
+  vec3 deepOcean   = vec3(0.045, 0.245, 0.395);
+  vec3 sapphireMid = vec3(0.115, 0.455, 0.675);
+  vec3 glacierEdge = vec3(0.540, 0.785, 0.905);
+
+  float radialShallow = smoothstep(uVesselRadius * 0.75, 0.22, r);
+  vec3 waterBody = mix(deepOcean, sapphireMid, radialShallow * 0.85);
+  waterBody = mix(waterBody, glacierEdge, smoothstep(0.12, 0.24, r) * 0.72);
+
+  // Animated underwater sunlit caustic shimmer filaments
+  float c1 = causticField(vXZ, uTime);
+  float c2 = causticField(vXZ * 1.35 + vec2(0.14, -0.09), uTime * 0.82);
+  float caustics = (c1 * 0.65 + c2 * 0.45) * (1.0 - smoothstep(0.15, 0.24, r));
+  vec3 causticColor = mix(vec3(0.45, 0.84, 0.99), vec3(0.82, 0.93, 0.98), uSparklingMix * 0.25);
+  waterBody += causticColor * caustics * 0.46;
+
+  // Overhead studio sky & bright porcelain softbox reflections glinting off wave crests
+  vec3 L_key = normalize(vec3(-0.55, 0.78, 0.42));
+  vec3 L_rim = normalize(vec3( 0.62, 0.68, 0.38));
+  vec3 H_key = normalize(L_key + V);
+  vec3 H_rim = normalize(L_rim + V);
+
+  float crestSpec = pow(max(0.0, dot(N, H_key)), 110.0) * 1.45 + pow(max(0.0, dot(N, H_rim)), 86.0) * 0.95;
+  float skyGlint  = smoothstep(0.15, 0.75, R.y) * 0.55 + exp(-pow((R.x + 0.32) * 3.2, 2.0)) * 0.38;
+  vec3 skyCol = mix(vec3(0.32, 0.66, 0.86), vec3(0.92, 0.96, 0.99), skyGlint);
+
+  // Soft realistic ambient occlusion & silver bottle reflection ring beneath base
+  float contactAO = smoothstep(uVesselRadius * 1.28, uVesselRadius * 0.35, r);
+  float meniscusRing = exp(-pow((r - uVesselRadius * 1.03) * 115.0, 2.0));
+  waterBody *= mix(1.0, 0.34, contactAO * 0.85);
+  waterBody += vec3(0.75, 0.91, 0.98) * meniscusRing * 0.36;
+
+  vec3 col = mix(waterBody, skyCol, fresnel * 0.72);
+  col += vec3(0.98, 0.99, 1.0) * crestSpec;
+
+  float alpha = edgeMask * clamp(0.68 + contactAO * 0.26 + fresnel * 0.22 + crestSpec * 0.25, 0.0, 0.95);
+  outColor = vec4(waterTone(col), alpha);
 }
 `;
 
@@ -331,6 +512,8 @@ export class AMIENInteractiveBottleStage {
     // Collection edition state
     this.sparklingMix = 0.0;
     this.targetSparklingMix = 0.0;
+    this.activeExpr = 'still';
+    this.activeSize = '750';
     this.vesselScale = [1.0, 1.0, 1.0];
     this.targetVesselScale = [1.0, 1.0, 1.0];
 
@@ -357,33 +540,25 @@ export class AMIENInteractiveBottleStage {
 
     try {
       this.progBottle = this.compileProgram(VS_COLLECTION_BOTTLE, FS_COLLECTION_BOTTLE);
+      this.progWater = this.compileProgram(VS_WATER_SURFACE, FS_WATER_SURFACE);
       this.progEffervescence = this.compileProgram(VS_EFFERVESCENCE, FS_EFFERVESCENCE);
 
-      const m = this.bottleData.meshesByName;
+      const m = this.buildWideCapCrystalMeshes();
       this.vaos = {
-        glass: this.buildVAO(m.AMIEN_Glass_Vessel),
-        water: this.buildVAO(m.AMIEN_Internal_Water),
-        cap:   this.buildVAO(m.AMIEN_Silver_Cap),
-        label: this.buildVAO(m.AMIEN_Brand_Label),
+        glass: this.buildVAO(m.glass),
+        water: this.buildVAO(m.water),
+        cap:   this.buildVAO(m.cap),
+        label: this.buildVAO(m.label),
       };
 
-      // Upload embedded label texture
+      // Upload crisp dynamic typography label texture (AMIEN STILL / SPARKLING · 750 ML / 330 ML)
       this.labelTex = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, this.labelTex);
-      const img = this.bottleData.images[0] && this.bottleData.images[0].image;
-      if (img) {
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      } else {
-        gl.texImage2D(
-          gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE,
-          new Uint8Array([245, 248, 250, 255])
-        );
-      }
+      this.updateLabelTexture();
 
-      // Build particle seeds for rising effervescence & concentric floor caustics
+      // Build concentric multi-ring disc for fluid blue water surface beneath vessel
+      this.waterDiscVAO = this.buildWaterDiscVAO(0.26, 36, 72);
+
+      // Build particle seeds for rising effervescence & concentric floor shimmer
       this.seedsVAO = this.buildSeedsVAO(240);
 
       this.bindInteractions();
@@ -452,6 +627,192 @@ export class AMIENInteractiveBottleStage {
       count: prim.indices.length,
       indexType: prim.indices instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT,
     };
+  }
+
+  buildLathePrimitive(profilePoints, radialSegs = 64) {
+    const positions = [];
+    const normals = [];
+    const uvs = [];
+    const indices = [];
+    const rows = profilePoints.length;
+
+    // Precompute 2D profile normals along meridian
+    const profNormals = [];
+    for (let i = 0; i < rows; i++) {
+      const pPrev = profilePoints[Math.max(0, i - 1)];
+      const pCurr = profilePoints[i];
+      const pNext = profilePoints[Math.min(rows - 1, i + 1)];
+      const dr = pNext[0] - pPrev[0];
+      const dy = pNext[1] - pPrev[1];
+      let nr = dy;
+      let ny = -dr;
+      if (pCurr[0] < 1e-5) {
+        nr = 0.0;
+        ny = i === 0 ? -1.0 : 1.0;
+      }
+      const len = Math.hypot(nr, ny) || 1.0;
+      profNormals.push([nr / len, ny / len]);
+    }
+
+    for (let i = 0; i < rows; i++) {
+      const [r, y] = profilePoints[i];
+      const [nr, ny] = profNormals[i];
+      const v = i / Math.max(1, rows - 1);
+      for (let s = 0; s <= radialSegs; s++) {
+        const u = s / radialSegs;
+        const theta = u * Math.PI * 2.0;
+        const cosT = Math.cos(theta);
+        const sinT = Math.sin(theta);
+        positions.push(r * sinT, y, r * cosT);
+        normals.push(nr * sinT, ny, nr * cosT);
+        uvs.push(u, v);
+      }
+    }
+
+    const stride = radialSegs + 1;
+    for (let i = 0; i < rows - 1; i++) {
+      for (let s = 0; s < radialSegs; s++) {
+        const a = i * stride + s;
+        const b = a + 1;
+        const c = (i + 1) * stride + s;
+        const d = c + 1;
+        indices.push(a, b, c, b, d, c);
+      }
+    }
+
+    return {
+      positions: new Float32Array(positions),
+      normals: new Float32Array(normals),
+      uvs: new Float32Array(uvs),
+      indices: new Uint16Array(indices),
+    };
+  }
+
+  buildWideCapCrystalMeshes() {
+    // Exact VOSS-inspired wide-flush-cap crystal vessel matching AMIEN Still Platinum & Sparkling
+    const glass = this.buildLathePrimitive([
+      [0.0000, 0.0000],
+      [0.0320, 0.0000],
+      [0.0365, 0.0040],
+      [0.0378, 0.0140],
+      [0.0378, 0.2360],
+      [0.0362, 0.2460],
+      [0.0252, 0.2680],
+      [0.0235, 0.2715],
+      [0.0235, 0.2960],
+      [0.0000, 0.2960],
+    ], 64);
+
+    const water = this.buildLathePrimitive([
+      [0.0000, 0.0250],
+      [0.0338, 0.0250],
+      [0.0342, 0.0350],
+      [0.0342, 0.2350],
+      [0.0328, 0.2425],
+      [0.0000, 0.2425],
+    ], 48);
+
+    const cap = this.buildLathePrimitive([
+      [0.0000, 0.2685],
+      [0.0248, 0.2685],
+      [0.0253, 0.2715],
+      [0.0253, 0.3055],
+      [0.0234, 0.3090],
+      [0.0000, 0.3090],
+    ], 64);
+
+    // Curved front label patch along +Z torso matching collection studio bottle
+    const segU = 24;
+    const segV = 12;
+    const positions = [];
+    const normals = [];
+    const uvs = [];
+    const indices = [];
+    const radius = 0.0381;
+    const yMin = 0.072;
+    const yMax = 0.192;
+    const thetaMax = 0.54;
+
+    for (let iv = 0; iv <= segV; iv++) {
+      const vFrac = iv / segV;
+      const y = yMax - vFrac * (yMax - yMin);
+      for (let iu = 0; iu <= segU; iu++) {
+        const uFrac = iu / segU;
+        const theta = (uFrac - 0.5) * 2.0 * thetaMax;
+        const sinT = Math.sin(theta);
+        const cosT = Math.cos(theta);
+        positions.push(radius * sinT, y, radius * cosT);
+        normals.push(sinT, 0.0, cosT);
+        uvs.push(uFrac, vFrac);
+      }
+    }
+
+    const lStride = segU + 1;
+    for (let iv = 0; iv < segV; iv++) {
+      for (let iu = 0; iu < segU; iu++) {
+        const a = iv * lStride + iu;
+        const b = a + 1;
+        const c = (iv + 1) * lStride + iu;
+        const d = c + 1;
+        indices.push(a, c, b, b, c, d);
+      }
+    }
+
+    const label = {
+      positions: new Float32Array(positions),
+      normals: new Float32Array(normals),
+      uvs: new Float32Array(uvs),
+      indices: new Uint16Array(indices),
+    };
+
+    return { glass, water, cap, label };
+  }
+
+  buildWaterDiscVAO(maxRadius = 0.26, rings = 36, segs = 72) {
+    const gl = this.gl;
+    const verts = [0.0, 0.0];
+    const indices = [];
+
+    for (let rIdx = 1; rIdx <= rings; rIdx++) {
+      const t = rIdx / rings;
+      const rad = maxRadius * t * t * 0.45 + maxRadius * t * 0.55;
+      for (let sIdx = 0; sIdx <= segs; sIdx++) {
+        const ang = (sIdx / segs) * Math.PI * 2.0;
+        verts.push(Math.cos(ang) * rad, Math.sin(ang) * rad);
+      }
+    }
+
+    const rowStride = segs + 1;
+    for (let sIdx = 0; sIdx < segs; sIdx++) {
+      indices.push(0, 1 + sIdx + 1, 1 + sIdx);
+    }
+    for (let rIdx = 1; rIdx < rings; rIdx++) {
+      const r0 = 1 + (rIdx - 1) * rowStride;
+      const r1 = 1 + rIdx * rowStride;
+      for (let sIdx = 0; sIdx < segs; sIdx++) {
+        const a = r0 + sIdx;
+        const b = r0 + sIdx + 1;
+        const c = r1 + sIdx;
+        const d = r1 + sIdx + 1;
+        indices.push(a, b, c, b, d, c);
+      }
+    }
+
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+
+    const vBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+    const iBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, iBuf);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+
+    gl.bindVertexArray(null);
+    return { vao, count: indices.length };
   }
 
   buildSeedsVAO(count) {
@@ -530,8 +891,54 @@ export class AMIENInteractiveBottleStage {
     }
   }
 
+  drawTrackedText(ctx, text, centerX, y, trackingPx) {
+    const chars = Array.from(text);
+    const widths = chars.map((ch) => ctx.measureText(ch).width);
+    const totalW = widths.reduce((a, b) => a + b, 0) + Math.max(0, chars.length - 1) * trackingPx;
+    let cursor = centerX - totalW * 0.5;
+    chars.forEach((ch, idx) => {
+      ctx.fillText(ch, cursor + widths[idx] * 0.5, y);
+      cursor += widths[idx] + trackingPx;
+    });
+  }
+
+  updateLabelTexture() {
+    if (!this.gl || !this.labelTex) return;
+    const gl = this.gl;
+    const size = 1024;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      ctx.clearRect(0, 0, size, size);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      ctx.font = '500 112px "Neue Haas Grotesk Display", "Manrope", Arial, sans-serif';
+      this.drawTrackedText(ctx, 'AMIEN', size * 0.5, size * 0.30, 34);
+
+      const exprLabel = this.activeExpr === 'sparkling' ? 'SPARKLING' : 'STILL';
+      ctx.font = '500 44px "Manrope", "Neue Haas Grotesk Display", Arial, sans-serif';
+      this.drawTrackedText(ctx, exprLabel, size * 0.5, size * 0.47, 16);
+
+      const volLabel = this.activeSize === '330' ? '330 ML' : '750 ML';
+      ctx.font = '500 30px "Manrope", Arial, sans-serif';
+      this.drawTrackedText(ctx, volLabel, size * 0.5, size * 0.64, 10);
+    }
+
+    gl.bindTexture(gl.TEXTURE_2D, this.labelTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  }
+
   setExpression(expr) {
+    this.activeExpr = expr === 'sparkling' ? 'sparkling' : 'still';
     this.targetSparklingMix = expr === 'sparkling' ? 1.0 : 0.0;
+    this.updateLabelTexture();
     if (!this.reducedMotion) {
       this.targetRotY += Math.PI * 0.5; // Graceful 90-degree showcase turn
     }
@@ -539,6 +946,8 @@ export class AMIENInteractiveBottleStage {
   }
 
   setVesselSize(sizeCode) {
+    this.activeSize = sizeCode === '330' ? '330' : '750';
+    this.updateLabelTexture();
     if (sizeCode === '330') {
       this.targetVesselScale = [0.85, 0.78, 0.85];
     } else {
@@ -657,7 +1066,7 @@ export class AMIENInteractiveBottleStage {
     const viewMat = m4LookAt(camPos, [0.0, this.camTargetY, 0.0], [0, 1, 0]);
     const projMat = m4Perspective((34.0 * Math.PI) / 180.0, aspect, 0.05, 4.0);
 
-    const floatY = this.reducedMotion ? 0.0 : Math.sin(this.time * 1.1) * 0.003;
+    const floatY = this.reducedMotion ? 0.0 : Math.sin(this.time * 1.1) * 0.0012;
     const scrollRotY = scrollOffset * (this.mode === 'statement' ? 0.85 : 0.55);
     const tiltZ = this.mode === 'statement' && !this.reducedMotion
       ? Math.sin(this.time * 0.65) * 0.05 + scrollOffset * 0.08
@@ -670,20 +1079,21 @@ export class AMIENInteractiveBottleStage {
     modelMat = m4Multiply(modelMat, m4Scale(this.vesselScale[0], this.vesselScale[1], this.vesselScale[2]));
     modelMat = m4Multiply(modelMat, m4Translate(0.0, -0.155, 0.0));
 
-    // 1. Floor Concentric Caustic Particles
+    // 1. Realistic Animated Blue Water Surface Under Bottle
     gl.depthMask(false);
-    gl.useProgram(this.progEffervescence);
-    gl.uniformMatrix4fv(gl.getUniformLocation(this.progEffervescence, 'uModelMatrix'), false, modelMat);
-    gl.uniformMatrix4fv(gl.getUniformLocation(this.progEffervescence, 'uViewMatrix'), false, viewMat);
-    gl.uniformMatrix4fv(gl.getUniformLocation(this.progEffervescence, 'uProjMatrix'), false, projMat);
-    gl.uniform1f(gl.getUniformLocation(this.progEffervescence, 'uTime'), this.time);
-    gl.uniform1f(gl.getUniformLocation(this.progEffervescence, 'uDpr'), this.dpr);
-    gl.uniform1f(gl.getUniformLocation(this.progEffervescence, 'uSparklingMix'), this.sparklingMix);
-    gl.uniform1i(gl.getUniformLocation(this.progEffervescence, 'uMode'), 1);
-    gl.bindVertexArray(this.seedsVAO.vao);
-    gl.drawArrays(gl.POINTS, 0, this.seedsVAO.count);
+    gl.disable(gl.CULL_FACE);
+    gl.useProgram(this.progWater);
+    gl.uniformMatrix4fv(gl.getUniformLocation(this.progWater, 'uViewMatrix'), false, viewMat);
+    gl.uniformMatrix4fv(gl.getUniformLocation(this.progWater, 'uProjMatrix'), false, projMat);
+    gl.uniform3fv(gl.getUniformLocation(this.progWater, 'uCameraPos'), camPos);
+    gl.uniform1f(gl.getUniformLocation(this.progWater, 'uTime'), this.time);
+    gl.uniform1f(gl.getUniformLocation(this.progWater, 'uFloorY'), -0.157);
+    gl.uniform1f(gl.getUniformLocation(this.progWater, 'uSparklingMix'), this.sparklingMix);
+    gl.uniform1f(gl.getUniformLocation(this.progWater, 'uVesselRadius'), 0.038 * this.vesselScale[0]);
+    gl.bindVertexArray(this.waterDiscVAO.vao);
+    gl.drawElements(gl.TRIANGLES, this.waterDiscVAO.count, gl.UNSIGNED_SHORT, 0);
 
-    // 2. Internal Water Volume
+    // 2. Internal Water Volume (Sparkling Crystal Mode)
     this.drawPart(this.vaos.water, modelMat, viewMat, projMat, camPos, 1);
 
     // 3. Rising 3D Effervescence Pearls (when Sparkling is selected)

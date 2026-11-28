@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="./css/amien-fonts.css?v=20261127m" />
 
   <!-- Light Porcelain Editorial Design System & Reusable Navigation/Buttons -->
-  <link rel="stylesheet" href="./css/amien-design-system.css?v=20261127m" />
+  <link rel="stylesheet" href="./css/amien-design-system.css?v=20261127v" />
   <link rel="stylesheet" href="./css/amien-components.css?v=20261127m" />
 
   <script type="application/ld+json">
@@ -105,32 +105,81 @@
 
   <main id="mainContent">
 
-    <!-- 1. HERO: Editorial Typography & Signature Daylight Bottle -->
-    <section class="amien-hero amien-surface-porcelain" id="home" aria-label="The AMIEN Experience">
-      <div class="amien-container">
-        <div class="amien-hero-grid">
-          <div class="amien-hero-copy">
-            <span class="amien-kicker">ARCHITECTURAL HYDRATION</span>
-            <h1 class="amien-display-xl">The elegance of pure water.</h1>
-            <p class="amien-lead">
-              Discover a more refined expression of everyday hydration.
-            </p>
-            <div class="amien-hero-cta">
-              <a href="./collection.html" class="amien-btn amien-btn--primary btn-primary" id="ctaDiscoverHero">
-                <span>DISCOVER AMIEN</span>
-                <svg class="btn-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
-                </svg>
-              </a>
+    <!-- 1. HERO: Editorial Porcelain Signature & Scroll-Expanding Full-Bleed Reveal -->
+    <section class="amien-hero amien-hero--scroll-sequence amien-surface-porcelain" id="home" aria-label="The AMIEN Experience">
+      <div class="amien-hero-sticky">
+        <!-- Chapter I: Initial Porcelain Composition -->
+        <div class="amien-hero-stage-intro">
+          <div class="amien-container">
+            <div class="amien-hero-grid">
+              <div class="amien-hero-copy">
+                <span class="amien-kicker" data-text-hover="kicker">ARCHITECTURAL HYDRATION</span>
+                <h1 class="amien-display-xl amien-hero-title-bounce" data-text-hover="lift" aria-label="The elegance of pure water.">
+                  <span class="amien-word-hover" style="--word-i: 0;" aria-hidden="true"><span class="amien-word-inner">The</span></span>
+                  <span class="amien-word-hover" style="--word-i: 1;" aria-hidden="true"><span class="amien-word-inner">elegance</span></span>
+                  <span class="amien-word-hover" style="--word-i: 2;" aria-hidden="true"><span class="amien-word-inner">of</span></span>
+                  <span class="amien-word-hover" style="--word-i: 3;" aria-hidden="true"><span class="amien-word-inner">pure</span></span>
+                  <span class="amien-word-hover" style="--word-i: 4;" aria-hidden="true"><span class="amien-word-inner">water.</span></span>
+                </h1>
+                <p class="amien-lead" data-text-reveal="soft" data-text-hover="subtle">
+                  Discover a more refined expression of everyday hydration.
+                </p>
+                <div class="amien-hero-cta">
+                  <a href="./collection.html" class="amien-btn amien-btn--primary btn-primary" id="ctaDiscoverHero">
+                    <span>DISCOVER AMIEN</span>
+                    <svg class="btn-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="amien-hero-media">
+                <figure class="amien-hero-frame">
+                  <img src="./assets/images/hero_bottle_porcelain.jpg"
+                    alt="AMIEN Still 750 ML extra-flint clear glass water bottle photographed in soft natural daylight on porcelain limestone"
+                    loading="eager" />
+                </figure>
+              </div>
             </div>
           </div>
 
-          <div class="amien-hero-media">
-            <figure class="amien-hero-frame">
-              <img src="./assets/images/hero_bottle_porcelain.jpg"
-                alt="AMIEN Still 750 ML extra-flint clear glass water bottle photographed in soft natural daylight on porcelain limestone"
-                loading="eager" />
-            </figure>
+          <div class="amien-hero-scroll-cue" aria-hidden="true">
+            <span class="amien-hero-scroll-label">Scroll</span>
+            <span class="amien-hero-scroll-line"></span>
+          </div>
+        </div>
+
+        <!-- Chapter II: Scroll-Expanded Full-Bleed Coastal & Palette-Harmonized Immersion -->
+        <div class="amien-hero-stage-reveal" id="heroScrollStage">
+          <div class="amien-hero-blend-media">
+            <img src="./assets/images/hero_scroll_lifestyle.jpg"
+              alt="Two guests refreshing with AMIEN Sparkling 750 ML extra-flint glass bottles beside tranquil coastal waters"
+              loading="eager" />
+            <div class="amien-hero-palette-tint" aria-hidden="true"></div>
+            <div class="amien-hero-porcelain-veil" aria-hidden="true"></div>
+          </div>
+
+          <div class="amien-container amien-hero-blend-content">
+            <div class="amien-hero-blend-copy">
+              <span class="amien-kicker amien-hero-blend-kicker" data-text-hover="kicker">AMIEN SPARKLING &middot; 750 ML</span>
+              <h2 class="amien-display-xl amien-hero-blend-title" id="heroBlendHeadline" data-text-hover="lift" aria-label="Pure by nature. Perfected by design.">
+                <span class="amien-word-hover" style="--word-i: 0;" aria-hidden="true"><span class="amien-word-inner">Pure</span></span>
+                <span class="amien-word-hover" style="--word-i: 1;" aria-hidden="true"><span class="amien-word-inner">by</span></span>
+                <span class="amien-word-hover" style="--word-i: 2;" aria-hidden="true"><span class="amien-word-inner">nature.</span></span><br />
+                <span class="amien-word-hover" style="--word-i: 3;" aria-hidden="true"><span class="amien-word-inner">Perfected</span></span>
+                <span class="amien-word-hover" style="--word-i: 4;" aria-hidden="true"><span class="amien-word-inner">by</span></span>
+                <span class="amien-word-hover" style="--word-i: 5;" aria-hidden="true"><span class="amien-word-inner">design.</span></span>
+              </h2>
+              <div class="amien-hero-blend-action">
+                <a href="./collection.html" class="amien-btn amien-btn--primary btn-primary">
+                  <span>DISCOVER AMIEN</span>
+                  <svg class="btn-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+                  </svg>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -140,11 +189,11 @@
     <section class="amien-section amien-surface-ivory" aria-labelledby="homeStoryHeadline">
       <div class="amien-container">
         <div class="amien-split-grid">
-          <div class="amien-split-text reveal-on-scroll">
-            <span class="amien-kicker">OUR STORY</span>
-            <h2 class="amien-headline-lg" id="homeStoryHeadline">Crafted by subtraction. Designed to anchor the table.</h2>
-            <div class="amien-rule" aria-hidden="true"></div>
-            <p class="amien-body">
+          <div class="amien-split-text">
+            <span class="amien-kicker" data-text-reveal="soft" data-text-hover="kicker">OUR STORY</span>
+            <h2 class="amien-headline-lg" id="homeStoryHeadline" data-text-reveal="words" data-text-hover="lift">Crafted by subtraction. Designed to anchor the table.</h2>
+            <div class="amien-rule reveal-on-scroll" aria-hidden="true"></div>
+            <p class="amien-body reveal-on-scroll">
               AMIEN begins with a quiet conviction: the most elemental ritual of life deserves architectural poise.
               Encased in sculptural extra-flint glass free from paper labels, every vessel allows light, clarity, and
               calm hospitality to speak without noise.
@@ -167,10 +216,10 @@
     <!-- 3. CURATED COLLECTION SHOWCASE: PORCELAIN GALLERY -->
     <section class="amien-section amien-surface-porcelain" aria-labelledby="homeCollectionHeadline">
       <div class="amien-container">
-        <div class="amien-collection-header reveal-on-scroll">
+        <div class="amien-collection-header">
           <div class="amien-collection-header-copy">
-            <span class="amien-kicker">THE COLLECTION</span>
-            <h2 class="amien-headline-lg" id="homeCollectionHeadline">Architectural forms for dining tables and private suites.</h2>
+            <span class="amien-kicker" data-text-reveal="soft" data-text-hover="kicker">THE COLLECTION</span>
+            <h2 class="amien-headline-lg" id="homeCollectionHeadline" data-text-reveal="words" data-text-hover="lift">Architectural forms for dining tables and private suites.</h2>
           </div>
           <a href="./collection.html" class="amien-btn amien-btn--secondary btn-secondary">
             <span>VIEW COLLECTION</span>
@@ -226,9 +275,9 @@
       </div>
       <div class="amien-panorama-caption-band">
         <div class="amien-container">
-          <div class="amien-panorama-caption-grid reveal-on-scroll">
-            <h2 class="amien-headline-md" id="homePanoramaHeadline">An elevated presence across quiet interiors.</h2>
-            <p class="amien-body">
+          <div class="amien-panorama-caption-grid">
+            <h2 class="amien-headline-md" id="homePanoramaHeadline" data-text-reveal="words" data-text-hover="lift">An elevated presence across quiet interiors.</h2>
+            <p class="amien-body reveal-on-scroll">
               From Michelin-starred tasting menus to serene architectural residences, AMIEN settles naturally beside
               fine porcelain, travertine, and hand-blown stemware.
             </p>
@@ -247,11 +296,11 @@
               loading="lazy" />
           </figure>
 
-          <div class="amien-split-text reveal-on-scroll">
-            <span class="amien-kicker">THE WATER</span>
-            <h2 class="amien-headline-lg" id="homeWaterHeadline">Transparency held to an exacting measure.</h2>
-            <div class="amien-rule" aria-hidden="true"></div>
-            <p class="amien-body">
+          <div class="amien-split-text">
+            <span class="amien-kicker" data-text-reveal="soft" data-text-hover="kicker">THE WATER</span>
+            <h2 class="amien-headline-lg" id="homeWaterHeadline" data-text-reveal="words" data-text-hover="lift">Transparency held to an exacting measure.</h2>
+            <div class="amien-rule reveal-on-scroll" aria-hidden="true"></div>
+            <p class="amien-body reveal-on-scroll">
               Guided by a five-stage refinement discipline — from selection and filtration through optical quality checks
               and hermetic glass sealing — every bottle preserves a clean, quiet sensory composure.
             </p>
@@ -263,15 +312,43 @@
       </div>
     </section>
 
+    <!-- MARQUEE BAND II: OPPOSITE-FLOW LUXURY HORIZON -->
+    <section class="amien-marquee-band amien-marquee-band--ivory" aria-label="AMIEN Signature Statements">
+      <div class="amien-marquee">
+        <div class="amien-marquee-track amien-marquee-track--reverse">
+          <div class="amien-marquee-group">
+            <span class="amien-marquee-item">Experience the Purity.</span>
+            <span class="amien-marquee-sep" aria-hidden="true"></span>
+            <span class="amien-marquee-item">Refresh Your World.</span>
+            <span class="amien-marquee-sep" aria-hidden="true"></span>
+            <span class="amien-marquee-item">The Elegance of Pure Water.</span>
+            <span class="amien-marquee-sep" aria-hidden="true"></span>
+            <span class="amien-marquee-item">Pure Refreshment. Exceptional Quality.</span>
+            <span class="amien-marquee-sep" aria-hidden="true"></span>
+          </div>
+          <div class="amien-marquee-group" aria-hidden="true">
+            <span class="amien-marquee-item">Experience the Purity.</span>
+            <span class="amien-marquee-sep"></span>
+            <span class="amien-marquee-item">Refresh Your World.</span>
+            <span class="amien-marquee-sep"></span>
+            <span class="amien-marquee-item">The Elegance of Pure Water.</span>
+            <span class="amien-marquee-sep"></span>
+            <span class="amien-marquee-item">Pure Refreshment. Exceptional Quality.</span>
+            <span class="amien-marquee-sep"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 6. TEXT-LED CRAFT & SUSTAINABILITY FEATURE -->
     <section class="amien-section amien-surface-porcelain" aria-labelledby="homeGlassHeadline">
       <div class="amien-container">
         <div class="amien-split-grid">
-          <div class="amien-split-text reveal-on-scroll">
-            <span class="amien-kicker">PERMANENCE &amp; MATERIALITY</span>
-            <h2 class="amien-headline-lg" id="homeGlassHeadline">Extra-flint glass. Zero disposable paper labels.</h2>
-            <div class="amien-rule" aria-hidden="true"></div>
-            <p class="amien-body">
+          <div class="amien-split-text">
+            <span class="amien-kicker" data-text-reveal="soft" data-text-hover="kicker">PERMANENCE &amp; MATERIALITY</span>
+            <h2 class="amien-headline-lg" id="homeGlassHeadline" data-text-reveal="words" data-text-hover="lift">Extra-flint glass. Zero disposable paper labels.</h2>
+            <div class="amien-rule reveal-on-scroll" aria-hidden="true"></div>
+            <p class="amien-body reveal-on-scroll">
               AMIEN bottles rely exclusively on durable optical glass finished with direct ceramic typography, reducing
               ancillary waste while respecting long-horizon recyclability in hospitality service.
             </p>
@@ -290,15 +367,25 @@
       </div>
     </section>
 
-    <!-- 7. SPARING GLACIER BLUE HOSPITALITY INVITATION -->
-    <section class="amien-glacier-callout" aria-labelledby="homeConciergeHeadline">
-      <div class="amien-container">
-        <div class="amien-glacier-grid reveal-on-scroll">
-          <div>
-            <span class="amien-kicker">PRIVATE CONCIERGE &amp; PARTNERSHIPS</span>
-            <h2 class="amien-headline-md" id="homeConciergeHeadline">Bring AMIEN to your table, property, or hospitality program.</h2>
+    <!-- 7. FULL-BLEED HOSPITALITY INVITATION -->
+    <section class="amien-concierge-banner" aria-labelledby="homeConciergeHeadline">
+      <div class="amien-concierge-media">
+        <img class="amien-concierge-img-sharp" src="./assets/images/concierge_terrace.jpg"
+          alt="Mother and daughter sharing AMIEN glass bottles over a sunlit coastal breakfast table"
+          loading="lazy" />
+        <img class="amien-concierge-img-blur" src="./assets/images/concierge_terrace.jpg"
+          alt="" aria-hidden="true" loading="lazy" />
+        <div class="amien-concierge-tint" aria-hidden="true"></div>
+        <div class="amien-concierge-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="amien-container amien-concierge-inner">
+        <div class="amien-concierge-card reveal-on-scroll">
+          <div class="amien-concierge-copy">
+            <span class="amien-kicker" data-text-reveal="soft" data-text-hover="kicker">PRIVATE CONCIERGE &amp; PARTNERSHIPS</span>
+            <h2 class="amien-headline-md" id="homeConciergeHeadline" data-text-reveal="words" data-text-hover="lift">Bring AMIEN to your table, property, or hospitality program.</h2>
           </div>
-          <div class="amien-glacier-action">
+          <div class="amien-concierge-action">
             <a href="./contact.html" class="amien-btn amien-btn--primary btn-primary">
               <span>CONNECT WITH US</span>
               <svg class="btn-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -385,9 +472,18 @@
     </div>
   </div>
 
+  <!-- Architectural Return-to-Hero Action -->
+  <button type="button" class="amien-back-to-hero" id="amienBackToHero"
+    aria-label="Scroll back to hero section" title="Back to Hero">
+    <svg class="amien-back-to-hero-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M8 13V3M4 7l4-4 4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+    </svg>
+  </button>
+
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollToPlugin.min.js"></script>
+  <script defer src="./js/amien-text-motion.js?v=20261127v"></script>
   <script defer src="./js/amien-hero-bundle.js"></script>
 </body>
 

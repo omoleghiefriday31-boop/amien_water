@@ -733,53 +733,9 @@ html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-rev
   transform: scale(1.022);
 }
 
-.amien-split-media--court {
-  position: relative;
-  background-color: var(--color-ivory);
-}
-
 .amien-split-media--court img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   object-position: 50% 82%;
-  transform: scale(1.04);
-}
-
-.amien-split-media--court:hover img {
-  transform: scale(1.062);
-}
-
-.amien-court-img-base {
-  filter: saturate(0.76) contrast(0.98) brightness(1.03);
-}
-
-.amien-court-img-blur {
-  filter: blur(5.5px) saturate(0.58) contrast(0.92) brightness(1.04);
-  -webkit-mask-image: radial-gradient(ellipse 42% 38% at 50% 40%, transparent 38%, rgba(0, 0, 0, 0.50) 68%, #000000 94%);
-  mask-image: radial-gradient(ellipse 42% 38% at 50% 40%, transparent 38%, rgba(0, 0, 0, 0.50) 68%, #000000 94%);
-  pointer-events: none;
-}
-
-.amien-court-ivory-blend {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, #EDEDE7 0%, rgba(237, 237, 231, 0) 14%, rgba(237, 237, 231, 0) 80%, rgba(237, 237, 231, 0.65) 92%, #EDEDE7 100%),
-    linear-gradient(90deg, #EDEDE7 0%, rgba(237, 237, 231, 0) 12%, rgba(237, 237, 231, 0) 88%, #EDEDE7 100%),
-    radial-gradient(ellipse 76% 76% at 50% 48%, transparent 56%, rgba(237, 237, 231, 0.72) 88%, #EDEDE7 100%);
-}
-
-.amien-court-ivory-blend::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(155deg, rgba(220, 234, 240, 0.32) 0%, rgba(237, 237, 231, 0.24) 55%, rgba(41, 47, 49, 0.10) 100%);
-  mix-blend-mode: soft-light;
+  filter: saturate(0.82) contrast(0.98) brightness(1.02);
 }
 
 /* Image-Left / Text-Right Reversed Asymmetry */

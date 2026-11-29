@@ -540,23 +540,22 @@ export function initAMIENExperience() {
   // ------------------------------------------------------------------------
   // 5. SECTION 3: THE PURITY PROCESS INTERACTIVE STEPPER
   // ------------------------------------------------------------------------
-  const purityCards = document.querySelectorAll('.purity-step-card');
+  const purityCards = Array.from(document.querySelectorAll('.purity-step-card'));
+  function activatePurityCard(card) {
+    if (!card) return;
+    purityCards.forEach((c) => c.classList.remove('is-active'));
+    card.classList.add('is-active');
+  }
   purityCards.forEach((card) => {
-    const activateCard = () => {
-      purityCards.forEach((c) => c.classList.remove('is-active'));
-      card.classList.add('is-active');
-    };
-    card.addEventListener('mouseenter', activateCard);
-    card.addEventListener('focus', activateCard);
+    card.addEventListener('mouseenter', () => activatePurityCard(card));
+    card.addEventListener('focus', () => activatePurityCard(card));
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        activateCard();
+        activatePurityCard(card);
       }
     });
-    card.addEventListener('click', () => {
-      activateCard();
-    });
+    card.addEventListener('click', () => activatePurityCard(card));
   });
 
   // ------------------------------------------------------------------------
@@ -932,12 +931,54 @@ export function initAMIENExperience() {
           });
         });
       }
+
+      // 9g. Five-Stage Overlapping Sticky Deck Choreography (The Water page)
+      if (purityCards.length > 1) {
+        purityCards.forEach((card, index) => {
+          ScrollTrigger.create({
+            trigger: card,
+            start: 'top 48%',
+            onEnter: () => activatePurityCard(card),
+            onLeaveBack: () => {
+              if (index > 0) activatePurityCard(purityCards[index - 1]);
+            },
+          });
+
+          const nextCard = purityCards[index + 1];
+          if (nextCard) {
+            const targetScale = 0.95 + index * 0.012;
+            gsap.fromTo(
+              card,
+              { scale: 1, filter: 'brightness(1)' },
+              {
+                scale: targetScale,
+                filter: 'brightness(0.92)',
+                transformOrigin: 'top center',
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: nextCard,
+                  start: 'top 92%',
+                  end: () => {
+                    const topPx = parseFloat(window.getComputedStyle(nextCard).top);
+                    return `top ${Math.round(Number.isFinite(topPx) ? topPx : 112)}px`;
+                  },
+                  scrub: true,
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
+          }
+        });
+      }
     });
 
     // Reduced Motion: Ensure immediate crisp visibility without motion obstruction
     mm.add('(prefers-reduced-motion: reduce)', () => {
       document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
         gsap.set(el, { opacity: 1, y: 0, clearProps: 'transform' });
+      });
+      purityCards.forEach((card) => {
+        gsap.set(card, { clearProps: 'transform,filter' });
       });
     });
   } else if (typeof IntersectionObserver !== 'undefined') {

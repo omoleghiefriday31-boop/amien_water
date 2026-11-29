@@ -227,6 +227,10 @@ img {
   padding: 96px 0;
 }
 
+.amien-section--stages {
+  overflow: clip;
+}
+
 /* Restrained Editorial Typography */
 .amien-kicker {
   display: inline-block;
@@ -1529,29 +1533,43 @@ html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-rev
    THE WATER — FIVE-STAGE PURITY CONTINUUM (LIGHT EDITORIAL LIST)
    ========================================================================== */
 .purity-list {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: clamp(56px, 11vh, 112px);
+  padding-bottom: clamp(48px, 10vh, 96px);
 }
 
 .purity-step-card {
-  position: relative;
+  position: sticky;
+  top: calc(var(--nav-height-desktop, 80px) + 14px + var(--stage-i, 0) * 8px);
+  z-index: calc(1 + var(--stage-i, 0));
   display: flex;
   align-items: center;
-  min-height: clamp(460px, 41vw, 560px);
-  padding: 52px 56px;
+  height: clamp(410px, calc(100vh - 160px), 550px);
+  min-height: 410px;
+  padding: 48px 56px;
   border: 1px solid var(--color-border-mist);
   border-radius: 2px;
   overflow: hidden;
   background-color: var(--color-porcelain);
+  box-shadow: 0 -10px 30px rgba(41, 47, 49, 0.05), 0 18px 44px rgba(41, 47, 49, 0.08);
+  transform-origin: top center;
+  will-change: transform, filter;
   cursor: pointer;
   transition: border-color 420ms var(--ease-luxury), box-shadow 420ms var(--ease-luxury);
 }
 
+.purity-step-card:nth-child(1) { --stage-i: 0; }
+.purity-step-card:nth-child(2) { --stage-i: 1; }
+.purity-step-card:nth-child(3) { --stage-i: 2; }
+.purity-step-card:nth-child(4) { --stage-i: 3; }
+.purity-step-card:nth-child(5) { --stage-i: 4; }
+
 .purity-step-card:hover,
 .purity-step-card.is-active {
   border-color: var(--color-mist);
-  box-shadow: 0 18px 44px rgba(41, 47, 49, 0.08);
+  box-shadow: 0 -12px 34px rgba(41, 47, 49, 0.07), 0 22px 48px rgba(41, 47, 49, 0.10);
 }
 
 .purity-step-card:focus-visible {
@@ -2665,10 +2683,17 @@ html.js-text-motion [data-text-reveal="soft"].is-in-view {
     gap: 40px;
   }
 
+  .purity-list {
+    gap: clamp(40px, 8vh, 80px);
+    padding-bottom: clamp(40px, 8vh, 72px);
+  }
+
   .purity-step-card {
-    min-height: 500px;
+    top: calc(var(--nav-height-mobile, 68px) + 12px + var(--stage-i, 0) * 7px);
+    height: clamp(420px, calc(100svh - 140px), 500px);
+    min-height: 420px;
     align-items: flex-end;
-    padding: 230px 32px 32px;
+    padding: 210px 32px 32px;
   }
 
   .purity-step-card--sourcing .purity-step-media img {
@@ -2791,12 +2816,15 @@ html.js-text-motion [data-text-reveal="soft"].is-in-view {
   }
 
   .purity-list {
-    gap: 18px;
+    gap: 32px;
+    padding-bottom: 40px;
   }
 
   .purity-step-card {
-    min-height: 460px;
-    padding: 205px 20px 24px;
+    top: calc(var(--nav-height-mobile, 68px) + 10px + var(--stage-i, 0) * 6px);
+    height: clamp(380px, calc(100svh - 128px), 460px);
+    min-height: 380px;
+    padding: 185px 20px 24px;
   }
 
   .purity-step-card--sourcing .purity-step-media img {
@@ -2869,6 +2897,16 @@ html.js-text-motion [data-text-reveal="soft"].is-in-view {
   .reveal-on-scroll {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .purity-step-card {
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+    min-height: 440px !important;
+    transform: none !important;
+    filter: none !important;
+    will-change: auto !important;
   }
 
   .amien-split-media img,

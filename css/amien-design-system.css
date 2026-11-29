@@ -1551,18 +1551,51 @@ html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-rev
 
 .purity-step-card {
   display: grid;
-  grid-template-columns: 140px 1.2fr 2fr auto;
+  grid-template-columns: 224px minmax(170px, 0.95fr) minmax(240px, 1.55fr) auto;
   gap: 32px;
-  align-items: baseline;
-  padding: 36px 24px;
+  align-items: center;
+  padding: 28px 24px;
   border-bottom: 1px solid var(--color-border-mist);
-  transition: background-color 300ms var(--ease-luxury);
-  cursor: default;
+  transition: background-color 350ms var(--ease-luxury);
+  cursor: pointer;
 }
 
 .purity-step-card:hover,
 .purity-step-card.is-active {
   background-color: rgba(220, 234, 240, 0.35);
+}
+
+.purity-step-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 2px;
+  border: 1px solid var(--color-border-light);
+  background-color: var(--color-porcelain);
+}
+
+.purity-step-media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 650ms var(--ease-luxury);
+}
+
+.purity-step-media--table img {
+  object-position: 66% 58%;
+}
+
+.purity-step-card:hover .purity-step-media img,
+.purity-step-card.is-active .purity-step-media img {
+  transform: scale(1.032);
+}
+
+.purity-step-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .purity-step-num {
@@ -2571,9 +2604,30 @@ html.js-text-motion [data-text-reveal="soft"].is-in-view {
   }
 
   .purity-step-card {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 28px 0;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 10px 28px;
+    align-items: start;
+    padding: 24px 16px;
+  }
+
+  .purity-step-media {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+  }
+
+  .purity-step-heading {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .purity-step-desc {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .purity-step-tag {
+    grid-column: 2;
+    grid-row: 3;
   }
 
   .contact-form-col {
@@ -2662,6 +2716,20 @@ html.js-text-motion [data-text-reveal="soft"].is-in-view {
     height: 46px;
   }
 
+  .purity-step-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 24px 0;
+  }
+
+  .purity-step-media,
+  .purity-step-heading,
+  .purity-step-desc,
+  .purity-step-tag {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
   .form-row-2col {
     grid-template-columns: 1fr;
   }
@@ -2692,6 +2760,7 @@ html.js-text-motion [data-text-reveal="soft"].is-in-view {
 
   .amien-split-media img,
   .amien-product-figure img,
+  .purity-step-media img,
   .amien-back-to-hero,
   .amien-back-to-hero-arrow {
     transition: none !important;

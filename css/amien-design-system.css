@@ -582,8 +582,7 @@ html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-rev
 .amien-hero-title-bounce .amien-word-inner {
   opacity: 0;
   transform: translate3d(0, 26px, 0);
-  animation: amienWaterWordBounce 880ms cubic-bezier(0.22, 1, 0.36, 1)
-    calc(120ms + var(--word-i, 0) * 95ms) both;
+  animation: amienWaterWordBounce 880ms cubic-bezier(0.22, 1, 0.36, 1) calc(120ms + var(--word-i, 0) * 95ms) both;
 }
 
 @keyframes amienWaterWordBounce {
@@ -935,7 +934,7 @@ html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-rev
   align-items: center;
 }
 
-.amien-glacier-grid > :first-child,
+.amien-glacier-grid> :first-child,
 .amien-glacier-grid h2 {
   grid-column: 1 / span 7;
 }
@@ -994,12 +993,10 @@ html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-rev
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    rgba(220, 234, 240, 0.44) 0%,
-    rgba(175, 200, 210, 0.24) 52%,
-    rgba(220, 234, 240, 0.08) 100%
-  );
+  background: linear-gradient(115deg,
+      rgba(220, 234, 240, 0.44) 0%,
+      rgba(175, 200, 210, 0.24) 52%,
+      rgba(220, 234, 240, 0.08) 100%);
   mix-blend-mode: soft-light;
 }
 
@@ -1007,11 +1004,9 @@ html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-rev
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse 34% 52% at 73% 47%,
-    rgba(220, 234, 240, 0) 40%,
-    rgba(220, 234, 240, 0.28) 88%
-  );
+  background: radial-gradient(ellipse 34% 52% at 73% 47%,
+      rgba(220, 234, 240, 0) 40%,
+      rgba(220, 234, 240, 0.28) 88%);
 }
 
 .amien-sustain-glacier-blend {
@@ -1019,24 +1014,20 @@ html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-rev
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(
-      90deg,
+    linear-gradient(90deg,
       rgba(220, 234, 240, 0.96) 0%,
       rgba(220, 234, 240, 0.88) 32%,
       rgba(220, 234, 240, 0.36) 52%,
       rgba(220, 234, 240, 0) 64%,
       rgba(220, 234, 240, 0) 92%,
-      rgba(220, 234, 240, 0.30) 100%
-    ),
-    linear-gradient(
-      180deg,
+      rgba(220, 234, 240, 0.30) 100%),
+    linear-gradient(180deg,
       #F8F8F5 0%,
       rgba(220, 234, 240, 0.32) 7%,
       rgba(220, 234, 240, 0) 15%,
       rgba(220, 234, 240, 0) 86%,
       rgba(237, 237, 231, 0.68) 93%,
-      #EDEDE7 100%
-    );
+      #EDEDE7 100%);
 }
 
 .amien-sustain-inner {
@@ -1115,12 +1106,10 @@ html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-rev
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    160deg,
-    rgba(220, 234, 240, 0.36) 0%,
-    rgba(175, 200, 210, 0.24) 50%,
-    rgba(41, 47, 49, 0.12) 100%
-  );
+  background: linear-gradient(160deg,
+      rgba(220, 234, 240, 0.36) 0%,
+      rgba(175, 200, 210, 0.24) 50%,
+      rgba(41, 47, 49, 0.12) 100%);
   mix-blend-mode: soft-light;
 }
 
@@ -1128,11 +1117,9 @@ html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-rev
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse 52% 40% at 49% 49%,
-    rgba(220, 234, 240, 0) 28%,
-    rgba(220, 234, 240, 0.22) 82%
-  );
+  background: radial-gradient(ellipse 52% 40% at 49% 49%,
+      rgba(220, 234, 240, 0) 28%,
+      rgba(220, 234, 240, 0.22) 82%);
 }
 
 .amien-concierge-scrim {
@@ -1140,16 +1127,14 @@ html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-rev
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(
-      180deg,
+    linear-gradient(180deg,
       #F8F8F5 0%,
       rgba(248, 248, 245, 0.68) 9%,
       rgba(220, 234, 240, 0.08) 24%,
       rgba(220, 234, 240, 0) 34%,
       rgba(220, 234, 240, 0) 68%,
       rgba(237, 237, 231, 0.78) 88%,
-      #EDEDE7 100%
-    );
+      #EDEDE7 100%);
 }
 
 .amien-concierge-inner {
@@ -1546,31 +1531,41 @@ html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-rev
 .purity-list {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--color-border-mist);
+  gap: 24px;
 }
 
 .purity-step-card {
-  display: grid;
-  grid-template-columns: 224px minmax(170px, 0.95fr) minmax(240px, 1.55fr) auto;
-  gap: 32px;
+  position: relative;
+  display: flex;
   align-items: center;
-  padding: 28px 24px;
-  border-bottom: 1px solid var(--color-border-mist);
-  transition: background-color 350ms var(--ease-luxury);
+  min-height: clamp(460px, 41vw, 560px);
+  padding: 52px 56px;
+  border: 1px solid var(--color-border-mist);
+  border-radius: 2px;
+  overflow: hidden;
+  background-color: var(--color-porcelain);
   cursor: pointer;
+  transition: border-color 420ms var(--ease-luxury), box-shadow 420ms var(--ease-luxury);
 }
 
 .purity-step-card:hover,
 .purity-step-card.is-active {
-  background-color: rgba(220, 234, 240, 0.35);
+  border-color: var(--color-mist);
+  box-shadow: 0 18px 44px rgba(41, 47, 49, 0.08);
+}
+
+.purity-step-card:focus-visible {
+  outline: 2px solid var(--color-charcoal);
+  outline-offset: 4px;
 }
 
 .purity-step-media {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
+  z-index: 0;
   overflow: hidden;
-  border-radius: 2px;
-  border: 1px solid var(--color-border-light);
   background-color: var(--color-porcelain);
 }
 
@@ -1579,56 +1574,125 @@ html.js-text-motion .amien-hero--scroll-sequence .amien-hero-stage-reveal.is-rev
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: center;
-  transition: transform 650ms var(--ease-luxury);
+  object-position: 60% 56%;
+  filter: saturate(0.94) contrast(1.02);
+  transition: transform 850ms var(--ease-luxury), filter 550ms var(--ease-luxury);
 }
 
-.purity-step-media--table img {
-  object-position: 66% 58%;
+.purity-step-card--sourcing .purity-step-media img {
+  object-position: 62% 58%;
+}
+
+.purity-step-card--purification .purity-step-media img {
+  object-position: 62% 68%;
+}
+
+.purity-step-card--quality .purity-step-media img {
+  object-position: 56% 72%;
+}
+
+.purity-step-card--bottling .purity-step-media img {
+  object-position: 56% 36%;
+}
+
+.purity-step-card--presentation .purity-step-media img {
+  object-position: 64% 66%;
 }
 
 .purity-step-card:hover .purity-step-media img,
 .purity-step-card.is-active .purity-step-media img {
-  transform: scale(1.032);
+  transform: scale(1.028);
+  filter: saturate(1) contrast(1.04);
 }
 
-.purity-step-heading {
+.purity-step-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,
+      rgba(248, 248, 245, 0.95) 0%,
+      rgba(248, 248, 245, 0.87) 25%,
+      rgba(248, 248, 245, 0.50) 39%,
+      rgba(248, 248, 245, 0.14) 50%,
+      rgba(248, 248, 245, 0) 60%),
+    linear-gradient(180deg,
+      rgba(248, 248, 245, 0.14) 0%,
+      rgba(248, 248, 245, 0) 22%,
+      rgba(248, 248, 245, 0) 80%,
+      rgba(237, 237, 231, 0.20) 100%);
+  transition: opacity 420ms var(--ease-luxury);
+}
+
+.purity-step-content {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 400px;
+}
+
+.purity-step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
 }
 
 .purity-step-num {
   font-family: var(--font-label);
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-link-hover);
+  color: var(--color-charcoal);
+}
+
+.purity-step-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--color-border-mist);
+  border-radius: 2px;
+  background-color: rgba(248, 248, 245, 0.72);
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  transition: background-color 350ms var(--ease-luxury), border-color 350ms var(--ease-luxury), color 350ms var(--ease-luxury);
+}
+
+.purity-step-card:hover .purity-step-tag,
+.purity-step-card.is-active .purity-step-tag {
+  background-color: var(--color-glacier);
+  border-color: var(--color-mist);
+  color: var(--color-charcoal);
 }
 
 .purity-step-title {
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: clamp(28px, 2.6vw, 38px);
   font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
   color: var(--color-charcoal);
+}
+
+.purity-step-rule {
+  margin: 2px 0;
 }
 
 .purity-step-desc {
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--color-ink-muted);
-  max-width: 48ch;
-}
-
-.purity-step-tag {
-  font-family: var(--font-label);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-charcoal);
-  white-space: nowrap;
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: #373E40;
+  max-width: 36ch;
 }
 
 /* ==========================================================================
@@ -2405,6 +2469,7 @@ html.js-text-motion [data-text-reveal="soft"].is-in-view {
    RESPONSIVE BREAKPOINTS (DESKTOP COMPACT, TABLET & MOBILE)
    ========================================================================== */
 @media (max-width: 1279px) {
+
   .amien-container,
   .amien-section-container {
     padding: 0 64px;
@@ -2424,6 +2489,7 @@ html.js-text-motion [data-text-reveal="soft"].is-in-view {
 }
 
 @media (max-width: 1023px) {
+
   .amien-container,
   .amien-section-container {
     padding: 0 24px;
@@ -2571,24 +2637,20 @@ html.js-text-motion [data-text-reveal="soft"].is-in-view {
   }
 
   .amien-sustain-glacier-tint::after {
-    background: radial-gradient(
-      ellipse 48% 38% at 72% 38%,
-      rgba(220, 234, 240, 0) 40%,
-      rgba(220, 234, 240, 0.24) 86%
-    );
+    background: radial-gradient(ellipse 48% 38% at 72% 38%,
+        rgba(220, 234, 240, 0) 40%,
+        rgba(220, 234, 240, 0.24) 86%);
   }
 
   .amien-sustain-glacier-blend {
     background:
-      linear-gradient(
-        180deg,
+      linear-gradient(180deg,
         #F8F8F5 0%,
         rgba(220, 234, 240, 0.32) 10%,
         rgba(220, 234, 240, 0.08) 38%,
         rgba(220, 234, 240, 0.88) 64%,
         rgba(220, 234, 240, 0.96) 82%,
-        #EDEDE7 100%
-      );
+        #EDEDE7 100%);
   }
 
   .amien-sustain-copy {
@@ -2604,30 +2666,43 @@ html.js-text-motion [data-text-reveal="soft"].is-in-view {
   }
 
   .purity-step-card {
-    grid-template-columns: 200px minmax(0, 1fr);
-    gap: 10px 28px;
-    align-items: start;
-    padding: 24px 16px;
+    min-height: 500px;
+    align-items: flex-end;
+    padding: 230px 32px 32px;
   }
 
-  .purity-step-media {
-    grid-column: 1;
-    grid-row: 1 / span 3;
+  .purity-step-card--sourcing .purity-step-media img {
+    object-position: 64% 44%;
   }
 
-  .purity-step-heading {
-    grid-column: 2;
-    grid-row: 1;
+  .purity-step-card--purification .purity-step-media img {
+    object-position: 68% 36%;
   }
 
-  .purity-step-desc {
-    grid-column: 2;
-    grid-row: 2;
+  .purity-step-card--quality .purity-step-media img {
+    object-position: 62% 52%;
   }
 
-  .purity-step-tag {
-    grid-column: 2;
-    grid-row: 3;
+  .purity-step-card--bottling .purity-step-media img {
+    object-position: 66% 28%;
+  }
+
+  .purity-step-card--presentation .purity-step-media img {
+    object-position: 66% 52%;
+  }
+
+  .purity-step-scrim {
+    background: linear-gradient(0deg,
+      rgba(248, 248, 245, 0.96) 0%,
+      rgba(248, 248, 245, 0.90) 34%,
+      rgba(248, 248, 245, 0.56) 50%,
+      rgba(248, 248, 245, 0.12) 64%,
+      rgba(248, 248, 245, 0) 76%);
+  }
+
+  .purity-step-content {
+    max-width: 540px;
+    gap: 14px;
   }
 
   .contact-form-col {
@@ -2636,6 +2711,7 @@ html.js-text-motion [data-text-reveal="soft"].is-in-view {
 }
 
 @media (max-width: 639px) {
+
   .amien-container,
   .amien-section-container {
     padding: 0 20px;
@@ -2702,11 +2778,9 @@ html.js-text-motion [data-text-reveal="soft"].is-in-view {
   }
 
   .amien-sustain-glacier-tint::after {
-    background: radial-gradient(
-      ellipse 58% 36% at 62% 34%,
-      rgba(220, 234, 240, 0) 40%,
-      rgba(220, 234, 240, 0.24) 86%
-    );
+    background: radial-gradient(ellipse 58% 36% at 62% 34%,
+        rgba(220, 234, 240, 0) 40%,
+        rgba(220, 234, 240, 0.24) 86%);
   }
 
   .amien-back-to-hero {
@@ -2716,18 +2790,56 @@ html.js-text-motion [data-text-reveal="soft"].is-in-view {
     height: 46px;
   }
 
-  .purity-step-card {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 24px 0;
+  .purity-list {
+    gap: 18px;
   }
 
-  .purity-step-media,
-  .purity-step-heading,
-  .purity-step-desc,
-  .purity-step-tag {
-    grid-column: 1 / -1;
-    grid-row: auto;
+  .purity-step-card {
+    min-height: 460px;
+    padding: 205px 20px 24px;
+  }
+
+  .purity-step-card--sourcing .purity-step-media img {
+    object-position: 62% 46%;
+  }
+
+  .purity-step-card--purification .purity-step-media img {
+    object-position: 74% 38%;
+  }
+
+  .purity-step-card--quality .purity-step-media img {
+    object-position: 72% 48%;
+  }
+
+  .purity-step-card--bottling .purity-step-media img {
+    object-position: 72% 28%;
+  }
+
+  .purity-step-card--presentation .purity-step-media img {
+    object-position: 66% 52%;
+  }
+
+  .purity-step-scrim {
+    background: linear-gradient(0deg,
+      rgba(248, 248, 245, 0.96) 0%,
+      rgba(248, 248, 245, 0.90) 32%,
+      rgba(248, 248, 245, 0.52) 44%,
+      rgba(248, 248, 245, 0.14) 56%,
+      rgba(248, 248, 245, 0) 66%);
+  }
+
+  .purity-step-content {
+    max-width: 100%;
+    gap: 12px;
+  }
+
+  .purity-step-title {
+    font-size: 26px;
+  }
+
+  .purity-step-desc {
+    font-size: 14.5px;
+    line-height: 1.62;
   }
 
   .form-row-2col {
@@ -2740,6 +2852,7 @@ html.js-text-motion [data-text-reveal="soft"].is-in-view {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   html,
   html.js-gsap {
     scroll-behavior: auto !important;
@@ -2760,7 +2873,10 @@ html.js-text-motion [data-text-reveal="soft"].is-in-view {
 
   .amien-split-media img,
   .amien-product-figure img,
+  .purity-step-card,
   .purity-step-media img,
+  .purity-step-scrim,
+  .purity-step-tag,
   .amien-back-to-hero,
   .amien-back-to-hero-arrow {
     transition: none !important;

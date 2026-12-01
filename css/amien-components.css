@@ -224,17 +224,18 @@
 .amien-menu-toggle span {
   display: block;
   width: 18px;
-  height: 1.5px;
+  height: 2px;
   background-color: var(--nav-text);
+  transform-origin: center;
   transition: transform var(--btn-transition), background-color var(--btn-transition);
 }
 
 .amien-menu-toggle.is-open span:first-child {
-  transform: translateY(3.75px) rotate(45deg);
+  transform: translateY(4px) rotate(45deg);
 }
 
 .amien-menu-toggle.is-open span:last-child {
-  transform: translateY(-3.75px) rotate(-45deg);
+  transform: translateY(-4px) rotate(-45deg);
 }
 
 /* ==========================================================================
@@ -418,8 +419,19 @@
     height: var(--nav-height-mobile);
   }
 
+  .amien-header .amien-logo-link {
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .amien-header .amien-header-actions {
+    gap: 0;
+  }
+
   .amien-header .amien-logo-wordmark {
     font-size: 18px;
+    line-height: 1;
   }
 
   .amien-footer .amien-footer-logo-wordmark {
@@ -438,6 +450,11 @@
   .amien-header {
     height: var(--nav-height-mobile);
     padding: 0 20px;
+  }
+
+  .amien-menu-toggle {
+    width: 44px;
+    height: 44px;
   }
 
   .amien-btn,

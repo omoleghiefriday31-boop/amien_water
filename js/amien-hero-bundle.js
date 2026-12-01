@@ -2896,7 +2896,7 @@ function initAMIENExperience() {
   window.addEventListener('scroll', updateHeaderScroll, { passive: true });
   updateHeaderScroll();
 
-  // Mobile Nocturnal Drawer with GSAP staggered link entrances & focus return
+  // Mobile Drawer with scroll-lock, staggered entrances & focus return
   function toggleMobileDrawer(forceState, restoreFocus = false) {
     if (!mobileToggle || !mobileDrawer) return;
     const wasOpen = mobileToggle.classList.contains('is-open');
@@ -2904,22 +2904,35 @@ function initAMIENExperience() {
 
     mobileToggle.classList.toggle('is-open', isOpen);
     mobileDrawer.classList.toggle('is-open', isOpen);
+    document.body.classList.toggle('mobile-drawer-open', isOpen);
     mobileToggle.setAttribute('aria-expanded', String(isOpen));
     mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
 
+    const items = mobileDrawer.querySelectorAll('.amien-mobile-nav-list li, .amien-mobile-drawer .amien-btn');
+    if (hasGSAP) {
+      window.gsap.killTweensOf(items);
+    }
+
     if (isOpen) {
+      mobileDrawer.scrollTop = 0;
       const firstLink = mobileDrawer.querySelector('.amien-mobile-nav-link');
       if (firstLink) setTimeout(() => firstLink.focus({ preventScroll: true }), 120);
       if (hasGSAP && !isReducedMotion) {
-        const items = mobileDrawer.querySelectorAll('.amien-mobile-nav-link, .btn-primary');
         window.gsap.fromTo(
           items,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.65, stagger: 0.07, ease: 'power3.out', delay: 0.1 }
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.5, stagger: 0.055, ease: 'power3.out', delay: 0.08, clearProps: 'transform,opacity' }
         );
+      } else if (hasGSAP) {
+        window.gsap.set(items, { clearProps: 'transform,opacity' });
       }
-    } else if (wasOpen && restoreFocus) {
-      mobileToggle.focus({ preventScroll: true });
+    } else {
+      if (hasGSAP) {
+        window.gsap.set(items, { clearProps: 'transform,opacity' });
+      }
+      if (wasOpen && restoreFocus) {
+        mobileToggle.focus({ preventScroll: true });
+      }
     }
   }
 
@@ -2927,6 +2940,11 @@ function initAMIENExperience() {
     mobileToggle.addEventListener('click', () => toggleMobileDrawer());
     mobileDrawer.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => toggleMobileDrawer(false));
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024 && mobileToggle.classList.contains('is-open')) {
+        toggleMobileDrawer(false);
+      }
     });
   }
 
